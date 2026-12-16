@@ -64,7 +64,7 @@ function openNotebook(b: ContentBuilder): string[] {
   nodes.lead = { id: 'lead', kind: 'repeat', name: 'The newest note', list: { $query: { collectionId: JOURNAL, limit: 1 }, empty: 'The first page is still blank.' }, children: [newest] } as GraphNode;
   const older = b.el('older', 'article', { name: 'Earlier note', link: { $item: 'entryLink' }, styles: {
     base: { layout: 'row', columnGap: tok('space.md'), align: 'center', minWidth: '0px', paddingInlineStart: tok('space.xl'), paddingInlineEnd: tok('space.sm'), paddingBlock: tok('space.lg'), borderBlockStart: '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)', color: tok('color.text'), textDecorationLine: 'none', outlineOffset: '-6px', customCss: 'flex: 1 1 13rem' },
-    'base:hover': { color: tok('color.brand'), textDecorationLine: 'underline' },
+    'base:hover': { color: tok('color.brand') },
     tablet: { layout: 'stack', gap: tok('space.sm'), align: 'stretch', paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), outlineOffset: '-6px', customCss: 'flex: 1 1 9rem' },
     phone: { layout: 'row', align: 'center', columnGap: tok('space.md'), paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), paddingBlock: tok('space.sm'), customCss: 'flex: none' }
   } }, [

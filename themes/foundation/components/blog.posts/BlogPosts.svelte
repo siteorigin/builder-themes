@@ -888,10 +888,14 @@
 		z-index: 1;
 	}
 	@media (hover: hover) {
-		:where(.posts__card:hover) :global(a.posts__title) {
-			text-decoration: underline;
-			text-decoration-thickness: 1px;
-			text-underline-offset: 0.12em;
+		/* design-lint-allow selector-weight: heavier than the theme's own hover of a plain link (.so-plain-link:hover), whose underline a heading leaves out (REVIEW.md D12) */
+		:where(.posts__card) :global(a.posts__title:hover) {
+			color: var(--so-color-brand);
+			text-decoration: none;
+		}
+		/* design-lint-allow selector-weight: as heavy as the rule above, which it answers on a dark section */
+		:where(.posts--tone-inverse .posts__card:not(.posts__card--lead)) :global(a.posts__title:hover) {
+			color: var(--so-color-accent);
 		}
 	}
 

@@ -213,10 +213,6 @@
 		height: 1lh;
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		color: var(--so-color-muted);
-	}
-	:where(.faq--tone-inverse) .faq__mark {
-		color: var(--so-color-on-inverse);
 	}
 	/* Draw the two strokes here. A host theme can give every icon in
 	   an open summary a turn of its own. */
@@ -249,11 +245,12 @@
 	:where(.faq--marker-chevron) .faq__mark::after {
 		content: none;
 	}
+	/* The mark is the question's own color, and under the pointer both take the link color (REVIEW.md D12). */
 	@media (hover: hover) {
-		:where(.faq__summary:hover) .faq__mark {
-			color: var(--so-color-text);
+		:where(.faq__summary:hover) :is(.faq__question, .faq__mark) {
+			color: var(--so-color-brand);
 		}
-		:where(.faq--tone-inverse .faq__summary:hover) .faq__mark {
+		:where(.faq--tone-inverse .faq__summary:hover) :is(.faq__question, .faq__mark) {
 			color: var(--so-color-accent);
 		}
 	}

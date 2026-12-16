@@ -269,8 +269,10 @@
 	}
 	@media (hover: hover) {
 		:where(.collection-grid__card:hover) .collection-grid__title {
-			text-underline-offset: 0.15em;
-			text-decoration: underline;
+			color: var(--so-color-brand);
+		}
+		:where(.collection-grid--tone-inverse .collection-grid__card:hover) .collection-grid__title {
+			color: var(--so-color-accent);
 		}
 	}
 </style>

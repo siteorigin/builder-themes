@@ -301,11 +301,13 @@
 	:where(.tour__entry[open] .tour__mark) :global(.tour__chevron) {
 		rotate: 180deg;
 	}
+	/* Under the pointer a title and its chevron take the link color together, with no underline (REVIEW.md D12). */
 	@media (hover: hover) {
 		.tour__trigger:where(:hover) {
-			text-decoration: underline;
-			text-decoration-thickness: 1px;
-			text-underline-offset: 0.2em;
+			color: var(--so-color-brand);
+		}
+		:where(.tour--tone-inverse .tour__step:not(.tour__step--card, :has([open]))) .tour__trigger:where(:hover) {
+			color: var(--so-color-accent);
 		}
 	}
 	.tour__details {
