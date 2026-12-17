@@ -211,8 +211,9 @@ export const STUDIO_KIT: SiteKit = siteKit(
         }, {
           variant: { tone: 'inverse' },
           overrides: {
-            container: { base: { rowGap: tok('space.xl') } },
-            intro: { base: { ...OVER_A_PICTURE, marginInline: 'auto' } },
+            container: { base: { rowGap: tok('space.2xl') }, phone: { rowGap: tok('space.xl') } },
+            // The lead adds 8px of its own to this gap.
+            intro: { base: { ...OVER_A_PICTURE, gap: tok('space.md'), marginInline: 'auto' }, phone: { gap: tok('space.xs') } },
             heading: { base: { textStyle: tok('text.h1') } },
             lead: { base: { maxWidth: '26em', customCss: 'text-wrap: balance' } },
             firstCaption: { base: { customCss: 'text-wrap: balance' } },
@@ -251,8 +252,8 @@ export const STUDIO_KIT: SiteKit = siteKit(
       // For someone deciding whether to get in touch: what happens, how long it takes and what it costs. One room from
       // morning to night with a stage under each strip, the plan they can change, four questions and the first visit.
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How a project with {siteName} runs: the four stages, how long each one takes and what it costs.' }, (b) => [
-        b.el('stages', 'section', { name: 'The four stages', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.xl'), paddingBlockStart: tok('space.hero') } } }, [
-          b.el('opening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md'), ...OVER_A_PICTURE } } }, [
+        b.el('stages', 'section', { name: 'The four stages', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.2xl'), paddingBlockStart: tok('space.hero') }, phone: { gap: tok('space.xl') } } }, [
+          b.el('opening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg'), ...OVER_A_PICTURE }, phone: { gap: tok('space.md') } } }, [
             b.text('title', 'h1', 'How we work', { name: 'Heading', styles: { base: { textStyle: tok('text.h1') } } }),
             b.text('lead', 'p', 'Most projects take three to six months. Here is what happens at each stage and how long it takes.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } })
           ]),
@@ -274,8 +275,8 @@ export const STUDIO_KIT: SiteKit = siteKit(
             }))
           ])
         ]),
-        b.el('plan', 'section', { name: 'The plan', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.xl'), paddingBlockStart: tok('space.section') } } }, [
-          b.el('plan-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md'), ...OVER_A_PICTURE } } }, [
+        b.el('plan', 'section', { name: 'The plan', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.2xl'), paddingBlockStart: tok('space.section') }, phone: { gap: tok('space.xl') } } }, [
+          b.el('plan-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg'), ...OVER_A_PICTURE }, phone: { gap: tok('space.md') } } }, [
             b.text('plan-title', 'h2', 'Change anything on the plan', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
             b.text('plan-text', 'p', 'We bring the floor plan to your home and you mark what you want to move. Here it was the sofa. Two rounds of changes are part of the design fee.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } })
           ]),
