@@ -294,7 +294,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         ]),
         b.el('people', 'section', { name: 'The team', styles: { base: { paddingBlock: tok('space.section') } } }, [
           b.el('people-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
-            b.text('people-title', 'h2', 'Meet the team', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+            b.text('people-title', 'h2', 'Meet the team', { name: 'Heading', styles: { base: { textStyle: tok('text.h2'), textAlign: 'center' } } }),
             b.el('people-grid', 'div', { name: 'People', styles: { base: { layout: 'grid', gridTemplate: 'repeat(3, minmax(0, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.2xl') }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, PEOPLE.map(({ id, name, role, image, text }) =>
               b.el(id, 'article', { name, styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px' } } }, [
                 b.image(`${id}-portrait`, sampleImage(image), { name: 'Portrait', styles: { base: { ...PHOTO, aspectRatio: '4/5' } } }),
