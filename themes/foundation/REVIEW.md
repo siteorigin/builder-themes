@@ -36,6 +36,7 @@ Measures in characters are estimated at 0.5 em a character.
 | D15 | **One line shade.** Every line that divides rows or sections is 1 px of the ground's own text color at 14%, so it is as light on cream as on sand, and shows on the dark grounds. Card edges, controls, dotted price leaders, a table's total, a summary's strong rules and the page header's accent rule are other things and keep their own | Round 18 | Picked by the author from five live versions: 10, 14, 18, 22 and 30% | Every component with a ruled list; `collections/article.ts` | `tests/foundation-headings.test.ts`, "draws every dividing line in one shade" |
 | D16 | **Work is the portfolio.** It lists the projects, a large picture each, two to a row, and ends on one invitation across the window. A project has a page under it, with the split window Work had in round 29. The list is the Projects collection, so a new project appears in it | Round 31 | The Work page of 17 residential studios: 15 open on many projects | `kits/studio.ts`, `kits/studio-projects.ts`, `collections/rooms.ts` | `tests/content.test.ts`, "the Studio kit" |
 | D17 | **One gap under the header.** A page that does not open with a picture or a scene running up to the header starts `space.hero` below it: 66 px at 1280, 46 at 768 and 32 at 360. It counts to the box of the first words, picture or sheet | Round 32 | The gap Foundation already used most, on the pages that open with `hero.split`. Eleven residential studios' portfolio pages start between 35 and 110 px under their menu | `media.compare`, `media.guide`, `contact.form`, `hero.screenshot`, `intro.page`, `blog.posts`, `base.css.ts`, the kits and the page layouts | `tests/foundation-headings.test.ts`, "start the same distance under the header" |
+| D18 | **Where a title stands.** Over one picture as wide as the page, the title and its lead are centered on it. Over a grid or a list they start where it does | Round 34, the author's note | Six of ten interior and lighting designers center the title of their service or process page | `kits/studio.ts`: Lighting and Process | Measured at eleven widths from 320 to 1920 |
 
 ## Round 1: Gate B, 2026-12-15, `61945dd2`
 
@@ -665,3 +666,7 @@ Process pages of five interior designers: Studio Sanders, Liz Levin Interiors, B
 | 34.6 | The last screen is a set of instructions in two colors | Process, 1280 | Kit | Clarity | A1 | None | Four common questions, then "Book your first visit" | Removed |
 
 Checked at eleven widths from 320 to 1920 for overflow, broken pictures, short last lines and small targets.
+
+### The author's note after the round
+
+The titles of Lighting and Process do not work on the left. Ten studios' service and process pages: six center the title (Jo Hamilton, TLC Interiors, BGD, FCI London, Light + Form, David Village Lighting), four set it left (Studio McGee, Brilliant Lighting, John Cullen Lighting, Studio Burntwood). Both titles are short and stand over a picture as wide as the page, so they are now centered on it, and so is "Change anything on the plan" (D18). Work keeps its title on the left, over its grid.
