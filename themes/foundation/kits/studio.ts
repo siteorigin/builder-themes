@@ -167,7 +167,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
       ]),
       // The portfolio: every project's first picture, two to a row, straight under a small title, and one way to ask for
       // the next. A project opens on its own page, under this page's address.
-      kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'Interior design projects by {siteName}, from one kitchen to a whole house.' }, (b) => {
+      kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'Recent projects by {siteName}: homes and small workplaces in and near Millbrook.' }, (b) => {
         const project = b.el('project', 'article', { name: 'Project', link: { $item: 'entryLink' }, styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px', color: tok('color.inverse'), textDecorationLine: 'none' }, 'base:hover': { color: 'color-mix(in srgb, var(--so-color-inverse) 72%, white)' } } }, [
           b.image('project-picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { ...PHOTO, aspectRatio: '4/5', objectPosition: '22% 50%' } } }),
           b.el('project-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
@@ -181,7 +181,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
             b.el('portfolio-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
               b.el('portfolio-title', 'div', { name: 'Title', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', columnGap: tok('space.lg'), customCss: 'align-items: last baseline' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.sm') } } }, [
                 b.text('title', 'h1', 'Work', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-                b.text('lead', 'p', 'Interior design projects in and near Millbrook, from one kitchen to a whole house.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } })
+                b.text('lead', 'p', 'We design homes and small workplaces in and near Millbrook. Here are some of our recent projects.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } })
               ]),
               b.el('portfolio-grid', 'div', { name: 'Projects', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.2xl') }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, ['projects'])
             ])

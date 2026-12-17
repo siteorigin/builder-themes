@@ -597,7 +597,7 @@ Fifteen residential studios' portfolio and contact pages, read for their wording
 | # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
 |---|---|---|---|---|---|---|---|---|
 | 32.1 | The gap under the header differs from page to page | First words, picture or sheet, 1280: 24 to 105 px in the three kits | Each section and page set its own | Spacing | A2 | D17 | Every page, the index and the page layouts take `space.hero` | 24 to 105 → 66 |
-| 32.2 | Work's opening line says "around" twice and not what the page is | Work | Round 31 | Copy | A1 | None | "Interior design projects in and near Millbrook, from one kitchen to a whole house." | Rewritten |
+| 32.2 | Work's opening line says "around" twice and not what the page is | Work | Round 31 | Copy | A1 | None | "We design homes and small workplaces in and near Millbrook. Here are some of our recent projects." A first version said "from one kitchen to a whole house", which the author turned down: most homes have one kitchen | Rewritten |
 | 32.3 | The invitation does not say what it is for | Work and the six projects | Round 31 | Copy | A1 | None | "Have a project in mind?", then what to tell us and when we reply | Rewritten |
 | 32.4 | A project's text describes a mood before the work | The six projects | Round 31 | Copy | A1 | None | Each gives the kind of place and where, who uses it and what was done | Rewritten |
 
