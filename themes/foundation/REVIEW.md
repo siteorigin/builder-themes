@@ -602,3 +602,34 @@ Fifteen residential studios' portfolio and contact pages, read for their wording
 | 32.4 | A project's text describes a mood before the work | The six projects | Round 31 | Copy | A1 | None | Each gives the kind of place and where, who uses it and what was done | Rewritten |
 
 Business's Whole house opens on a floor plan drawn in code, which starts at the same 66 px. The page layouts were checked by the test and not looked at in a browser.
+
+## Round 33: Light study becomes Lighting, the studio's lighting service
+
+Base `667dbce1`. Studio's Light study page, taken up after Work was agreed.
+
+### What the page is for
+
+A homeowner who is planning work wants to know whether the studio looks after the lighting, what they would get and when to ask. It succeeds when they get in touch before the electrician starts. The old page had a poetic title, a reading lamp, a checklist to try at home and a link to an evening at the studio. It never said what the studio does.
+
+### Benchmark
+
+Service pages of five companies that plan lighting for homes: John Cullen Lighting, Brilliant Lighting, David Village Lighting, Urban Lighting and Visual Comfort.
+
+| | Found |
+|---|---|
+| Title | The service itself: "Lighting design", "Residential lighting design", "Lighting design service" |
+| When to ask | Early, before the wiring: John Cullen, Brilliant, and David Village ("4-6 weeks before the electrical first fix") |
+| What is included | A marked-up plan, a list of fittings and help on site: Urban Lighting, John Cullen and Visual Comfort |
+| Examples | Room by room or project by project: Brilliant, John Cullen, David Village and Urban |
+| Last thing | A request for a consultation or the project's details |
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 33.1 | The page does not say what is offered | Light study: sentences about the service, 0 | BRIEF.md had no job for it | Structure | A1 | None | Title, lead, rooms, "What you get" and an invitation. Page renamed Lighting, at `/lighting/` | 0 → a service page |
+| 33.2 | It opens on the two pictures Home opens with | Home and Light study | Kit | Differentiation | A1 | None | A dining room by day and in the evening, taken from one position, the full width of the page | Shared → its own |
+| 33.3 | Its one action is an evening at the studio | Light study | Kit | Structure | A1 | None | "Start a project", after a reason to ask early | Open studio → Contact |
+| 33.4 | Nothing fills the right half beside a tall picture | Light study, 1280: about 400 px empty under three closed notes | `media.guide` | Composition | A2 | None | Three pictures of one height with the words under each | Removed |
+
+Checked at eleven widths from 320 to 1920 for overflow, broken pictures, short last lines and small targets, with scripts off, and with the arrow keys on the slider.

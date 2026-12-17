@@ -80,6 +80,21 @@ const WALK = [
   ['Come back down for water.', 'Did you need the big light?']
 ] as const;
 
+/** Three rooms on the Lighting page, each with the one choice that matters most in it. */
+const LIT_ROOMS = [
+  { id: 'counter', image: 'ferry-kitchen', at: '88% 50%', title: 'Kitchen', text: 'We put the light in front of you, on the wall above the counter. With only a ceiling light you work in your own shadow.' },
+  { id: 'chair', image: 'landing-chair', at: '82% 50%', title: 'Reading chair', text: 'We sit in the chair to set the height of the lamp. The light should reach the page, with the bulb out of sight.' },
+  { id: 'stairs', image: 'stairs-night', at: '50% 50%', title: 'Stairs', text: 'Small lights beside the steps stay on all night, so you can come down for water without turning on the main light.' }
+];
+
+/** What a lighting plan includes, in the order the client gets it. */
+const LIGHTING_PLAN = [
+  ['A drawing of every room', 'It marks each lamp, socket and switch, and what each switch turns on.'],
+  ['A shopping list', 'Every lamp and bulb to buy, with the price of each.'],
+  ['A meeting with your electrician', 'We go through the drawing together before the walls are closed.'],
+  ['An evening to set it up', 'When everything is fitted, we come back after dark to set the dimmers.']
+] as const;
+
 const lit = (b: ContentBuilder, id: string) => {
   (b.nodes[id] as InstanceNode).itemOverrides = {
     card: hourStyles(([ground, ink]) => ({ base: { background: ground, color: tok(ink) } })),
@@ -109,7 +124,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
     id: 'studio',
     name: 'Studio',
     description:
-      'A design portfolio with a page for each project, told room by room in large photographs. Compare the same corner by day and night, try a lighting study at home or book a seat at the studio table.',
+      'A design portfolio with a page for each project, told room by room in large photographs. Compare a room by day and in the evening, see what a lighting plan includes or book a seat at the studio table.',
     siteTypes: ['portfolio', 'business'],
     tags: ['portfolio', 'design studio', 'interior design', 'architecture', 'photography', 'project gallery', 'case studies', 'consultation', 'workshops', 'lighting'],
     sampleSiteName: 'Hollis & Wren',
@@ -189,67 +204,62 @@ export const STUDIO_KIT: SiteKit = siteKit(
           invitation(b)
         ];
       }),
-      // The two pictures from Home meet on a movable line. A separate reading lamp puts the test within reach at home.
-      kitPage({ key: 'light-study', title: 'Light study', route: '/light-study/', description: 'See the breakfast corner at Ashford by day and at night, then test a reading lamp at home with {siteName}.' }, (b) => [
+      // What the studio does about lighting, for someone choosing a designer before the electrician starts: one room by
+      // day and in the evening, the choice made in three more, what the plan includes, and how to ask for one.
+      kitPage({ key: 'lighting', title: 'Lighting', route: '/lighting/', description: 'Every project by {siteName} comes with a lighting plan. See what is in it and when to ask for one.' }, (b) => [
         b.place('media.compare', {
-          eyebrow: 'The Ashford breakfast corner',
-          heading: 'Where the window leaves off',
+          eyebrow: '',
+          heading: 'Lighting design',
           headingLevel: 'h1',
-          lead: 'At eight in the morning the sun falls across the book. At eight in the evening the lamp picks up on the same page.',
-          firstImage: sampleImage('corner-morning'),
-          firstLabel: '8am',
-          firstCaption: 'The light comes over your shoulder.',
-          secondImage: sampleImage('corner-night'),
-          secondLabel: '8pm',
-          secondCaption: 'The globe brings it down to the table.',
-          sliderLabel: 'Show more of the morning light',
+          lead: 'Every project comes with a lighting plan. It shows where each lamp and switch goes, for daytime and for the evening.',
+          firstImage: sampleImage('dining'),
+          firstLabel: 'By day',
+          firstCaption: 'The window lights the table. Both lamps stay off.',
+          secondImage: sampleImage('dining-evening'),
+          secondLabel: 'In the evening',
+          secondCaption: 'Both lamps are on, each with its own dimmer.',
+          sliderLabel: 'Show more of the room by day',
           dividerColor: tok('color.background'),
-          startPosition: 46
+          startPosition: 46,
+          shape: 'wide'
         }, {
-          variant: { layout: 'split', tone: 'inverse' },
+          variant: { tone: 'inverse' },
           overrides: {
-            root: { base: { paddingBlockEnd: tok('space.2xl') } },
-            heading: { base: { textStyle: tok('text.display'), maxWidth: '10em' } },
-            lead: { base: { maxWidth: '25em' } },
-            frame: { base: { radius: '0px' } }
+            container: { base: { rowGap: tok('space.xl') } },
+            heading: { base: { textStyle: tok('text.h1') } },
+            lead: { base: { maxWidth: '34em', customCss: 'text-wrap: balance' } },
+            firstCaption: { base: { customCss: 'text-wrap: balance' } },
+            secondCaption: { base: { customCss: 'text-wrap: balance' } },
+            frame: { base: { radius: '0px' }, phone: { aspectRatio: '5/4' } }
           }
         }),
-        b.place('media.guide', {
-          eyebrow: 'A lamp for reading',
-          heading: 'Start at the arm of the chair',
-          lead: 'A narrow stool was all that would fit here. We sat down with a book to find out how high the lamp should be.',
-          image: sampleImage('lamp-on'),
-          controlsLabel: 'Three things to check from the chair',
-          notes: [
-            { x: 29, y: 31, title: 'The bottom of the shade', description: 'Sit back. You should see the cloth glowing all round, with the bulb just out of sight.' },
-            { x: 63, y: 39, title: 'The fold of the book', description: 'Hold a page open in your lap. If your hand casts a shadow across the type, move the stool a little closer.' },
-            { x: 34, y: 49, title: 'The books under the lamp', description: 'The stack told us how much taller to make the stool. We took that measurement to the joiner.' }
-          ]
-        }, {
-          overrides: { heading: { base: { textStyle: tok('text.h1') } }, frame: { base: { radius: '0px' } } }
-        }),
-        b.place('layout.split', {}, {
-          variant: { tone: 'muted' },
-          slots: {
-            primary: [
-              b.text('try-title', 'h2', 'Try it tonight', { name: 'Heading', styles: { base: { textStyle: tok('text.display') } } }),
-              b.text('try-text', 'p', 'All you need is the lamp you have and something to read. If the light is still wrong, bring a photo to our next evening at the studio.', { name: 'Invitation', styles: { base: { textStyle: tok('text.lead'), maxWidth: '25em' } } }),
-              b.link('try-link', pageLink('open-studio'), 'Choose an evening', 'primary', { name: 'Open studio', styles: { base: { alignSelf: 'start' } } })
-            ],
-            secondary: [b.place('block.checklist', {
-              heading: 'From your chair',
-              lead: '',
-              completeLabel: 'Ready to read',
-              items: [
-                { task: 'Turn off the ceiling light', note: 'Give your eyes a moment to settle.' },
-                { task: 'Look up from the page', note: 'Can you see the bulb from where you sit?' },
-                { task: 'Read the last line on both pages', note: 'Notice where your hand’s shadow falls.' },
-                { task: 'Reach for the switch', note: 'Can you do it without getting up?' }
-              ]
-            })]
-          },
-          overrides: { container: { base: { 'var:primaryShare': 5, align: 'center' } } }
-        })
+        b.el('rooms', 'section', { name: 'Room by room', styles: { base: { background: tok('color.background'), color: tok('color.text'), paddingBlock: tok('space.section') } } }, [
+          b.el('rooms-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
+            b.text('rooms-title', 'h2', 'How we light each room', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+            b.el('rooms-grid', 'div', { name: 'Rooms', styles: { base: { layout: 'grid', gridTemplate: 'repeat(3, minmax(0, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.2xl') }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, LIT_ROOMS.map(({ id, image, at, title, text }) =>
+              b.el(id, 'article', { name: title, styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px' } } }, [
+                b.image(`${id}-picture`, sampleImage(image), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '4/5', objectPosition: at } } }),
+                b.el(`${id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+                  b.text(`${id}-title`, 'h3', title, { name: 'Title', styles: { base: { textStyle: tok('text.h3') } } }),
+                  b.text(`${id}-text`, 'p', text, { name: 'Text', styles: { base: { textStyle: tok('text.body'), maxWidth: '28em', customCss: 'text-wrap: balance' } } })
+                ])
+              ])))
+          ])
+        ]),
+        b.el('plan', 'section', { name: 'What is included', styles: { base: { background: DAYLIGHT.cool, color: tok('color.inverse'), paddingBlock: tok('space.section') } } }, [
+          b.el('plan-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: LINE, columnGap: tok('space.2xl'), align: 'baseline' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
+            b.el('plan-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [
+              b.text('plan-title', 'h2', 'What you get', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+              b.text('plan-lead', 'p', 'Lighting is part of our design fee. We start on it with the floor plan, before any wiring is done.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '22em', customCss: 'text-wrap: balance' } } })
+            ]),
+            b.el('plan-list', 'ul', { name: 'List', styles: { base: { layout: 'stack', align: 'stretch', gap: '0px' } } }, LIGHTING_PLAN.map(([title, text], n) =>
+              b.el(`plan-${n + 1}`, 'li', { name: title, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: n ? tok('space.lg') : '0px', paddingBlockEnd: n < LIGHTING_PLAN.length - 1 ? tok('space.lg') : '0px', ...(n ? { borderBlockStart: '1px solid color-mix(in srgb, currentColor 14%, transparent)' } : {}) } } }, [
+                b.text(`plan-${n + 1}-title`, 'h3', title, { name: 'Title', styles: { base: { textStyle: tok('text.h3') } } }),
+                b.text(`plan-${n + 1}-text`, 'p', text, { name: 'Text', styles: { base: { textStyle: tok('text.body'), maxWidth: '36em', customCss: 'text-wrap: balance' } } })
+              ])))
+          ])
+        ]),
+        invitation(b, { title: 'Talk to us before the wiring starts', lead: 'Tell us which rooms you are working on and when your electrician is due. We reply within two working days.' })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes a project from the first conversation to handover.' }, (b) => [
         // One room, one day: four strips of the same photograph from first light to after dark, edge to edge, and each
@@ -379,7 +389,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           heading: 'Before you come',
           items: [
             { pageLink: { type: 'entry', target: ASHFORD }, title: 'See Ashford', description: 'A family house in Millbrook we redesigned room by room. Look for a room like the one you want to ask about.' },
-            { pageLink: pageLink('light-study'), title: 'Try the lamp test', description: 'Start with a chair, a book and a light you can move. Bring a picture of the spot where you read.' }
+            { pageLink: pageLink('lighting'), title: 'See how we plan lighting', description: 'Useful before Sofia’s evening on light. Bring a photo of your room, taken after dark.' }
           ]
         }, { variant: { layout: 'directory' } }),
         b.place('contact.visit', {

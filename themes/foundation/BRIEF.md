@@ -70,7 +70,9 @@ Each kit carries its opening through its own pages:
 Work is the light page and the portfolio: six projects,
   each a large picture with its name, the kind of place and where, two to a row, then one invitation across the window. A project opens
   on its own page, the window split down the middle with picture and words changing sides from room to room, the last
-  picture from edge to edge, then the invitation and the next project. Process is one
+  picture from edge to edge, then the invitation and the next project. Lighting is the studio's lighting service: one
+  dining room to drag from day to evening, the choice made in three more rooms, what the plan includes, and a call before
+  the wiring starts. Process is one
   room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then
   the last evening as one passage of things to try in the dark.
   About is one lamp: its light falls down the page on the statement and on the table the practice sits round. Contact is

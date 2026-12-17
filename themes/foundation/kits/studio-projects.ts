@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
       { picture: 'hero', title: 'The living room', text: 'The sofa stands side-on to the window, so nobody has the afternoon sun in their face. The coffee table is solid oak.' }
     ],
     last: { picture: 'dining-dusk', title: 'The dining room', text: 'One wide lamp hangs low over the oak table. It lights the table and leaves the dark green walls in shadow.' },
-    more: { label: 'Read our light study', page: 'light-study' }
+    more: { label: 'How we plan lighting', page: 'lighting' }
   },
   {
     title: 'Ferry Street',

@@ -47,11 +47,12 @@ const PAGE_EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-contai
 const LEAD = { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } as const;
 
 /** The way to get in touch, across the whole window: the last thing on the Work page and after every project. */
-export const invitation = (b: ContentBuilder) =>
+const ASK = { title: 'Have a project in mind?', lead: 'Tell us which rooms you want to change and when you hope to start. We reply within two working days.' };
+export const invitation = (b: ContentBuilder, { title, lead } = ASK) =>
   b.el('start', 'section', { name: 'Invitation', styles: { base: { background: DAYLIGHT.warm, color: tok('color.inverse') } } }, [
     b.el('start-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'center', textAlign: 'center', gap: tok('space.md'), paddingBlock: tok('space.section') } } }, [
-      b.text('start-title', 'h2', 'Have a project in mind?', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-      b.text('start-lead', 'p', 'Tell us which rooms you want to change and when you hope to start. We reply within two working days.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }),
+      b.text('start-title', 'h2', title, { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+      b.text('start-lead', 'p', lead, { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }),
       b.link('start-link', pageLink('contact'), 'Start a project', 'primary', { name: 'Button', styles: { base: { marginBlockStart: tok('space.xs'), background: tok('color.inverse'), color: tok('color.on-inverse') } } })
     ])
   ]);
