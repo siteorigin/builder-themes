@@ -42,7 +42,7 @@
 	let position = $derived(Math.min(100, Math.max(0, startPosition)));
 </script>
 
-<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--layout-${variant_layout}`, `compare--shape-${shape}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--layout-${variant_layout}`, `compare--shape-${shape}`, headingLevel === 'h1' && 'compare--opening', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['compare__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['compare__intro', so_o?.intro]}>
@@ -120,6 +120,11 @@
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
 	}
+	/* Opening a page, it stands as far under the header as every page does. */
+	.compare:where(.compare--opening) {
+		padding-block-start: var(--so-space-hero);
+	}
+
 	.compare:where(.compare--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}

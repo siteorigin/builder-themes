@@ -192,7 +192,7 @@
 	}
 	/* Opening a page, the section takes a page introduction's room above rather than a section's. */
 	.posts:where(.posts--opening) {
-		padding-block-start: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+		padding-block-start: var(--so-space-hero);
 	}
 	:where(.posts--opening.posts--layout-featured) .posts__inner {
 		gap: var(--so-space-xl);

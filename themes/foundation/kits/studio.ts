@@ -167,7 +167,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
       ]),
       // The portfolio: every project's first picture, two to a row, straight under a small title, and one way to ask for
       // the next. A project opens on its own page, under this page's address.
-      kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'Homes and workplaces by {siteName}, in and around Millbrook.' }, (b) => {
+      kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'Interior design projects by {siteName}, from one kitchen to a whole house.' }, (b) => {
         const project = b.el('project', 'article', { name: 'Project', link: { $item: 'entryLink' }, styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px', color: tok('color.inverse'), textDecorationLine: 'none' }, 'base:hover': { color: 'color-mix(in srgb, var(--so-color-inverse) 72%, white)' } } }, [
           b.image('project-picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { ...PHOTO, aspectRatio: '4/5', objectPosition: '22% 50%' } } }),
           b.el('project-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
@@ -177,11 +177,11 @@ export const STUDIO_KIT: SiteKit = siteKit(
         ]);
         (b.nodes as Record<string, GraphNode>).projects = { id: 'projects', kind: 'repeat', name: 'Projects', list: { $query: { collectionId: '@collection:projects' }, empty: 'The first project will be shown here.' }, children: [project] } as GraphNode;
         return [
-          b.el('portfolio', 'section', { name: 'Portfolio', styles: { base: { background: DAYLIGHT.cool, color: tok('color.inverse'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockStart: tok('space.xl') } } }, [
+          b.el('portfolio', 'section', { name: 'Portfolio', styles: { base: { background: DAYLIGHT.cool, color: tok('color.inverse'), paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.section') } } }, [
             b.el('portfolio-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
               b.el('portfolio-title', 'div', { name: 'Title', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', columnGap: tok('space.lg'), customCss: 'align-items: last baseline' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.sm') } } }, [
                 b.text('title', 'h1', 'Work', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-                b.text('lead', 'p', 'Homes and workplaces in and around Millbrook, each planned around the hours it is used.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } })
+                b.text('lead', 'p', 'Interior design projects in and near Millbrook, from one kitchen to a whole house.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } })
               ]),
               b.el('portfolio-grid', 'div', { name: 'Projects', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.2xl') }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, ['projects'])
             ])
@@ -208,7 +208,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         }, {
           variant: { layout: 'split', tone: 'inverse' },
           overrides: {
-            root: { base: { paddingBlock: tok('space.2xl') } },
+            root: { base: { paddingBlockEnd: tok('space.2xl') } },
             heading: { base: { textStyle: tok('text.display'), maxWidth: '10em' } },
             lead: { base: { maxWidth: '25em' } },
             frame: { base: { radius: '0px' } }
@@ -378,7 +378,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Before you come',
           items: [
-            { pageLink: { type: 'entry', target: ASHFORD }, title: 'Walk through Ashford', description: 'Look at the same house at four hours of the day. Which room would you use at each hour?' },
+            { pageLink: { type: 'entry', target: ASHFORD }, title: 'See Ashford', description: 'A family house in Millbrook we redesigned room by room. Look for a room like the one you want to ask about.' },
             { pageLink: pageLink('light-study'), title: 'Try the lamp test', description: 'Start with a chair, a book and a light you can move. Bring a picture of the spot where you read.' }
           ]
         }, { variant: { layout: 'directory' } }),
@@ -428,7 +428,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         }, {
           variant: { layout: 'centered' },
           overrides: {
-            root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') }, phone: { paddingBlockStart: tok('space.lg') } },
+            root: { base: { paddingBlockEnd: tok('space.xl') } },
             container: { base: { rowGap: tok('space.md') } },
             heading: { base: { textStyle: tok('text.display'), color: tok('color.brand') } },
             // Let the room extend beyond the writing measure, right to the edges on a phone.

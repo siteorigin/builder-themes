@@ -14,7 +14,7 @@ const NO_PICTURE = { assetId: null, alt: '' };
 
 /** What a project keeps besides its title, its first picture and its summary. */
 export const PROJECT_FIELDS = {
-  detail: words('What and where', { description: '“Family house in Millbrook, every room”. Under the title on the Work page and on the project’s own.' }),
+  detail: words('What and where', { description: '“Family house, Millbrook”. Under the title on the Work page and on the project’s own.' }),
   beside: words('Text beside the first picture', { multiline: true }),
   rooms: {
     type: 'list' as const,
@@ -50,8 +50,8 @@ const LEAD = { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss:
 export const invitation = (b: ContentBuilder) =>
   b.el('start', 'section', { name: 'Invitation', styles: { base: { background: DAYLIGHT.warm, color: tok('color.inverse') } } }, [
     b.el('start-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'center', textAlign: 'center', gap: tok('space.md'), paddingBlock: tok('space.section') } } }, [
-      b.text('start-title', 'h2', 'Show us your room', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-      b.text('start-lead', 'p', 'Tell us where it is and when you use\u00a0it. We reply within two working days.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }),
+      b.text('start-title', 'h2', 'Have a project in mind?', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+      b.text('start-lead', 'p', 'Tell us which rooms you want to change and when you hope to start. We reply within two working days.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }),
       b.link('start-link', pageLink('contact'), 'Start a project', 'primary', { name: 'Button', styles: { base: { marginBlockStart: tok('space.xs'), background: tok('color.inverse'), color: tok('color.on-inverse') } } })
     ])
   ]);
@@ -96,7 +96,7 @@ export const ROOMS_LAYOUT = collectionLayout(
     // A row is drawn one way or the other, by the choice on its room.
     const room = (side: 'start' | 'end') => halves(b, `room-${side}`, side === 'end' ? 'Room, picture on the right' : 'Room, picture on the left', side, side === 'end' ? DAYLIGHT.cool : DAYLIGHT.warm, { $item: 'image' },
       { base: { height: '50vw', minHeight: '30rem', maxHeight: '46rem', objectPosition: side === 'end' ? '22% 50%' : '50% 70%' } }, [
-        b.text(`room-${side}-title`, 'h2', { $item: 'title' }, { name: 'Heading', when: { $item: 'title' }, styles: { base: { textStyle: tok('text.h2'), maxWidth: '9.5em', customCss: 'text-wrap: balance' } } }),
+        b.text(`room-${side}-title`, 'h2', { $item: 'title' }, { name: 'Heading', when: { $item: 'title' }, styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } } }),
         b.text(`room-${side}-text`, 'p', { $item: 'text' }, { name: 'Text', when: { $item: 'text' }, styles: LEAD })
       ], side === 'end' ? { when: { $item: 'pictureAfter' } } : { unless: { $item: 'pictureAfter' } });
     (b.nodes as Record<string, GraphNode>).rooms = { id: 'rooms', kind: 'repeat', name: 'Rooms', list: { $entry: 'field.rooms' }, children: [room('start'), room('end')] } as GraphNode;

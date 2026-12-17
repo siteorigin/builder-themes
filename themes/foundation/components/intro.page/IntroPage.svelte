@@ -88,7 +88,7 @@
 
 <style>
 	.intro {
-		padding-block: clamp(2.5rem, 1.9rem + 2.6vw, 4.25rem);
+		padding-block: var(--so-space-hero) clamp(2.5rem, 1.9rem + 2.6vw, 4.25rem);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;

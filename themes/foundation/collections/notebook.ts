@@ -109,7 +109,7 @@ export const NOTEBOOK_LAYOUT = collectionLayout(
       } })
     ]);
     return [
-      b.el('article', 'article', { name: 'Note', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingInline: tok('space.sm'), paddingBlockStart: tok('space.sm'), paddingBlockEnd: tok('space.2xl') } } }, [
+      b.el('article', 'article', { name: 'Note', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingInline: tok('space.sm'), paddingBlockEnd: tok('space.2xl') } } }, [
         b.el('sheet', 'div', { name: 'Sheet', styles: { base: SHEET } }, [opening, picture, writing, closing]),
         nav
       ])

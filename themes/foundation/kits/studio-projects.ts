@@ -1,4 +1,4 @@
-/** The Studio kit's sample projects, in the order its Work page shows them. Each is planned around an hour of somebody's day. */
+/** The Studio kit's sample projects, in the order its Work page shows them. Each says what the place is, who uses it and what was done. */
 
 /** The one Home leads to, by the ID its entry is made under. */
 export const ASHFORD = 'en_ashford01';
@@ -8,7 +8,7 @@ interface Project {
   title: string;
   slug: string;
   publishedAt: string;
-  /** What it is, where it is and how much of it was done. */
+  /** The kind of place, and where it is. */
   detail: string;
   excerpt: string;
   /** Beside the first picture, after the summary. */
@@ -25,70 +25,80 @@ export const PROJECTS: Project[] = [
     title: 'Ashford',
     slug: 'ashford',
     publishedAt: '2026-11-12',
-    detail: 'Family house in Millbrook, every room',
-    excerpt: 'We planned it by the hour: where the sun is when they get up, and which lamp they turn on when they come home.',
-    beside: 'At seven the light comes in over the garden. The stair is plastered as one curve, so the light follows it up.',
+    detail: 'Family house, Millbrook',
+    excerpt: 'A full redesign for a family with two children. We planned each room for the time of day they use it.',
+    beside: 'The staircase is plaster and oak. We set it beside the arched window, where it gets the morning sun.',
     picture: 'staircase',
     rooms: [
-      { picture: 'midday', title: 'At noon, the window seat', text: 'The sun comes straight down and nobody wants to face it. So the seat runs along the wall beneath the window, and the bright patch is left on the floor.' },
-      { picture: 'hero', title: 'At four, the living room', text: 'The children are home and the sun is low. The sofa stands side-on to the window, so nobody has to squint.' }
+      { picture: 'midday', title: 'The window seat', text: 'A curved plaster bench runs under the window in the garden room. It sits below the sill, so you can read there at noon without the sun in your eyes.' },
+      { picture: 'hero', title: 'The living room', text: 'The sofa stands side-on to the window, so nobody has the afternoon sun in their face. The coffee table is solid oak.' }
     ],
-    last: { picture: 'dining-dusk', title: 'After dark, one lamp', text: 'It hangs low enough to light the faces round the table, and nothing past the chairs. We left the walls in shadow on purpose.' },
-    more: { label: 'How we chose the light', page: 'light-study' }
+    last: { picture: 'dining-dusk', title: 'The dining room', text: 'One wide lamp hangs low over the oak table. It lights the table and leaves the dark green walls in shadow.' },
+    more: { label: 'Read our light study', page: 'light-study' }
   },
   {
     title: 'Ferry Street',
     slug: 'ferry-street',
     publishedAt: '2026-09-24',
-    detail: 'Apartment for a night nurse, three rooms',
-    excerpt: 'Her day starts at six in the evening, so we planned the apartment from there.',
-    beside: 'At ten in the morning the bedroom has to be dark. The shutters are solid, and the walls and ceiling are one deep plum, so the little light that gets in doesn’t spread.',
+    detail: 'One-bedroom apartment, Millbrook',
+    excerpt: 'An apartment for a nurse who works nights and sleeps during the day.',
+    beside: 'The bedroom has solid shutters, and the walls and ceiling are painted one dark plum. At ten in the morning it is still dark enough to sleep.',
     picture: 'ferry-bedroom',
-    rooms: [{ picture: 'ferry-hall', title: 'A curtain across the hall', text: 'It is thick felt, from the rail to the floor. Drawn at noon, it keeps the living room’s light and noise away from the bedroom door.' }],
-    last: { picture: 'ferry-kitchen', title: 'Breakfast at six in the evening', text: 'The kitchen has no ceiling light. One lamp over the worktop is enough to pour the coffee by.' }
+    rooms: [
+      { picture: 'ferry-hall', title: 'The hall', text: 'A thick felt curtain closes off the bedroom end of the hall. It keeps out light and noise from the living room.' }
+    ],
+    last: { picture: 'ferry-kitchen', title: 'The kitchen', text: 'The cupboards are the same plum, with a walnut worktop. The kitchen is used mostly after dark, so a brass wall lamp lights the counter.' }
   },
   {
     title: 'Quarry Barn',
     slug: 'quarry-barn',
     publishedAt: '2026-07-16',
-    detail: 'Stone barn outside Millbrook, three rooms',
-    excerpt: 'Its owners come up on winter weekends and arrive after dark. The first thing they want is the fire.',
-    beside: 'So the sofa faces the hearth, and the logs are stacked beside it. One lamp in the corner lights the way in.',
+    detail: 'Barn conversion, near Millbrook',
+    excerpt: 'A stone barn turned into a weekend house for the winter.',
+    beside: 'We kept the roof timbers and the stone walls. The sofa faces the hearth, with log storage built in beside it.',
     picture: 'quarry-hearth',
-    rooms: [{ picture: 'quarry-bath', title: 'A bath under the roof', text: 'In the morning the light comes straight down through the roof window and lands on the water. The stone behind it is the barn’s own.' }],
-    last: { picture: 'quarry-window', title: 'A seat inside the wall', text: 'The walls are deep enough to sit in. Snow throws light back through the window, so this is where the book gets read.' }
+    rooms: [
+      { picture: 'quarry-bath', title: 'The bathroom', text: 'The bath stands under a roof window, so it has daylight and nobody can see in. We left the stone wall bare.' }
+    ],
+    last: { picture: 'quarry-window', title: 'The window seat', text: 'The walls are thick enough to sit in. We fitted a cushioned seat in the deepest window, facing the field.' }
   },
   {
     title: 'Alder Lake',
     slug: 'alder-lake',
     publishedAt: '2026-05-28',
-    detail: 'Summer cottage on the water, every room',
-    excerpt: 'It is lived in from June to September, and the day starts on the porch at five.',
-    beside: 'We kept the old windows and hung no curtains. The beds stand right under them, so the first light passes over your head.',
+    detail: 'Lake cottage, near Millbrook',
+    excerpt: 'A wooden cottage on the lake, used from June to September.',
+    beside: 'We repaired the old windows on the sleeping porch and painted the boards a soft green. It sleeps two guests.',
     picture: 'alder-porch',
-    rooms: [{ picture: 'alder-door', title: 'A door for wet things', text: 'You come up from the lake to pegs, a bench and bare boards. The sand is swept straight back out.' }],
-    last: { picture: 'alder-table', title: 'Lunch with the doors open', text: 'The table runs toward the lake and seats whoever comes up from the water. Their towels dry on the chairs.' }
+    rooms: [
+      { picture: 'alder-door', title: 'The entrance', text: 'By the lake door there are pegs, a bench and bare floorboards, for wet towels, boots and sand.' }
+    ],
+    last: { picture: 'alder-table', title: 'The dining room', text: 'The pine table and its benches seat eight. The double doors open straight onto the deck.' }
   },
   {
     title: 'Harbor Yard',
     slug: 'harbor-yard',
     publishedAt: '2026-03-19',
-    detail: 'Workroom for six in a former boat shed',
-    excerpt: 'Six people share one long desk, and they match colors at it until four in the afternoon.',
-    beside: 'So the desk runs under the north windows, where the sun never reaches it. Everyone gets the same light.',
+    detail: 'Shared workroom, Millbrook',
+    excerpt: 'A workroom for a design practice of six, in a former boat shed.',
+    beside: 'Everyone works at one long birch desk under the north-facing roof windows. The light is even all day, with no glare on the desk.',
     picture: 'harbor-desk',
-    rooms: [{ picture: 'harbor-lunch', title: 'Lunch away from the desk', text: 'The counter is on the sunny side, by the yard door. At one o’clock it is the warmest spot in the building.' }],
-    last: { picture: 'harbor-meeting', title: 'A meeting room made of linen', text: 'The blue curtain closes when a client comes and opens again when they leave. The lamp hangs low over the table for meetings that run past four.' }
+    rooms: [
+      { picture: 'harbor-lunch', title: 'The kitchen', text: 'A birch counter with open shelves for cups, plates and bread, next to the yard door.' }
+    ],
+    last: { picture: 'harbor-meeting', title: 'The meeting room', text: 'A blue linen curtain closes off the end of the workroom for client meetings. It slides back when they need the space.' }
   },
   {
     title: 'Mill Row',
     slug: 'mill-row',
     publishedAt: '2026-01-22',
-    detail: 'Kitchen in a brick row house',
-    excerpt: 'The kitchen faces north, and it is busiest at seven in the morning, when the light is flat and gray.',
-    beside: 'We limewashed the walls butter yellow and painted the cupboards to match. The room looks warm before the sun is up.',
+    detail: 'Kitchen, Millbrook',
+    excerpt: 'A new kitchen for a brick row house.',
+    beside: 'The room faces north, so the daylight is cool and gray. We painted the walls and cupboards butter yellow to warm it up.',
     picture: 'mill-kitchen',
-    rooms: [{ picture: 'mill-pantry', title: 'A pantry with its own light', text: 'Open the door and the bulb comes on. On a winter morning you can find the oats without lighting the whole kitchen.' }],
-    last: { picture: 'mill-table', title: 'Breakfast at the window end', text: 'The round table stands at the far end, under the second window. Two people can read the paper there, out of the cook’s way.' }
+    rooms: [
+      { picture: 'mill-pantry', title: 'The pantry', text: 'It has shelves from floor to ceiling, behind a door that matches the cupboards. The light comes on when you open it.' }
+    ],
+    last: { picture: 'mill-table', title: 'The breakfast table', text: 'A round walnut table fits at the window end, clear of the cooking. It seats two, or four at a squeeze.' }
   }
 ];

@@ -47,8 +47,8 @@ export function servicesPage(b: ContentBuilder): string[] {
     b.el('services', 'section', {
       name: 'Services and prices',
       styles: {
-        base: { position: 'relative', paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.section'), color: tok('color.text'), background: tok('color.background') },
-        phone: { paddingBlock: tok('space.2xl') }
+        base: { position: 'relative', paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.section'), color: tok('color.text'), background: tok('color.background') },
+        phone: { paddingBlockEnd: tok('space.2xl') }
       }
     }, [
       // With neither left nor right fixed the band starts at the inline start, just as the price column does.
@@ -75,7 +75,7 @@ export function questionsPage(b: ContentBuilder): string[] {
     b.place('faq.list', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: '' }, {
       variant: { tone: 'inverse', layout: 'headlines' },
       overrides: {
-        root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } },
+        root: { base: { paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.2xl') } },
         container: { base: { rowGap: tok('space.xl') } },
         heading: { base: { textStyle: tok('text.h3'), color: tok('color.accent') } },
         summary: { base: { paddingBlock: tok('space.lg') }, phone: { paddingBlock: tok('space.md') } },
@@ -110,7 +110,7 @@ export function policyPage(b: ContentBuilder, full: string): string[] {
       points: IN_SHORT.map(([title, text]) => ({ title, text }))
     }, {
       overrides: {
-        root: { base: { paddingBlockStart: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.2xl') } },
+        root: { base: { paddingBlockStart: tok('space.hero') } },
         heading: { base: { textStyle: tok('text.display') } },
         paragraph: { base: { fontSize: 'clamp(1.375rem, 1.05rem + 1.35vw, 2.125rem)', lineHeight: '1.42', letterSpacing: '-0.01em' } },
         title: { base: { fontSize: '1.12em' } }
@@ -138,7 +138,7 @@ export function processPage(b: ContentBuilder): string[] {
       stages: STAGES.map(({ name, you, us, end }) => ({ title: name, first: you, second: us, outcome: end })),
       actionLabel: 'Book the first call',
       actionLink: pageLink('contact')
-    })
+    }, { overrides: { container: { base: { paddingBlockStart: tok('space.hero') } } } })
   ];
 }
 
@@ -151,7 +151,7 @@ const LENGTHS = [
 /** Pricing: the packages hang side by side from one line like lengths of cloth, and the more there is in one, the longer it is. */
 export function pricingPage(b: ContentBuilder): string[] {
   return [
-    b.el('prices', 'section', { name: 'Packages', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('prices', 'section', { name: 'Packages', styles: { base: { paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('prices-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md'), paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } } }, [
         b.text('prices-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.display') } } }),
         b.text('prices-lead', 'p', 'The longer it is, the more of it we do. Whichever you take, the price is agreed in writing first.', { name: 'Introduction', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
@@ -180,7 +180,7 @@ const ASK = [
 /** Team: a band of colour for each person, the name as large as the window allows, and what to ask them. */
 export function teamPage(b: ContentBuilder): string[] {
   return [
-    b.el('team-top', 'section', { name: 'Title', styles: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+    b.el('team-top', 'section', { name: 'Title', styles: { base: { paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } } }, [
       b.text('team-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { ...ACROSS, textStyle: tok('text.h1') } } })
     ]),
     b.el('team', 'section', { name: 'People', styles: { base: { layout: 'stack', gap: '0px' } } }, ASK.map((p, n) => {
@@ -204,7 +204,7 @@ export function aboutPage(b: ContentBuilder): string[] {
       b.text(`${id}-text`, 'p', text, { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em' } } })
     ]);
   return [
-    b.el('story', 'section', { name: 'The story', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.3xl'), ...ground('color.surface-alt', 'color.text'), overflow: 'hidden' }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('story', 'section', { name: 'The story', styles: { base: { paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.3xl'), ...ground('color.surface-alt', 'color.text'), overflow: 'hidden' }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('story-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)', columnGap: tok('space.lg'), rowGap: tok('space.xl') }, phone: { layout: 'stack', gap: tok('space.md') } } }, [
         b.text('story-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), columnSpan: 'full' } } }),
         half('then', 'Then', 'Two of us and a van', 'We worked on family homes around Millbrook, a room at a time, and did the measuring in the evenings once the children were in bed.', { base: { alignSelf: 'start', customCss: 'grid-column: 1; grid-row: 2' }, phone: {} }),
@@ -226,7 +226,7 @@ export function contactPage(b: ContentBuilder): string[] {
   const words = (id: string, t: string) => b.text(id, 'span', t, { name: 'Words' });
   const way = (id: string, t: string, type: 'tel' | 'email', target: string) => b.link(id, { type, target }, t, 'link', { name: 'Link', styles: { base: { color: tok('color.brand'), textDecorationLine: 'underline', fontFamily: 'inherit', textDecorationThickness: '0.06em', customCss: 'display: inline; font-size: inherit; font-weight: inherit; line-height: inherit; letter-spacing: inherit; text-underline-offset: 0.14em' } } });
   return [
-    b.el('reach', 'section', { name: 'How to reach us', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockStart: tok('space.2xl') } } }, [
+    b.el('reach', 'section', { name: 'How to reach us', styles: { base: { paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.section') } } }, [
       b.el('reach-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg') } } }, [
         b.text('reach-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand') } } }),
         b.el('reach-sentence', 'p', { name: 'Sentence', styles: { base: { textStyle: tok('text.display'), layout: 'block', lineHeight: '1.18' }, phone: { layout: 'block', fontSize: 'clamp(1.5rem, 8vw, 2.5rem)', lineHeight: '1.22' } } }, [
@@ -257,7 +257,7 @@ const ROOMS = [
  * the words, so a photograph set as its background takes its place and no words ever lie on it. */
 export function portfolioPage(b: ContentBuilder): string[] {
   return [
-    b.el('covers-top', 'section', { name: 'Title', styles: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+    b.el('covers-top', 'section', { name: 'Title', styles: { base: { paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } } }, [
       b.text('covers-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { ...ACROSS, textStyle: tok('text.display') } } })
     ]),
     b.el('covers', 'section', { name: 'Projects', styles: { base: { layout: 'grid', gap: '0px', customCss: 'grid-template-columns: repeat(auto-fit, minmax(min(100%, max(22rem, 34%)), 1fr))' }, phone: { layout: 'stack', gap: '0px' } } }, ROOMS.map((r, n) => {
@@ -286,7 +286,7 @@ export function visitPage(b: ContentBuilder): string[] {
       b.text(`${id}-${n + 1}-text`, 'p', text, { name: 'Text', styles: { base: { maxWidth: '30em', ...answer } } })
     ])));
   return [
-    b.el('address', 'section', { name: 'The address', styles: { base: { ...ground('color.brand', 'color.on-brand'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') } } }, [
+    b.el('address', 'section', { name: 'The address', styles: { base: { ...ground('color.brand', 'color.on-brand'), paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.3xl') } } }, [
       b.el('address-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg') } } }, [
         b.text('address-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3') } } }),
         b.text('address-place', 'p', '12 Harbor Lane, Millbrook', { name: 'Address', styles: { base: { textStyle: tok('text.display'), fontSize: 'clamp(3.25rem, 0.5rem + 13.5vw, 13rem)', lineHeight: '0.95', letterSpacing: '-0.04em' } } }),
@@ -320,7 +320,7 @@ export function letterPage(b: ContentBuilder): string[] {
     }, {
       variant: { layout: 'letter', tone: 'card' },
       overrides: {
-        root: { base: { paddingBlockStart: tok('space.2xl') } },
+        root: { base: { paddingBlockStart: tok('space.hero') } },
         opening: { base: { fontSize: 'clamp(3.25rem, 0.5rem + 14vw, 12rem)', lineHeight: '0.95', letterSpacing: '-0.04em' } },
         body: { base: { textStyle: tok('text.h3'), fontWeight: '400', lineHeight: '1.5' } }
       }

@@ -54,7 +54,7 @@
 </script>
 
 <section
-	class={['guide', 'so-section', `guide--tone-${variant_tone}`, `guide--layout-${variant_layout}`, so_o?.root, className]}
+	class={['guide', 'so-section', `guide--tone-${variant_tone}`, `guide--layout-${variant_layout}`, headingLevel === 'h1' && 'guide--opening', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['guide__inner', so_o?.container]}>
@@ -151,6 +151,11 @@
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
 	}
+	/* Opening a page, it stands as far under the header as every page does. */
+	.guide:where(.guide--opening) {
+		padding-block-start: var(--so-space-hero);
+	}
+
 	.guide:where(.guide--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}

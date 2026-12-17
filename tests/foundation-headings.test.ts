@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { FOUNDATION_PACK } from '../themes/foundation';
 
 /** Foundation's headings under the pointer, and the icon beside a title that opens (themes/foundation/REVIEW.md D12). */
 const styles = (file: string) => readFileSync(`themes/foundation/components/${file}.svelte`, 'utf8').split('<style>')[1]!;
@@ -60,4 +61,28 @@ it('draws every dividing line in one shade', () => {
   );
   expect(shades.length).toBeGreaterThan(30);
   expect(shades.filter((s) => !s.endsWith(' 14%'))).toEqual([]);
+});
+
+/** REVIEW.md D17: a page starts as far under the header as every other, unless a picture or a scene runs up to the header. */
+describe("Foundation's pages", () => {
+  const OPEN_EDGE_TO_EDGE = ['studio home', 'studio about', 'layout landing'];
+  type Spacing = { paddingBlock?: unknown; paddingBlockStart?: unknown } | undefined;
+  type Opener = { kind: string; componentId?: string; styles?: Record<string, Spacing>; overrides?: { root?: Record<string, Spacing> } };
+  const pages = [
+    ...FOUNDATION_PACK.pageLayouts!.map((l) => [`layout ${l.id}`, l.tree] as const),
+    ...FOUNDATION_PACK.siteKits!.flatMap((k) => k.pages.map((p) => [`${k.id} ${p.key}`, p.tree] as const))
+  ].filter(([id]) => !OPEN_EDGE_TO_EDGE.includes(id));
+  const start = (spacing: Spacing) => spacing?.paddingBlockStart ?? spacing?.paddingBlock;
+
+  it.each(pages)('start the same distance under the header (%s)', (_, tree) => {
+    const first = tree!.nodes[tree!.rootIds[0]!] as unknown as Opener;
+    const own = first.kind === 'element' ? first.styles : first.overrides?.root;
+    expect([start(own?.tablet), start(own?.phone)]).toEqual([undefined, undefined]);
+    if (start(own?.base)) return expect(start(own?.base)).toEqual({ token: 'space.hero' });
+    // Nothing set on the page: the section keeps the distance itself. The process layout sets it on the sheet inside.
+    const inner = (first.overrides as Record<string, Record<string, Spacing>> | undefined)?.container;
+    if (start(inner?.base)) return expect(start(inner?.base)).toEqual({ token: 'space.hero' });
+    const file = readdirSync(`themes/foundation/components/${first.componentId}`).find((f) => f.endsWith('.svelte'))!;
+    expect(styles(`${first.componentId}/${file.replace('.svelte', '')}`)).toContain('--so-space-hero');
+  });
 });

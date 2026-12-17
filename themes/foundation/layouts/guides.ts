@@ -40,7 +40,7 @@ export function serviceDetail(b: ContentBuilder): string[] {
           ])
         ]
       },
-      overrides: { container: { base: { 'var:primaryShare': 7, align: 'center' } } }
+      overrides: { root: { base: { paddingBlockStart: tok('space.hero') } }, container: { base: { 'var:primaryShare': 7, align: 'center' } } }
     }),
     roomTimetable(b),
     roomQuestions(b)

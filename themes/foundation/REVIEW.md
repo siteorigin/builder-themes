@@ -35,6 +35,7 @@ Measures in characters are estimated at 0.5 em a character.
 | D14 | **Tables.** Ruled as the price list is: one hairline for each row and the same one under the column names, which are small labels in the link color. A short row name (a week, a day, a size) is set as a list's names are, `text.h3`, smaller in a phone's column so a long day fits on one line. Where the last column is the answer, the values before it are muted. A total keeps its heavier line | Round 15 | Picked by the author from three versions. 23 process and table sections on other sites: 9 columns side by side, 5 ruled rows led by a large number, time or title, 3 tables on a white card, 3 steps down a line, 3 plain tables, all on software sites | `data.table`, `block.table`; `layouts/guides.ts` | `tests/foundation-headings.test.ts`; every case of both at 360 and 1280 |
 | D15 | **One line shade.** Every line that divides rows or sections is 1 px of the ground's own text color at 14%, so it is as light on cream as on sand, and shows on the dark grounds. Card edges, controls, dotted price leaders, a table's total, a summary's strong rules and the page header's accent rule are other things and keep their own | Round 18 | Picked by the author from five live versions: 10, 14, 18, 22 and 30% | Every component with a ruled list; `collections/article.ts` | `tests/foundation-headings.test.ts`, "draws every dividing line in one shade" |
 | D16 | **Work is the portfolio.** It lists the projects, a large picture each, two to a row, and ends on one invitation across the window. A project has a page under it, with the split window Work had in round 29. The list is the Projects collection, so a new project appears in it | Round 31 | The Work page of 17 residential studios: 15 open on many projects | `kits/studio.ts`, `kits/studio-projects.ts`, `collections/rooms.ts` | `tests/content.test.ts`, "the Studio kit" |
+| D17 | **One gap under the header.** A page that does not open with a picture or a scene running up to the header starts `space.hero` below it: 66 px at 1280, 46 at 768 and 32 at 360. It counts to the box of the first words, picture or sheet | Round 32 | The gap Foundation already used most, on the pages that open with `hero.split`. Eleven residential studios' portfolio pages start between 35 and 110 px under their menu | `media.compare`, `media.guide`, `contact.form`, `hero.screenshot`, `intro.page`, `blog.posts`, `base.css.ts`, the kits and the page layouts | `tests/foundation-headings.test.ts`, "start the same distance under the header" |
 
 ## Round 1: Gate B, 2026-12-15, `61945dd2`
 
@@ -575,3 +576,29 @@ Rounds 28 and 29 compared how eleven studios open a single project, which is not
 | 31.2 | A visitor with a workplace sees nothing for them | Workplaces: 0, though the footer names them | No picture of one | Structure | A1 | D16 | Harbor Yard, a workroom in a boat shed. Fifteen new photographs for five projects | 0 → 1 |
 | 31.3 | The page's one invitation sits in the last row's right half | Work, 1280 | Round 29 | Structure | A1 | D16 | Across the whole window, after the last project and at the end of each project's page | Half → full width |
 | 31.4 | The menu does not say where a project's page is | Every page under another, in the three kits | `shell.header` marked the exact page alone | Component | A2 | None | The section's link is marked on the pages under it | None → "Work" |
+
+## Round 32: plain words on Work, and one gap under the header
+
+Base `71d6e200`. The author's notes on Work: the opening line repeats itself and is not clear, "Show us your room" does not say what for, and the theme has no decided gap under the header for a page without a large picture.
+
+### Benchmark
+
+Fifteen residential studios' portfolio and contact pages, read for their wording.
+
+| | Found |
+|---|---|
+| Line under the title | Most have none. Zoë Feldman and Rose Uniacke have one sentence |
+| Names | The house or street, then what it is or where: "Kensington Townhouse", "Surrey, Hillside Edwardian, San Francisco" |
+| What was done | Elizabeth Roberts says it in one sentence: a restoration, a gut renovation, a new house |
+| Invitation | Always "project": "Have a project in mind?" (Studio Peake), "Start your project" (Katie Hodges), "Project inquiries" |
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 32.1 | The gap under the header differs from page to page | First words, picture or sheet, 1280: 24 to 105 px in the three kits | Each section and page set its own | Spacing | A2 | D17 | Every page, the index and the page layouts take `space.hero` | 24 to 105 → 66 |
+| 32.2 | Work's opening line says "around" twice and not what the page is | Work | Round 31 | Copy | A1 | None | "Interior design projects in and near Millbrook, from one kitchen to a whole house." | Rewritten |
+| 32.3 | The invitation does not say what it is for | Work and the six projects | Round 31 | Copy | A1 | None | "Have a project in mind?", then what to tell us and when we reply | Rewritten |
+| 32.4 | A project's text describes a mood before the work | The six projects | Round 31 | Copy | A1 | None | Each gives the kind of place and where, who uses it and what was done | Rewritten |
+
+Business's Whole house opens on a floor plan drawn in code, which starts at the same 66 px. The page layouts were checked by the test and not looked at in a browser.

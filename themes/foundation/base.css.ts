@@ -539,4 +539,7 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
 export const FOUNDATION_BASE_CSS = `/* Foundation theme base styles */
-${SHARED_BASE_CSS}`;
+${SHARED_BASE_CSS}
+/* A collection's index starts as far under the header as every other page does (REVIEW.md, D17). */
+main .so-archive.so-archive { padding-block-start: var(--so-space-hero); }
+`;

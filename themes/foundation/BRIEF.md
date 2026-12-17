@@ -68,7 +68,7 @@ Each kit carries its opening through its own pages:
   last lamp beside the invitation. One line runs down the page, five twelfths in, and words and pictures start or stop on
   it. Blocks stand one section apart, from the title to the hero's edge and from the last block to the footer included.
 Work is the light page and the portfolio: six projects,
-  each a large picture with its name and what it was, two to a row, then one invitation across the window. A project opens
+  each a large picture with its name, the kind of place and where, two to a row, then one invitation across the window. A project opens
   on its own page, the window split down the middle with picture and words changing sides from room to room, the last
   picture from edge to edge, then the invitation and the next project. Process is one
   room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then

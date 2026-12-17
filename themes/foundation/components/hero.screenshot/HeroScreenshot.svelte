@@ -125,7 +125,7 @@
 
 <style>
 	.hero {
-		padding-block: clamp(2rem, 1.4rem + 2.6vw, 3.5rem) clamp(3rem, 2rem + 4vw, 6rem);
+		padding-block: var(--so-space-hero) clamp(3rem, 2rem + 4vw, 6rem);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;

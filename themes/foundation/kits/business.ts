@@ -135,7 +135,6 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           ]
         }, { overrides: {
           // D1 Rhythm: an opening on the header's own ground starts by an opening's room, as Home's words do.
-          root: { base: { paddingBlockStart: tok('space.hero') } },
           lead: OPENING_LEAD,
           heading: OPENING_HEADING,
           frame: { base: { radius: '0px' } }
