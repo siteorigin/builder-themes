@@ -72,9 +72,8 @@ Work is the light page and the portfolio: six projects,
   on its own page, the window split down the middle with picture and words changing sides from room to room, the last
   picture from edge to edge, then the invitation and the next project. Lighting is the studio's lighting service: one
   dining room to drag from day to evening, the choice made in three more rooms, what the plan includes, and a call before
-  the wiring starts. Process is one
-  room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then
-  the last evening as one passage of things to try in the dark.
+  the wiring starts. Process says what happens, how long it takes and what it costs: one room from morning to night with
+  a stage under each strip, the floor plan the client can change, four common questions and the first visit.
   About is one lamp: its light falls down the page on the statement and on the table the practice sits round. Contact is
   the site's question over four windows at four hours, each an answer, with the form, the phone and the email under them.
 - **Journal, a notebook kept in public:** Home is the notebook lying open: the newest note's drawing and its first thought crossed

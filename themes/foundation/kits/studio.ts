@@ -22,21 +22,6 @@ const HOURS: Record<string, [ground: string | ReturnType<typeof tok>, ink: strin
   four: [tok('color.accent'), 'color.inverse'],
   dark: [tok('color.inverse'), 'color.on-inverse']
 };
-const hourStyles = (style: (hour: [string | ReturnType<typeof tok>, string]) => ResponsiveStyles) => ({ list: 'items', items: Object.fromEntries(Object.entries(HOURS).map(([id, hour]) => [id, style(hour)])) });
-
-/** Four columns as wide as the picture's four strips, each on the light of its own hour; on a phone, four bands down the page. */
-const UNDER_THE_STRIPS = {
-  root: { base: { paddingBlock: '0px', paddingInline: '0px' } },
-  container: { base: { maxWidth: '100%' } },
-  grid: { base: { gridTemplate: 'repeat(4, minmax(0, 1fr))', gap: '0px' }, phone: { gridTemplate: 'minmax(0, 1fr)' } },
-  card: {
-    base: { borderBlockStart: '0px solid transparent', paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') },
-    tablet: { paddingInline: tok('space.md'), paddingBlock: tok('space.lg') },
-    phone: { columnGap: '0px', paddingInline: tok('container.gutter'), paddingBlock: tok('space.lg') }
-  },
-  cardTitle: { base: { textStyle: tok('text.h2'), fontSize: 'clamp(1.5rem, 2.9vw, 3.25rem)' }, tablet: { textStyle: tok('text.h3') }, phone: { textStyle: tok('text.h2') } }
-};
-
 /** Who sits where at the round table, each beside their own things: ten o'clock, two o'clock and six. */
 const PLACES: { id: string; name: string; brings: string; at: StyleProps }[] = [
   { id: 'hannah', name: 'Hannah Wells', brings: 'Brings the plan and a pencil. Walks the house with you, draws every room and answers for the whole.', at: { columnStart: '1', alignSelf: 'center', textAlign: 'end', customCss: 'grid-row: 1' } },
@@ -72,14 +57,6 @@ const CAPTION_TABLET = { customCss: 'text-wrap: pretty; min-height: 3lh' } as co
 const BEFORE_FOOTER = 'calc(var(--so-space-section) - var(--so-space-3xl))';
 const BEFORE_FOOTER_SMALL = 'calc(var(--so-space-section) - var(--so-space-2xl))';
 
-/** The last walk through the finished rooms: a thing to do, and the question it answers. */
-const WALK = [
-  ['Sit down.', 'Can you read without seeing the bulb?'],
-  ['Open the cupboard.', 'Does its door stand in its own light?'],
-  ['Go up to bed.', 'Can you find the first step?'],
-  ['Come back down for water.', 'Did you need the big light?']
-] as const;
-
 /** Three rooms on the Lighting page, each with the one choice that matters most in it. */
 const LIT_ROOMS = [
   { id: 'counter', image: 'ferry-kitchen', at: '88% 50%', title: 'Kitchen', text: 'We put the light in front of you, on the wall above the counter. With only a ceiling light you work in your own shadow.' },
@@ -95,13 +72,19 @@ const LIGHTING_PLAN = [
   ['An evening to set it up', 'When everything is fitted, we come back after dark to set the dimmers.']
 ] as const;
 
-const lit = (b: ContentBuilder, id: string) => {
-  (b.nodes[id] as InstanceNode).itemOverrides = {
-    card: hourStyles(([ground, ink]) => ({ base: { background: ground, color: tok(ink) } })),
-    cardText: hourStyles(([, ink]) => ({ base: { color: tok(ink) } }))
-  };
-  return id;
-};
+/** The four stages of a project on the Process page, one under each strip of the picture: what happens, how long it takes. */
+const STAGES = [
+  { id: 'visit', hour: 'dawn', title: 'First visit', time: '2 hours, $350', text: 'We measure the rooms and ask how you use them. Then we send you a fixed fee for the design.' },
+  { id: 'design', hour: 'noon', title: 'Design', time: '4 to 6 weeks', text: 'We draw the rooms, choose the materials and plan the lighting. You approve it all before we order.' },
+  { id: 'building', hour: 'four', title: 'Building work', time: '8 to 18 weeks', text: 'We order everything and visit every week. You get an update from us each Friday.' },
+  { id: 'handover', hour: 'dark', title: 'Handover', time: '1 day', text: 'We place the furniture, set the lights with you after dark and list anything left to fix.' }
+];
+const QUESTIONS = [
+  ['What does the design fee cover?', 'The drawings, the lighting plan, the samples and a list of everything to buy, with prices. We agree the fee with you before we start.'],
+  ['Who does the building work?', 'Your contractor, or one we have worked with before. You pay them directly, and we check the work at each visit.'],
+  ['Can we stay at home during the work?', 'Usually, if we do one room at a time. We tell you in advance which days you will be without water or a kitchen.'],
+  ['Can you do just one room?', 'Yes. One room goes through the same four stages and usually takes about three months.']
+] as const;
 
 // Seed the programme and its form together. Each remains independently editable in the site.
 const EVENINGS = [
@@ -261,58 +244,50 @@ export const STUDIO_KIT: SiteKit = siteKit(
         ]),
         invitation(b, { title: 'Talk to us before the wiring starts', lead: 'Tell us which rooms you are working on and when your electrician is due. We reply within two working days.' })
       ]),
-      kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes a project from the first conversation to handover.' }, (b) => [
-        // One room, one day: four strips of the same photograph from first light to after dark, edge to edge, and each
-        // stage of the work standing under the hour it is named for.
-        b.place('hero.screenshot', {
-          eyebrow: '',
-          heading: 'We begin with the clock',
-          lead: 'North light turns a green wall gray by four. So we choose nothing until we know when you will be in the room.',
-          primaryLabel: '',
-          secondaryLabel: '',
-          image: sampleImage('hours'),
-          caption: ''
-        }, { variant: { frame: 'edge' }, overrides: {
-          heading: { base: { textStyle: tok('text.h1') } },
-          media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '2/1' } }
-        } }),
-        // The page title above introduces these four hours. Without a title of its own, the grid starts with H2 items.
-        lit(b, b.place('features.grid', {
-          visual: 'none',
-          eyebrow: '',
-          heading: '',
-          headingLevel: 'h1',
-          lead: '',
-          items: [
-            { id: 'dawn', icon: 'phone', title: 'First light', description: 'The first call. Fifteen minutes, free. You say which room matters most and when you are usually in it.', linkLabel: '' },
-            { id: 'noon', icon: 'ruler', title: 'Noon', description: 'The visit. Two hours, $350. We measure everything, and mark on the floor where the light lands and where it gives out.', linkLabel: '' },
-            { id: 'four', icon: 'palette', title: 'Four o’clock', description: 'A week of samples. Timber, cloth and paint stay in the room with you. We redraw whatever looks wrong by then.', linkLabel: '' },
-            { id: 'dark', icon: 'lamp', title: 'After dark', description: 'The last evening. Once the trades have gone we come back, set every lamp with you and list what is still to put right.', linkLabel: '' }
-          ]
-        }, { id: 'hours', variant: { layout: 'four-columns' }, overrides: UNDER_THE_STRIPS })),
-        // What there is to hold: the plan, unrolled on the floor of the room it is of, in that room's own light.
-        b.el('plan', 'section', { name: 'The plan', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlockStart: tok('space.3xl') }, phone: { gap: tok('space.lg'), paddingBlockStart: tok('space.2xl') } } }, [
-          b.el('plan-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md') } } }, [
-            b.text('plan-title', 'h2', 'Yours to draw on', { name: 'Heading', styles: { base: { textStyle: tok('text.display') } } }),
-            b.text('plan-text', 'p', 'We unroll the plan on the floor of the room itself, every wall, window and socket to scale, with two ways to arrange it. Take the blue pencil. The sofa in this one was better off in the sun, so we drew it again.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '38em' } } })
+      // For someone deciding whether to get in touch: what happens, how long it takes and what it costs. One room from
+      // morning to night with a stage under each strip, the plan they can change, four questions and the first visit.
+      kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How a project with {siteName} runs: the four stages, how long each one takes and what it costs.' }, (b) => [
+        b.el('stages', 'section', { name: 'The four stages', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.xl'), paddingBlockStart: tok('space.hero') } } }, [
+          b.el('opening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md') } } }, [
+            b.text('title', 'h1', 'How we work', { name: 'Heading', styles: { base: { textStyle: tok('text.h1') } } }),
+            b.text('lead', 'p', 'Most projects take three to six months. Here is what happens at each stage and how long it takes.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: balance' } } })
           ]),
-          b.image('plan-picture', sampleImage('plan-floor'), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover', radius: '0px' }, phone: { aspectRatio: '5/4', objectPosition: '45% 50%' } } })
-        ]),
-        // The last evening, as one passage: what to do in the dark, and in the lamp's colour what to ask when you have.
-        b.el('last-walk', 'section', { name: 'The last walk', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl'), background: tok('color.inverse'), color: tok('color.on-inverse') }, phone: { paddingBlock: tok('space.2xl') } } }, [
-          b.el('last-walk-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-            b.text('walk-title', 'h2', 'On the last evening, walk it with us in the dark', { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), color: tok('color.on-inverse') } } }),
-            b.el('walk-passage', 'p', { name: 'What to try', styles: { base: { textStyle: tok('text.h1'), layout: 'block', fontWeight: '400', lineHeight: '1.28' }, phone: { layout: 'block', fontWeight: '400', fontSize: '1.75rem', lineHeight: '1.32' } } }, WALK.flatMap(([act, ask], n) => [
-              b.text(`walk-do-${n + 1}`, 'span', act, { name: 'Do', styles: { base: { color: tok('color.on-inverse') } } }),
-              b.text(`walk-ask-${n + 1}`, 'span', ask, { name: 'Ask', styles: { base: { color: tok('color.accent') } } })
-            ])),
-            b.text('walk-text', 'p', 'We check every door, drawer and lamp together and write down what is left. The list is yours. Putting it right is ours.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), maxWidth: '34em' } } }),
-            b.el('first-visit', 'div', { name: 'The first visit', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xl'), rowGap: tok('space.md'), paddingBlockStart: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.lg') } } }, [
-              b.link('visit-button', pageLink('contact'), 'Arrange the first visit', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } }),
-              b.text('visit-text', 'p', 'Two hours at home, $350. The notes are yours to keep.', { name: 'What it costs', styles: { base: { textStyle: tok('text.body'), color: tok('color.on-inverse') } } })
-            ])
+          b.el('day', 'div', { name: 'Picture and stages', styles: { base: { layout: 'stack', align: 'stretch', gap: '0px' } } }, [
+            b.image('day-picture', sampleImage('hours'), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '3/1', objectPosition: '50% 45%' }, phone: { aspectRatio: '2/1' } } }),
+            b.el('stage-list', 'ol', { name: 'Stages', styles: { base: { layout: 'grid', gridTemplate: 'repeat(4, minmax(0, 1fr))', gap: '0px', align: 'stretch' }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, STAGES.map(({ id, hour, title, time, text }) => {
+              const [ground, ink] = HOURS[hour]!;
+              return b.el(id, 'li', { name: title, styles: {
+                base: { layout: 'stack', gap: tok('space.sm'), background: ground, color: tok(ink), minWidth: '0px', paddingBlock: tok('space.xl'), paddingInlineStart: tok('container.gutter'), paddingInlineEnd: tok('space.lg') },
+                tablet: { paddingBlock: tok('space.lg'), paddingInlineEnd: tok('space.xs') },
+                phone: { paddingBlock: tok('space.lg'), paddingInlineEnd: tok('container.gutter') }
+              } }, [
+                b.el(`${id}-head`, 'div', { name: 'Stage and time', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+                  b.text(`${id}-title`, 'h2', title, { name: 'Stage', styles: { base: { textStyle: tok('text.h3') } } }),
+                  b.text(`${id}-time`, 'p', time, { name: 'Time', styles: { base: { textStyle: tok('text.body'), fontWeight: '600' } } })
+                ]),
+                b.text(`${id}-text`, 'p', text, { name: 'Text', styles: { base: { textStyle: tok('text.body'), maxWidth: '28em', customCss: 'text-wrap: balance' } } })
+              ]);
+            }))
           ])
-        ])
+        ]),
+        b.el('plan', 'section', { name: 'The plan', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.xl'), paddingBlockStart: tok('space.section') } } }, [
+          b.el('plan-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md') } } }, [
+            b.text('plan-title', 'h2', 'Change anything on the plan', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+            b.text('plan-text', 'p', 'We bring the floor plan to your home and you mark what you want to move. Here it was the sofa. Two rounds of changes are part of the design fee.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: balance' } } })
+          ]),
+          b.image('plan-picture', sampleImage('plan-floor'), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '2/1' }, phone: { aspectRatio: '5/4', objectPosition: '45% 50%' } } })
+        ]),
+        b.el('questions', 'section', { name: 'Questions', styles: { base: { background: DAYLIGHT.cool, color: tok('color.inverse'), paddingBlock: tok('space.section') } } }, [
+          b.el('questions-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
+            b.text('questions-title', 'h2', 'Common questions', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+            b.el('questions-grid', 'div', { name: 'Questions', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', columnGap: tok('space.2xl'), rowGap: tok('space.xl') }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, QUESTIONS.map(([question, answer], n) =>
+              b.el(`question-${n + 1}`, 'div', { name: question, styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+                b.text(`question-${n + 1}-title`, 'h3', question, { name: 'Question', styles: { base: { textStyle: tok('text.h3') } } }),
+                b.text(`question-${n + 1}-text`, 'p', answer, { name: 'Answer', styles: { base: { textStyle: tok('text.body'), maxWidth: '32em', customCss: 'text-wrap: balance' } } })
+              ])))
+          ])
+        ]),
+        invitation(b, { title: 'Book your first visit', lead: 'Tell us which rooms you want to change. We reply within two working days to arrange a time.' })
       ]),
       // The About layout, telling the studio's own story: who does what on a project.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind {siteName}.' }, (b) => [
