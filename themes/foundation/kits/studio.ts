@@ -89,6 +89,9 @@ const GROUND = {
 /** From the window's edge to the page's, so words in half a window still start or stop where the header does. */
 const PAGE_EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
 
+/** Two things said side by side under one picture: a step below the headings that have a picture to themselves. */
+const SHARED = { textStyle: tok('text.h2'), fontSize: 'clamp(2rem, 1.25rem + 1.6vw, 2.625rem)' } as const;
+
 /** An hour of the tour: half the window its picture, half its words, with no space round either. `at` is the picture's side. */
 const halfHour = (
   b: ContentBuilder,
@@ -98,8 +101,8 @@ const halfHour = (
   const [pictureColumn, wordsColumn, inner, outer] = hour.at === 'start' ? [1, 2, 'start', 'end'] : [2, 1, 'end', 'start'];
   return b.el(hour.id, 'section', { name: hour.name, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', align: 'stretch', background: hour.ground, color: tok('color.inverse') }, phone: { layout: 'stack', align: 'stretch' } } }, [
     b.image(`${hour.id}-picture`, sampleImage(hour.picture), { name: 'Picture', styles: { base: { ...PHOTO, objectPosition: hour.spot, height: first ? 'calc(100svh - 76px)' : '50vw', minHeight: '30rem', maxHeight: first ? '60rem' : '46rem', customCss: `grid-row: 1; grid-column: ${pictureColumn}` }, ...(first ? { tablet: { height: '75vw' } } : {}), phone: { height: 'auto', minHeight: '0px', maxHeight: 'none', aspectRatio: '1/1' } } }),
-    b.el(`${hour.id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', align: 'start', justify: 'center', gap: tok('space.md'), paddingBlock: tok('space.2xl'), customCss: `grid-row: 1; grid-column: ${wordsColumn}; padding-inline-${inner}: var(--so-space-3xl); padding-inline-${outer}: ${PAGE_EDGE}` }, phone: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.section'), customCss: 'padding-inline: var(--so-container-gutter)' } } }, [
-      b.text(`${hour.id}-title`, hour.tag, hour.title, { name: 'Heading', styles: { base: { textStyle: tok(first ? 'text.h1' : 'text.h2') } } }),
+    b.el(`${hour.id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', align: 'start', justify: 'center', gap: tok('space.md'), paddingBlock: tok('space.2xl'), customCss: `grid-row: 1; grid-column: ${wordsColumn}; padding-inline-${inner}: var(--so-space-3xl); padding-inline-${outer}: ${PAGE_EDGE}` }, tablet: { customCss: `padding-inline-${inner}: var(--so-space-2xl)` }, phone: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.section'), customCss: 'padding-inline: var(--so-container-gutter)' } } }, [
+      b.text(`${hour.id}-title`, hour.tag, hour.title, { name: 'Heading', styles: { base: { textStyle: tok(first ? 'text.h1' : 'text.h2'), ...(first ? {} : { maxWidth: '9em' }) } } }),
       ...hour.text.map((text, i) => b.text(`${hour.id}-text-${i + 1}`, 'p', text, { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }))
     ])
   ]);
@@ -198,24 +201,24 @@ export const STUDIO_KIT: SiteKit = siteKit(
           text: ['A family house, planned by the hour: where the sun is when they get up, and which lamp they turn on when they come home.', 'At seven the light comes in over the garden. The stair is plastered as one curve, so the light follows it up.']
         }),
         halfHour(b, {
-          id: 'noon', name: 'Midday', tag: 'h2', title: 'At noon, the window seat', picture: 'midday', at: 'end', spot: '22% 50%', ground: GROUND.seven,
+          id: 'noon', name: 'Midday', tag: 'h2', title: 'At noon, the\u00a0window\u00a0seat', picture: 'midday', at: 'end', spot: '22% 50%', ground: GROUND.seven,
           text: ['The sun comes straight down and nobody wants to face it. So the seat runs along the wall beneath the window, and the bright patch is left on the floor.']
         }),
         halfHour(b, {
-          id: 'four', name: 'Four in the afternoon', tag: 'h2', title: 'At four, the living room', picture: 'hero', at: 'start', spot: '50% 70%', ground: GROUND.noon,
+          id: 'four', name: 'Four in the afternoon', tag: 'h2', title: 'At four, the\u00a0living\u00a0room', picture: 'hero', at: 'start', spot: '50% 70%', ground: GROUND.noon,
           text: ['The children are home and the sun is low. The sofa stands side-on to the window, so nobody has to squint.']
         }),
         b.el('dark', 'section', { name: 'After dark', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
           b.image('dark-picture', sampleImage('dining-dusk'), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '2/1', maxHeight: 'calc(100svh - 76px)' }, phone: { aspectRatio: '1/1', maxHeight: 'none' } } }),
           b.el('dark-under', 'div', { name: 'Under the picture', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', align: 'start', paddingBlockStart: tok('space.3xl'), paddingBlockEnd: BEFORE_FOOTER }, tablet: { paddingBlockEnd: BEFORE_FOOTER_SMALL }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.section'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: BEFORE_FOOTER_SMALL } } }, [
-            b.el('dark-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.md'), customCss: 'padding-inline-end: var(--so-space-3xl)' }, phone: { customCss: 'padding-inline-end: 0' } } }, [
-              b.text('dark-title', 'h2', 'After dark, one lamp', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-              b.text('dark-text', 'p', 'It hangs low enough to light the faces round the table, and nothing past the chairs. We left the walls in shadow on purpose.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } }),
+            b.el('dark-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.md'), customCss: 'padding-inline-end: var(--so-space-3xl)' }, tablet: { customCss: 'padding-inline-end: var(--so-space-lg)' }, phone: { customCss: 'padding-inline-end: 0' } } }, [
+              b.text('dark-title', 'h2', 'After dark, one lamp', { name: 'Heading', styles: { base: SHARED } }),
+              b.text('dark-text', 'p', 'It hangs low enough to light the faces round the table, and nothing past the chairs. We left the walls in shadow on purpose.', { name: 'Text', styles: { base: { textStyle: tok('text.body'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }),
               b.link('dark-link', pageLink('light-study'), 'How we chose the light', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the light study', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px' } } })
             ]),
             b.el('start', 'div', { name: 'Start', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.md'), customCss: 'padding-inline-start: var(--so-space-3xl)' }, phone: { customCss: 'padding-inline-start: 0' } } }, [
-              b.text('start-title', 'h2', 'Show us your room', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-              b.text('start-lead', 'p', 'Tell us where it is and when you use it. We reply within two working days.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em' } } }),
+              b.text('start-title', 'h2', 'Show us your room', { name: 'Heading', styles: { base: SHARED } }),
+              b.text('start-lead', 'p', 'Tell us where it is and when you use it. We reply within two working days.', { name: 'Lead', styles: { base: { textStyle: tok('text.body'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }),
               b.link('start-link', pageLink('contact'), 'Start a project', 'primary', { name: 'Button', styles: { base: { marginBlockStart: tok('space.xs') } } })
             ])
           ])
@@ -490,7 +493,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
       copyright: '© {year} {siteName}. Interior design for homes and small workplaces.'
     }, { overrides: {
       root: { base: { customCss: 'background-image: radial-gradient(ellipse 46rem 24rem at 12% 112%, color-mix(in srgb, var(--so-color-accent) 46%, transparent), transparent)' }, phone: { customCss: 'background-image: radial-gradient(ellipse 26rem 18rem at 12% 106%, color-mix(in srgb, var(--so-color-accent) 46%, transparent), transparent)' } },
-      tagline: { base: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), maxWidth: '20em', customCss: 'text-wrap: balance' } },
+      tagline: { base: { customCss: 'text-wrap: balance' } },
       columns: { base: { rowGap: tok('space.2xl') } }
     } })]
   }

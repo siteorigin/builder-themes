@@ -525,3 +525,20 @@ About, read against the decisions the first four pages settled.
 | 29.2 | Work shares Home's line, two of its pictures and its dark grounds | Work and Home, 1280 | Round 28 | Composition | B | Replaces round 28's layout | Split down the middle, sides changing at each hour; daylight grounds until the last picture; the living room at four in place of the front door. The stair stays on both, as Home's way to this house | 2 shared pictures → 1 |
 | 29.3 | The closing is a strip of its own under another strip | Work, 1280 | Round 28 | Composition | B | D8 | Beside the last hour's words, on the same middle line, the button under its line | 2 strips → 1 |
 | 29.4 | On a tablet the opening runs nearly the whole height of the screen | Work, 768: 948 px tall | This round | Rhythm | B | None | Three quarters of the window's width | 948 → 576 px |
+
+## Round 30: Gate B, 2026-12-17, `86f44569`
+
+### Notes
+
+- The footer: is the ratio between the site's title and the text below it correct?
+- "After dark, one lamp" runs at the size of a heading with a row to itself.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 30.1 | Studio's tagline is larger than the other kits' | Footer, 1280: title 30 px over 20.6, 1.5 to 1; Business and Journal 30 over 17, 1.8 to 1 | A Studio override kept from round 21, against the round 4 decision | Type | A2 | D9 | Override removed, size and color both | 20.6 → 17 px |
+| 30.2 | The site's title is set in two weights on one page | Studio: 460 in the header, 500 in the footer | `shell.footer` takes `text.h3`'s weight, the header `text.h2`'s | Type | A2 | D9 | The header's weight and tracking in every kit | 500 → 460; Business 560 → 530 |
+| 30.3 | Two headings share a row at the size of one | Work, 1280: 52 px, as "At four, the living room" | Round 29 | Type | B | None | A step down for both, with body text under them | 52 → 40 px; 20.6 → 17 |
+| 30.4 | "At noon, the / window seat" breaks inside the phrase | Work, 12 widths | Round 29 | Type | B | None | The line breaks after the comma, in both headings of the kind | After "the" → after the comma |
+

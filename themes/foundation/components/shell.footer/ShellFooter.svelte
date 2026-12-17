@@ -219,14 +219,14 @@
 		gap: var(--so-space-xs);
 		max-width: 28em;
 	}
-	/* The name signs off at the size the header sets it (REVIEW.md D9). */
+	/* The name signs off at the size and weight the header sets it (REVIEW.md D9). */
 	.footer__name {
 		font-family: var(--so-font-display);
 		/* design-lint-allow literal-font-size: the header's own scale for the name, which no text style carries yet */
 		font-size: clamp(1.625rem, 1.5rem + 0.5vw, 1.875rem);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
 	/* Beside a logo, or in one row with the links, the name is a label. */
