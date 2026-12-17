@@ -197,7 +197,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Lighting design',
           headingLevel: 'h1',
-          lead: 'Every project comes with a lighting plan that shows where each lamp and switch goes.',
+          lead: 'Every project comes with a lighting plan. It shows where each lamp and switch goes, for daytime and for the evening.',
           firstImage: sampleImage('dining'),
           firstLabel: 'By day',
           firstCaption: 'The window lights the table. Both lamps stay off.',
@@ -213,9 +213,9 @@ export const STUDIO_KIT: SiteKit = siteKit(
           overrides: {
             container: { base: { rowGap: tok('space.2xl') }, phone: { rowGap: tok('space.xl') } },
             // The lead adds 8px of its own to this gap.
-            intro: { base: { ...OVER_A_PICTURE, gap: tok('space.md'), marginInline: 'auto' }, phone: { gap: tok('space.xs') } },
+            intro: { base: { ...OVER_A_PICTURE, gap: tok('space.md'), maxWidth: '100%', marginInline: 'auto' }, phone: { gap: tok('space.xs') } },
             heading: { base: { textStyle: tok('text.h1') } },
-            lead: { base: { maxWidth: '26em', customCss: 'text-wrap: balance' } },
+            lead: { base: { maxWidth: '36em', customCss: 'text-wrap: pretty' }, phone: { customCss: 'text-wrap: balance' } },
             firstCaption: { base: { customCss: 'text-wrap: balance' } },
             secondCaption: { base: { customCss: 'text-wrap: balance' } },
             frame: { base: { radius: '0px' }, phone: { aspectRatio: '5/4' } }
@@ -255,7 +255,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.el('stages', 'section', { name: 'The four stages', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.2xl'), paddingBlockStart: tok('space.hero') }, phone: { gap: tok('space.xl') } } }, [
           b.el('opening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg'), ...OVER_A_PICTURE }, phone: { gap: tok('space.md') } } }, [
             b.text('title', 'h1', 'How we work', { name: 'Heading', styles: { base: { textStyle: tok('text.h1') } } }),
-            b.text('lead', 'p', 'Most projects take three to six months. Here is what happens at each stage and how long it takes.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } })
+            b.text('lead', 'p', 'Most projects take three to six months. Here is what happens at each stage and how long it takes.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' }, phone: { customCss: 'text-wrap: balance' } } })
           ]),
           b.el('day', 'div', { name: 'Picture and stages', styles: { base: { layout: 'stack', align: 'stretch', gap: '0px' } } }, [
             b.image('day-picture', sampleImage('hours'), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '3/1', objectPosition: '50% 45%' }, phone: { aspectRatio: '2/1' } } }),
@@ -278,7 +278,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.el('plan', 'section', { name: 'The plan', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.2xl'), paddingBlockStart: tok('space.section') }, phone: { gap: tok('space.xl') } } }, [
           b.el('plan-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg'), ...OVER_A_PICTURE }, phone: { gap: tok('space.md') } } }, [
             b.text('plan-title', 'h2', 'Change anything on the plan', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-            b.text('plan-text', 'p', 'We bring the floor plan to your home and you mark what you want to move. Here it was the sofa. Two rounds of changes are part of the design fee.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } })
+            b.text('plan-text', 'p', 'We bring the floor plan to your home and you mark what you want to move. Here it was the sofa. Two rounds of changes are part of the design fee.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' }, phone: { customCss: 'text-wrap: balance' } } })
           ]),
           b.image('plan-picture', sampleImage('plan-floor'), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '2/1' }, phone: { aspectRatio: '5/4', objectPosition: '45% 50%' } } })
         ]),
