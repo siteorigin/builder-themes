@@ -197,7 +197,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Lighting design',
           headingLevel: 'h1',
-          lead: 'Every project comes with a lighting plan. It shows where each lamp and switch goes, for daytime and for the evening.',
+          lead: 'Every project comes with a lighting plan that shows where each lamp and switch goes.',
           firstImage: sampleImage('dining'),
           firstLabel: 'By day',
           firstCaption: 'The window lights the table. Both lamps stay off.',
@@ -214,7 +214,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
             container: { base: { rowGap: tok('space.xl') } },
             intro: { base: { ...OVER_A_PICTURE, marginInline: 'auto' } },
             heading: { base: { textStyle: tok('text.h1') } },
-            lead: { base: { maxWidth: '34em', customCss: 'text-wrap: balance' } },
+            lead: { base: { maxWidth: '26em', customCss: 'text-wrap: balance' } },
             firstCaption: { base: { customCss: 'text-wrap: balance' } },
             secondCaption: { base: { customCss: 'text-wrap: balance' } },
             frame: { base: { radius: '0px' }, phone: { aspectRatio: '5/4' } }
@@ -254,7 +254,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.el('stages', 'section', { name: 'The four stages', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.xl'), paddingBlockStart: tok('space.hero') } } }, [
           b.el('opening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md'), ...OVER_A_PICTURE } } }, [
             b.text('title', 'h1', 'How we work', { name: 'Heading', styles: { base: { textStyle: tok('text.h1') } } }),
-            b.text('lead', 'p', 'Most projects take three to six months. Here is what happens at each stage and how long it takes.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: balance' } } })
+            b.text('lead', 'p', 'Most projects take three to six months. Here is what happens at each stage and how long it takes.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } })
           ]),
           b.el('day', 'div', { name: 'Picture and stages', styles: { base: { layout: 'stack', align: 'stretch', gap: '0px' } } }, [
             b.image('day-picture', sampleImage('hours'), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '3/1', objectPosition: '50% 45%' }, phone: { aspectRatio: '2/1' } } }),
@@ -277,7 +277,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.el('plan', 'section', { name: 'The plan', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.xl'), paddingBlockStart: tok('space.section') } } }, [
           b.el('plan-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md'), ...OVER_A_PICTURE } } }, [
             b.text('plan-title', 'h2', 'Change anything on the plan', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
-            b.text('plan-text', 'p', 'We bring the floor plan to your home and you mark what you want to move. Here it was the sofa. Two rounds of changes are part of the design fee.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: balance' } } })
+            b.text('plan-text', 'p', 'We bring the floor plan to your home and you mark what you want to move. Here it was the sofa. Two rounds of changes are part of the design fee.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } })
           ]),
           b.image('plan-picture', sampleImage('plan-floor'), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '2/1' }, phone: { aspectRatio: '5/4', objectPosition: '45% 50%' } } })
         ]),
