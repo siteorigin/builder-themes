@@ -22,6 +22,7 @@ export const FOUNDATION_MEDIA: PackMediaSource[] = [
   photo('dining-evening', 'dining-evening.jpg', 'Dining room in the evening', 'The same dining table at night, with the lamp over it and the lamp on the sideboard lit'),
   photo('dining-dusk', 'dining-dusk.jpg', 'Dining room at dusk', 'A long dark oak table under one wide glowing lamp, in a deep green room at dusk'),
   photo('staircase', 'staircase.jpg', 'Staircase', 'A curved plaster staircase with pale oak treads beside an arched window'),
+  photo('team-evening', 'team-evening.jpg', 'The studio in the evening', 'The three designers at the round table under its lamp, working on a floor plan with samples'),
   photo('stairs-night', 'stairs-night.jpg', 'Staircase at night', 'Oak stairs after dark, each step lit by a small lamp low in the plaster wall'),
   photo('lamp-on', 'lamp-on.jpg', 'Lamp left on', 'A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor'),
   photo('door', 'door.jpg', 'Open door', 'A dark green front door standing ajar at dusk, warm light on the steps'),

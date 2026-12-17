@@ -89,6 +89,7 @@ describe("Foundation's content", () => {
       ['dining-evening', 'Dining room in the evening', 'The same dining table at night, with the lamp over it and the lamp on the sideboard lit', 'CC0-1.0'],
       ['dining-dusk', 'Dining room at dusk', 'A long dark oak table under one wide glowing lamp, in a deep green room at dusk', 'CC0-1.0'],
       ['staircase', 'Staircase', 'A curved plaster staircase with pale oak treads beside an arched window', 'CC0-1.0'],
+      ['team-evening', 'The studio in the evening', 'The three designers at the round table under its lamp, working on a floor plan with samples', 'CC0-1.0'],
       ['stairs-night', 'Staircase at night', 'Oak stairs after dark, each step lit by a small lamp low in the plaster wall', 'CC0-1.0'],
       ['lamp-on', 'Lamp left on', 'A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor', 'CC0-1.0'],
       ['door', 'Open door', 'A dark green front door standing ajar at dusk, warm light on the steps', 'CC0-1.0'],

@@ -674,3 +674,27 @@ The titles of Lighting and Process do not work on the left. Ten studios' service
 The leads were too narrow: balanced into two even lines, their text ran 583 px wide on Lighting and 489 on Process. Two pages lay theirs out as ours are, across the page under the title, in boxes 704 px (Brilliant Lighting) and 799 px wide (BGD). Ours is now 743 px and fills its first line. Three narrower ones do not compare: two stand in a column beside something else and one is set at 14 px.
 
 The block was cramped too. From the title's baseline to the top of the lead's capitals, five pages leave 24, 43, 51, 58 and 80 px; ours left 35. Under the lead, Brilliant Lighting, the closest layout, leaves 89 px to its picture; ours left 41. Three spacings were compared on both pages. The middle one was chosen, 43 and 57 px: the looser one pulled the title and lead apart and pushed Process's stages down the first screen.
+
+## Round 35: About says who the studio is and shows the three people
+
+Base `32773e73`. Studio's About page, taken up after Lighting and Process were agreed.
+
+### What the page is for
+
+Someone who likes the work and is deciding whether to let the studio into their home wants to know who they would be dealing with. It succeeds when they trust the people enough to get in touch. The old page was a drawn lamp over a riddle, "We set the lamp when you are sitting down", with three names round a photograph of a table and no faces.
+
+### Benchmark
+
+Round 17's fourteen About pages, mostly interior designers: all say who they are in the first words or under the first picture, eleven show portraits with names. Studio pages listed on ArchiPro, 1stDibs and HGTV word it the same way: "We are a small and friendly team" with the founders named (Smyth & Smyth), "Meet the Team" with names and roles (Britt Design Group), the year and founder (Daf&Co).
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 35.1 | The page never says who the studio is | About | Kit | Clarity | A1 | None | "About Hollis & Wren", then "We are a small interior design studio in Millbrook" | 0 → first line |
+| 35.2 | The three people have no faces and no roles | About | Kit | Structure | A1 | Round 17 | A portrait, name, role and what each does | 0 → 3 portraits |
+| 35.3 | The opening is a drawing of a lamp | About, 1280: 860 px of drawn shade and light | Kit | Composition | A1 | The author's note on drawings | A photograph of the three at the studio table in the evening, made for this page | Drawing → photograph |
+| 35.4 | The closing asks for two things in a band of its own | About | Kit | Structure | A1 | D8 | The studio and its evenings have a section of their own; the page ends on the shared invitation | 2 actions → 1 |
+| 35.5 | The link to the evenings is pale orange on cream | About, 1280 | The link's default color | Contrast | A2 | None | The ground's own ink | Unreadable → dark |
+
+New photograph: `team-evening.jpg`, the three people from the portraits at the round table under its lamp. Checked at eleven widths from 320 to 1920 for overflow, broken pictures, short last lines and small targets.

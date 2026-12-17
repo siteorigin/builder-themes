@@ -22,24 +22,12 @@ const HOURS: Record<string, [ground: string | ReturnType<typeof tok>, ink: strin
   four: [tok('color.accent'), 'color.inverse'],
   dark: [tok('color.inverse'), 'color.on-inverse']
 };
-/** Who sits where at the round table, each beside their own things: ten o'clock, two o'clock and six. */
-const PLACES: { id: string; name: string; brings: string; at: StyleProps }[] = [
-  { id: 'hannah', name: 'Hannah Wells', brings: 'Brings the plan and a pencil. Walks the house with you, draws every room and answers for the whole.', at: { columnStart: '1', alignSelf: 'center', textAlign: 'end', customCss: 'grid-row: 1' } },
-  { id: 'sofia', name: 'Sofia Alvarez', brings: 'Brings cloth, timber and one brass fitting. Chooses and orders every material, lamp and piece of furniture.', at: { columnStart: '3', alignSelf: 'center', customCss: 'grid-row: 1' } },
-  { id: 'marcus', name: 'Marcus Lee', brings: 'Brings the diary and your keys. Runs the dates and the trades, and writes to you every Friday.', at: { columnStart: '2', textAlign: 'center', maxWidth: '30rem', customCss: 'grid-row: 2; justify-self: center' } }
-];
-
-/** Lamplight from the shade down to the floor: flat, and cut away at both sides so it widens from the lamp to the window. */
-const SHADE = 'min(36rem, 88%)';
-const PHONE_SHADE = 'min(17rem, 85%)';
-const lamplight = (shade: string) => {
-  const side = `calc((100% - ${shade}) / 2 + 1px) 100%`;
-  return `background-image: linear-gradient(to bottom right, var(--so-color-inverse) 50%, transparent 50.2%), linear-gradient(to bottom left, var(--so-color-inverse) 50%, transparent 50.2%); background-size: ${side}; background-position: 0 0, 100% 0; background-repeat: no-repeat`;
-};
-/** Dark metal, catching a little light in the middle. */
-const metal = (light: number) => `linear-gradient(90deg, color-mix(in srgb, var(--so-color-on-inverse) ${light / 2}%, var(--so-color-inverse)), color-mix(in srgb, var(--so-color-on-inverse) ${light}%, var(--so-color-inverse)) 45%, color-mix(in srgb, var(--so-color-on-inverse) ${light / 3}%, var(--so-color-inverse)))`;
-/** The headline's lines, each longer than the one above it, as the light is. */
-const UNDER_THE_LAMP = 'We set\nthe lamp when\nyou are sitting down';
+/** The three people on the About page: what each one does on a project, and who to ask for what. */
+const PEOPLE = [
+  { id: 'hannah', name: 'Hannah Wells', role: 'Founder and lead designer', image: 'person-1', text: 'Walks the house with you on the first visit, draws every room and leads the design.' },
+  { id: 'sofia', name: 'Sofia Alvarez', role: 'Interior designer', image: 'person-3', text: 'Chooses and orders the materials, lamps and furniture, and brings the samples to your home.' },
+  { id: 'marcus', name: 'Marcus Lee', role: 'Project manager', image: 'person-2', text: 'Books the trades, keeps the dates and writes to you every Friday while the work is on.' }
+] as const;
 
 /** The room in the form widens at both ends of the line. */
 const widen = (margin: string) => ({ marginInlineStart: margin, marginInlineEnd: margin });
@@ -294,38 +282,46 @@ export const STUDIO_KIT: SiteKit = siteKit(
         ]),
         invitation(b, { title: 'Book your first visit', lead: 'Tell us which rooms you want to change. We reply within two working days to arrange a time.' })
       ]),
-      // The About layout, telling the studio's own story: who does what on a project.
-      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind {siteName}.' }, (b) => [
-        // After dark, one lamp: it hangs from the top of the page, the words widen with its light, and the light lands on the
-        // table where the three of them sit. Whoever comes next is asked in from the dark beyond it.
-        b.el('evening', 'section', { name: 'Under the lamp', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), overflow: 'hidden' } } }, [
-          b.el('lamp', 'div', { name: 'Lamp', styles: { base: { layout: 'stack', gap: '0px', align: 'center' } } }, [
-            b.el('cord', 'div', { name: 'Cord', styles: { base: { width: '3px', height: '2.5rem', background: tok('color.accent') }, phone: { height: '1.5rem' } } }, []),
-            b.el('cap', 'div', { name: 'Cap', styles: { base: { width: '3.5rem', height: '1rem', radiusStartStart: '0.5rem', radiusStartEnd: '0.5rem', background: metal(20) }, phone: { width: '2rem', height: '0.625rem' } } }, []),
-            b.el('shade', 'div', { name: 'Shade', styles: { base: { width: SHADE, height: 'min(5rem, 12vw)', background: metal(30), borderBlockEnd: '4px solid var(--so-color-on-inverse)', customCss: 'border-radius: 50% 50% 0 0 / 100% 100% 0 0' }, phone: { width: PHONE_SHADE, height: 'min(2.75rem, 14vw)', borderBlockEnd: '3px solid var(--so-color-on-inverse)' } } }, [])
+      // For someone deciding whether to trust the studio with their home: who they are and where, the three people they
+      // will work with and what each one does, the studio they can visit, and the way to start.
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who {siteName} are: a small interior design studio in Millbrook, and the three people you work with.' }, (b) => [
+        b.el('opening', 'section', { name: 'Who we are', styles: { base: { layout: 'stack', align: 'stretch', gap: tok('space.2xl'), paddingBlockStart: tok('space.hero') }, phone: { gap: tok('space.xl') } } }, [
+          b.el('opening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg'), ...OVER_A_PICTURE }, phone: { gap: tok('space.md') } } }, [
+            b.text('title', 'h1', 'About {siteName}', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } } }),
+            b.text('lead', 'p', 'We are a small interior design studio in Millbrook. The three of us design homes and small workplaces, and the same people stay with your project from the first visit to the last day.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' }, phone: { customCss: 'text-wrap: balance' } } })
           ]),
-          b.el('light', 'div', { name: 'Light', styles: { base: { background: tok('color.accent'), customCss: lamplight(SHADE), color: tok('color.inverse'), width: 'fill', paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl') }, phone: { customCss: lamplight(PHONE_SHADE), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.lg') } } }, [
-            b.text('title', 'h1', UNDER_THE_LAMP, { name: 'Title', styles: { base: { textStyle: tok('text.display'), whiteSpace: 'pre-line', textAlign: 'center', fontSize: 'clamp(2.5rem, 7vw, 6rem)', maxWidth: 'min(92%, max(36rem, 7.7em))', marginInline: 'auto' }, phone: { maxWidth: 'min(92%, 9.4em)', fontSize: 'min(8.6vw, 2.5rem)', lineHeight: '1.1' } } })
-          ]),
-          b.el('pool', 'div', { name: 'Where it lands', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), width: 'fill', marginBlockStart: '-1px', paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section'), customCss: 'border-radius: 0 0 50% 50% / 0 0 18rem 18rem' }, tablet: { paddingBlockEnd: '11rem', customCss: 'border-radius: 0 0 50% 50% / 0 0 9rem 9rem' }, phone: { paddingBlockEnd: '6rem', customCss: 'border-radius: 0 0 50% 50% / 0 0 5rem 5rem' } } }, [
-            b.el('places', 'div', { name: 'Around the table', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { gridTemplate: 'repeat(3, minmax(0, 1fr))' }, phone: { layout: 'stack', gap: tok('space.xl') } } }, [
-              b.image('round-table', sampleImage('round-table'), { name: 'The table from above', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', radius: '50%', columnStart: '2', customCss: 'grid-row: 1' }, tablet: { columnSpan: 'full', maxWidth: '34rem', customCss: 'grid-row: 1; justify-self: center' }, phone: { customCss: 'grid-row: auto' } } }),
-              ...PLACES.map((p) => b.el(p.id, 'div', { name: p.name, styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0px', ...p.at }, tablet: { columnStart: 'auto', alignSelf: 'start', textAlign: 'center', customCss: 'grid-row: 2; justify-self: auto' }, phone: { alignSelf: 'center', textAlign: 'center', maxWidth: '20rem' } } }, [
-                b.text(`${p.id}-name`, 'h2', p.name, { name: 'Name', styles: { base: { textStyle: tok('text.h2'), fontSize: '1.75rem', lineHeight: '1.2' }, tablet: { textStyle: tok('text.h3') } } }),
-                b.text(`${p.id}-brings`, 'p', p.brings, { name: 'What they do', styles: { base: { textStyle: tok('text.lead'), fontSize: '1.1875rem', lineHeight: '1.5' }, tablet: { fontSize: '1.0625rem', lineHeight: '1.5' } } })
-              ]))
-            ])
-          ]),
-          b.el('fourth', 'div', { name: 'Invitation', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg'), align: 'center', paddingBlock: tok('space.section'), textAlign: 'center' } } }, [
-            b.text('fourth-title', 'h2', 'Bring a fourth chair', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), color: tok('color.on-inverse') } } }),
-            b.text('fourth-text', 'p', 'We take one house at a time, and whoever walks your rooms on the first day hands them back on the last. Tell us when you use yours. We reply within two working days.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), maxWidth: '36em' } } }),
-            b.link('fourth-button', pageLink('contact'), 'Start a project', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } }),
-            b.link('take-a-seat', pageLink('open-studio'), 'Join us for an evening', 'link', { name: 'Open studio', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px', align: 'center' } } })
+          b.image('team-picture', sampleImage('team-evening'), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '12/5', objectPosition: '50% 38%' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3', objectPosition: '50% 40%' } } })
+        ]),
+        b.el('people', 'section', { name: 'The team', styles: { base: { paddingBlock: tok('space.section') } } }, [
+          b.el('people-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
+            b.text('people-title', 'h2', 'Meet the team', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+            b.el('people-grid', 'div', { name: 'People', styles: { base: { layout: 'grid', gridTemplate: 'repeat(3, minmax(0, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.2xl') }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, PEOPLE.map(({ id, name, role, image, text }) =>
+              b.el(id, 'article', { name, styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px' } } }, [
+                b.image(`${id}-portrait`, sampleImage(image), { name: 'Portrait', styles: { base: { ...PHOTO, aspectRatio: '4/5' } } }),
+                b.el(`${id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+                  b.el(`${id}-head`, 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+                    b.text(`${id}-name`, 'h3', name, { name: 'Name', styles: { base: { textStyle: tok('text.h3') } } }),
+                    b.text(`${id}-role`, 'p', role, { name: 'Role', styles: { base: { textStyle: tok('text.body'), fontWeight: '600' } } })
+                  ]),
+                  b.text(`${id}-text`, 'p', text, { name: 'Text', styles: { base: { textStyle: tok('text.body'), maxWidth: '28em', customCss: 'text-wrap: balance' } } })
+                ])
+              ])))
           ])
-        ])
+        ]),
+        b.el('studio', 'section', { name: 'The studio', styles: { base: { background: DAYLIGHT.cool, color: tok('color.inverse'), paddingBlock: tok('space.section') } } }, [
+          b.el('studio-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: LINE, columnGap: tok('space.2xl'), align: 'center' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
+            b.image('studio-table', sampleImage('round-table'), { name: 'The table', styles: { base: { ...PHOTO, aspectRatio: '1/1' } } }),
+            b.el('studio-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.md') } } }, [
+              b.text('studio-title', 'h2', 'Visit the studio', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+              b.text('studio-text', 'p', 'We work from a shopfront at 12 Harbor Lane in Millbrook. On the first three Thursdays of each month we keep it open from six to seven. Bring a question about a room, and one of us will sit down with you.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '28em', customCss: 'text-wrap: pretty' }, phone: { customCss: 'text-wrap: balance' } } }),
+              b.link('studio-link', pageLink('open-studio'), 'See the evenings', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To Open studio', styles: { base: { color: tok('color.inverse'), minHeight: '44px' } } })
+            ])
+          ])
+        ]),
+        invitation(b)
       ]),
       kitPage({ key: 'open-studio', title: 'Open studio', route: '/open-studio/', description: 'Join a free Thursday evening at {siteName} in Millbrook. Bring a plan, a paint sample or a list of jobs for one room.' }, (b) => [
-        // The fourth chair from About. Let the round table keep its edge.
+        // The table About's last section shows, where the evenings are held. Let the round table keep its edge.
         b.place('hero.split', {
           eyebrow: 'Open studio',
           heading: 'A seat at our table',
