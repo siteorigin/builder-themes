@@ -662,6 +662,6 @@ Process pages of five interior designers: Studio Sanders, Liz Levin Interiors, B
 | 34.3 | The stages start below the first screen | Process, 1280 by 900: 797 px down | `hero.screenshot` at 5/2 | Composition | A2 | None | The picture is 3/1 from tablet up | 797 → 752 px |
 | 34.4 | The first stage starts 8 px left of the heading | Process, 1280: 32 and 40 px | Kit | Alignment | A2 | None | Each stage starts one page gutter in | 32 → 40 px |
 | 34.5 | The lead sits beside the heading and higher than it, unlike Work and Lighting | Process, 1280 | `hero.screenshot` | Consistency | A2 | None | Under the heading | Beside → under |
-| 34.6 | The last screen is a set of instructions in two colors | Process, 1280: about 700 px | Kit | Clarity | A1 | None | Four common questions, then "Book your first visit" | Removed |
+| 34.6 | The last screen is a set of instructions in two colors | Process, 1280 | Kit | Clarity | A1 | None | Four common questions, then "Book your first visit" | Removed |
 
 Checked at eleven widths from 320 to 1920 for overflow, broken pictures, short last lines and small targets.

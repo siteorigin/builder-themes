@@ -83,7 +83,7 @@ const QUESTIONS = [
   ['What does the design fee cover?', 'The drawings, the lighting plan, the samples and a list of everything to buy, with prices. We agree the fee with you before we start.'],
   ['Who does the building work?', 'Your contractor, or one we have worked with before. You pay them directly, and we check the work at each visit.'],
   ['Can we stay at home during the work?', 'Usually, if we do one room at a time. We tell you in advance which days you will be without water or a kitchen.'],
-  ['Can you do just one room?', 'Yes. One room goes through the same four stages and usually takes about three months.']
+  ['Do you take on single rooms?', 'Yes. A single room goes through the same four stages and usually takes about three months.']
 ] as const;
 
 // Seed the programme and its form together. Each remains independently editable in the site.
