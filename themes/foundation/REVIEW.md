@@ -702,3 +702,10 @@ New photograph: `team-evening.jpg`, the three people from the portraits at the r
 ### The author's note after the round
 
 Does the centered title mean "Meet the team" is centered too? Thirteen About pages, nine of which loaded: where the title above is centered, the team heading is centered too on Chrissy & Co, Studio Duggan and Jo Hamilton, and on Rebecca Winter below its centered statement. The one left heading under a centered title, Burntwood's, stands beside a photograph rather than over a grid. Where the title is on the left, the team heading is on the left as well (Up Studio, Nicola Harding). "Meet the team" is now centered over its portraits; the names and words under each stay at the left. Lighting's "How we light each room", over three photographs under a centered title, is centered for the same reason.
+
+### Title leading
+
+The author asked about the line height of "A seat at our table". The page's first title was set at 1.04 and the one under it at 1.06, tighter than the section headings' 1.1, and on a phone, where it wraps, the two lines nearly touched. Large titles on the bench measured 1.05 (Burntwood), 1.10 (Brilliant Lighting), 1.12 (Studio McGee) and 1.20 (FCI). Both are now 1.1, the same as the section headings. This applies in all three kits.
+
+The six openings that use the gap under the header now carry its value as a fallback, so a site that hasn't set it still gets it.
+

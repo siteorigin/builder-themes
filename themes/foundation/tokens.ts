@@ -78,8 +78,8 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   // Text styles
   // REVIEW.md D4: one factor, two thirds, from a page's opening (text.display, 72 px from 1280) to its section headings
   // (text.h2, 48); text.h1 is the step between, for an opening that shares its row or carries a long line.
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.718rem + 3.478vw, 4.5rem)', lineHeight: '1.04', weight: 530, tracking: '-0.03em' } },
-  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.712rem + 2.391vw, 3.625rem)', lineHeight: '1.06', weight: 530, tracking: '-0.026em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.718rem + 3.478vw, 4.5rem)', lineHeight: '1.1', weight: 530, tracking: '-0.03em' } },
+  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.712rem + 2.391vw, 3.625rem)', lineHeight: '1.1', weight: 530, tracking: '-0.026em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.875rem, 1.435rem + 1.957vw, 3rem)', lineHeight: '1.1', weight: 530, tracking: '-0.02em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: '1.4375rem', lineHeight: '1.25', weight: 560, tracking: '-0.015em' } },
   // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its

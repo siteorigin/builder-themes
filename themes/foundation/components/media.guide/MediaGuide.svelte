@@ -153,7 +153,7 @@
 	}
 	/* Opening a page, it stands as far under the header as every page does. */
 	.guide:where(.guide--opening) {
-		padding-block-start: var(--so-space-hero);
+		padding-block-start: var(--so-space-hero, clamp(2rem, 1rem + 3.9vw, 4.25rem));
 	}
 
 	.guide:where(.guide--tone-muted) {
