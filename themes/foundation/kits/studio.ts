@@ -80,8 +80,7 @@ const WALK = [
 ] as const;
 
 /**
- * The grounds of one day, morning to night, each mixed from the look's own two ends so the page darkens in every look,
- * with the ink that reads on it. `sinks` runs a ground down into the next one behind the picture, never behind words.
+ * The grounds of one day, morning to night, each mixed from the look's own two ends so the page darkens in every look.
  */
 const GROUND = {
   seven: 'color-mix(in srgb, var(--so-color-on-inverse) 45%, white)',
@@ -90,33 +89,39 @@ const GROUND = {
   dusk: 'oklch(from var(--so-color-inverse) calc(l + 0.11) calc(c * 1.35) h)',
   dark: 'var(--so-color-inverse)'
 };
-const sinking = (from: string, to: string, start: string) => `background-image: linear-gradient(to bottom, ${from} ${start}, ${to})`;
-const NIGHTFALL: { id: string; name: string; title: string; text: string; picture: string; ground: StyleProps; ink: string; sinks?: string; reach: ResponsiveStyles }[] = [
-  {
-    id: 'seven', name: 'Seven in the morning', title: 'A day at Ashford', picture: 'staircase', ink: 'color.inverse',
-    text: 'At seven the sun comes in over the garden. The stair is plastered as one curve, so the light follows it up.',
-    ground: { background: GROUND.seven }, sinks: sinking(GROUND.seven, GROUND.noon, '40%'),
-    reach: { base: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover', objectPosition: '50% 60%', radius: '0px' }, phone: { aspectRatio: '1/1' } }
-  },
-  {
-    id: 'noon', name: 'Midday', title: 'A bench for the hard light', picture: 'midday', ink: 'color.inverse',
-    text: 'At noon the sun comes straight down and nobody wants to face it. So the seat runs along the wall beneath the window, and the bright patch is left on the floor.',
-    ground: { background: GROUND.noon }, sinks: sinking(GROUND.noon, GROUND.dusk, '40%'),
-    reach: { base: { width: '72%', aspectRatio: '3/2', objectFit: 'cover', radius: '0px' }, phone: { width: '86%' } }
-  },
-  {
-    id: 'dusk', name: 'Dusk', title: 'The hall light goes on first', picture: 'door', ink: 'color.on-inverse',
-    text: 'It is on a timer, ten minutes before the family gets home. You see the step before you see the door.',
-    ground: { background: tok('color.inverse'), customCss: `background-color: ${GROUND.dusk}` }, sinks: sinking(GROUND.dusk, GROUND.dark, '25%'),
-    reach: { base: { width: '48%', aspectRatio: '1/1', objectFit: 'cover', objectPosition: '24% 50%', radius: '0px' }, phone: { width: '72%' } }
-  },
-  {
-    id: 'dark', name: 'After dark', title: 'After dark, one lamp', picture: 'dining-dusk', ink: 'color.on-inverse',
-    text: 'It hangs low enough to light the faces round the table, and nothing past the chairs. We left the walls in shadow on purpose.',
-    ground: { background: tok('color.inverse') },
-    reach: { base: { width: '32%', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 50%', radius: '0px' }, phone: { width: '60%' } }
-  }
-];
+/** How far the window's edge is from the page's, so a picture can run out to it from the line. */
+const TO_EDGE = 'calc(-1 * max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2)))';
+
+/** One hour with its words on one side of the line and its picture running from the line to the edge of the window. */
+const splitHour = (
+  b: ContentBuilder,
+  hour: { id: string; name: string; title: string; text: string; picture: string; at: 'start' | 'end'; ratio: string; spot: string; ground: StyleProps; ink: string }
+) =>
+  b.el(hour.id, 'section', { name: hour.name, styles: { base: { paddingBlock: tok('space.section'), color: tok(hour.ink), overflow: 'hidden', ...hour.ground } } }, [
+    b.el(`${hour.id}-inner`, 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: LINE, columnGap: tok('space.2xl'), align: 'center' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
+      b.el(`${hour.id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.md'), customCss: `grid-row: 1; grid-column: ${hour.at === 'end' ? 1 : 2}` } } }, [
+        b.text(`${hour.id}-title`, 'h2', hour.title, { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+        b.text(`${hour.id}-text`, 'p', hour.text, { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } })
+      ]),
+      b.el(`${hour.id}-reach`, 'div', { name: 'Out to the edge', styles: { base: { customCss: `grid-row: 1; grid-column: ${hour.at === 'end' ? 2 : 1}; margin-inline-${hour.at}: ${TO_EDGE}` }, phone: { customCss: `margin-inline-${hour.at}: 0` } } }, [
+        b.image(`${hour.id}-picture`, sampleImage(hour.picture), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: hour.ratio, maxHeight: '46rem', objectPosition: hour.spot } } })
+      ])
+    ])
+  ]);
+
+/** An hour across the whole window: its name on one side of the line, what we did on the other, the picture under both. */
+const wideHour = (
+  b: ContentBuilder,
+  hour: { id: string; name: string; tag: 'h1' | 'h2'; title: string; text: string; picture: string; spot: string; ground: StyleProps; ink: string; link?: string }
+) =>
+  b.el(hour.id, 'section', { name: hour.name, styles: { base: { paddingBlockStart: tok('space.section'), color: tok(hour.ink), ...hour.ground } } }, [
+    b.el(`${hour.id}-words`, 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: LINE, columnGap: tok('space.2xl'), rowGap: tok('space.sm'), align: 'baseline', paddingBlockEnd: tok('space.2xl'), ...(hour.link ? {} : { customCss: 'align-items: last baseline' }) }, phone: { layout: 'stack', gap: tok('space.md'), rowGap: tok('space.md'), paddingBlockEnd: tok('space.xl') } } }, [
+      b.text(`${hour.id}-title`, hour.tag, hour.title, { name: 'Heading', styles: { base: { textStyle: tok(hour.tag === 'h1' ? 'text.h1' : 'text.h2') } } }),
+      b.text(`${hour.id}-text`, 'p', hour.text, { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em', rowSpan: hour.link ? '2' : '1', customCss: 'text-wrap: balance' } } }),
+      ...(hour.link ? [b.link(`${hour.id}-link`, pageLink('light-study'), hour.link, 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the light study', styles: { base: { color: tok(hour.ink), minHeight: '44px', customCss: UNDER_LINK } } })] : [])
+    ]),
+    b.image(`${hour.id}-picture`, sampleImage(hour.picture), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '2/1', objectPosition: hour.spot }, phone: { aspectRatio: '1/1' } } })
+  ]);
 
 const lit = (b: ContentBuilder, id: string) => {
   (b.nodes[id] as InstanceNode).itemOverrides = {
@@ -204,32 +209,45 @@ export const STUDIO_KIT: SiteKit = siteKit(
         ])
       ]),
       kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'One house by {siteName}, from first light to after dark.' }, (b) => [
-        // One house through a day, and the page goes dark as it does: each ground sinks into the next behind a picture, and
-        // the pictures draw in as the light's reach does, from the width of the window to the circle of one lamp.
-        ...NIGHTFALL.map((hour) => b.el(hour.id, 'section', { name: hour.name, styles: { base: { layout: 'stack', align: 'center', gap: tok('space.2xl'), paddingBlockStart: tok('space.3xl'), color: tok(hour.ink), ...hour.ground }, phone: { gap: tok('space.xl'), paddingBlockStart: tok('space.2xl') } } }, [
-          b.el(`${hour.id}-words`, 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', align: 'center', gap: tok('space.md'), textAlign: 'center' } } }, [
-            b.text(`${hour.id}-title`, hour.id === 'seven' ? 'h1' : 'h2', hour.title, { name: 'Heading', styles: { base: { textStyle: tok(hour.id === 'seven' ? 'text.display' : 'text.h1'), color: tok(hour.ink), maxWidth: '16em' } } }),
-            b.text(`${hour.id}-text`, 'p', hour.text, { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok(hour.ink), maxWidth: '34em' } } })
-          ]),
-          b.el(`${hour.id}-falls`, 'div', { name: 'Behind the picture', styles: { base: { layout: 'stack', align: 'center', gap: '0px', width: 'fill', ...(hour.sinks ? { customCss: hour.sinks } : {}) } } }, [
-            b.image(`${hour.id}-picture`, sampleImage(hour.picture), { name: 'Picture', styles: hour.reach })
-          ])
-        ])),
+        // One house through a day, and the page goes dark as it does. Each hour is its words, then its picture: wide at
+        // seven and after dark, and between them from Home's line out to one edge of the window, then the other.
+        wideHour(b, {
+          id: 'seven', name: 'Seven in the morning', tag: 'h1', title: 'A day at Ashford', picture: 'staircase', spot: '50% 60%',
+          text: 'One family house, planned by the hour. At seven the sun comes in over the garden, and the stair is plastered as one curve so the light follows it up.',
+          ground: { background: GROUND.seven }, ink: 'color.inverse'
+        }),
+        splitHour(b, {
+          id: 'noon', name: 'Midday', title: 'At noon, the window seat', picture: 'midday', at: 'end', ratio: '4/3', spot: '30% 50%',
+          text: 'The sun comes straight down and nobody wants to face it. So the seat runs along the wall beneath the window, and the bright patch is left on the floor.',
+          ground: { background: GROUND.noon }, ink: 'color.inverse'
+        }),
+        splitHour(b, {
+          id: 'dusk', name: 'Dusk', title: 'At dusk, the front door', picture: 'door', at: 'start', ratio: '1/1', spot: '54% 50%',
+          text: 'The hall light is on a timer, ten minutes before the family gets home. You see the step before you see the door.',
+          ground: { background: tok('color.inverse'), customCss: `background-color: ${GROUND.dusk}` }, ink: 'color.on-inverse'
+        }),
+        wideHour(b, {
+          id: 'dark', name: 'After dark', tag: 'h2', title: 'After dark, one lamp', picture: 'dining-dusk', spot: '50% 50%',
+          text: 'It hangs low enough to light the faces round the table, and nothing past the chairs. We left the walls in shadow on purpose.',
+          ground: { background: tok('color.inverse') }, ink: 'color.on-inverse', link: 'How we chose the light'
+        }),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Show us your room',
           lead: 'Tell us where it is and when you use it. We reply within two working days.',
           primaryLabel: 'Start a project',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See how we chose the light',
-          secondaryLink: pageLink('light-study'),
+          secondaryLabel: '',
+          secondaryLink: { type: 'none' },
           frame: 'band'
         }, {
-          variant: { tone: 'inverse' },
+          variant: { tone: 'inverse', layout: 'compact' },
           overrides: {
-            panel: { base: { paddingBlock: tok('space.3xl') } },
-            heading: { base: { textStyle: tok('text.h2') } },
-            action: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } }
+            panel: { base: { paddingBlockStart: tok('space.section'), paddingBlockEnd: BEFORE_FOOTER }, tablet: { paddingBlockEnd: BEFORE_FOOTER_SMALL }, phone: { paddingBlockEnd: BEFORE_FOOTER_SMALL } },
+            content: { base: { maxWidth: 'none', gap: tok('space.md') } },
+            heading: { base: { textStyle: tok('text.h3'), fontSize: 'clamp(1.625rem, 1.3rem + 1vw, 2.25rem)' } },
+            action: { base: { background: tok('color.brand'), color: tok('color.on-brand') } },
+            lead: { base: { textStyle: tok('text.lead') } }
           }
         })
       ]),

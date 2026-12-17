@@ -67,8 +67,9 @@ Each kit carries its opening through its own pages:
   open at night, one corner at eight in the morning and eight in the evening, the stair of the house it leads to, and the
   last lamp beside the invitation. One line runs down the page, five twelfths in, and words and pictures start or stop on
   it. Blocks stand one section apart, from the title to the hero's edge and from the last block to the footer included.
-  Work is one house through a day, and the page goes dark as it
-  does: pale at seven, black under the last lamp, each picture narrower than the one before. Process is one
+  Work is one house through a day, and the page goes dark as it does, one ground to each hour: pale at seven, sand at
+  noon, blue at dusk, black under the last lamp. The first and last hours run across the window; between them the pictures
+  run from Home's line out to one edge, then the other. Process is one
   room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then
   the last evening as one passage of things to try in the dark.
   About is one lamp: its light falls down the page on the statement and on the table the practice sits round. Contact is
