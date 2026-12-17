@@ -34,6 +34,7 @@ Measures in characters are estimated at 0.5 em a character.
 | D13 | **Steps beside a picture.** With a picture for every step, the opening stands over the steps in one column and the picture is beside both, level with the opening. In one column, on a phone or with a picture missing, the opening stays above the steps | Round 15 | Picked by the author from the old and new layouts drawn on the real page. Broadsheet's D34 has it too; there 3 of 11 product pages with a list beside a picture put the heading in the list's own column | `content.steps-media` | The opening's top level with the picture's at 800, 1280 and 1920; no overflow in any case at 360 and 1280 |
 | D14 | **Tables.** Ruled as the price list is: one hairline for each row and the same one under the column names, which are small labels in the link color. A short row name (a week, a day, a size) is set as a list's names are, `text.h3`, smaller in a phone's column so a long day fits on one line. Where the last column is the answer, the values before it are muted. A total keeps its heavier line | Round 15 | Picked by the author from three versions. 23 process and table sections on other sites: 9 columns side by side, 5 ruled rows led by a large number, time or title, 3 tables on a white card, 3 steps down a line, 3 plain tables, all on software sites | `data.table`, `block.table`; `layouts/guides.ts` | `tests/foundation-headings.test.ts`; every case of both at 360 and 1280 |
 | D15 | **One line shade.** Every line that divides rows or sections is 1 px of the ground's own text color at 14%, so it is as light on cream as on sand, and shows on the dark grounds. Card edges, controls, dotted price leaders, a table's total, a summary's strong rules and the page header's accent rule are other things and keep their own | Round 18 | Picked by the author from five live versions: 10, 14, 18, 22 and 30% | Every component with a ruled list; `collections/article.ts` | `tests/foundation-headings.test.ts`, "draws every dividing line in one shade" |
+| D16 | **Work is the portfolio.** It lists the projects, a large picture each, two to a row, and ends on one invitation across the window. A project has a page under it, with the split window Work had in round 29. The list is the Projects collection, so a new project appears in it | Round 31 | The Work page of 17 residential studios: 15 open on many projects | `kits/studio.ts`, `kits/studio-projects.ts`, `collections/rooms.ts` | `tests/content.test.ts`, "the Studio kit" |
 
 ## Round 1: Gate B, 2026-12-15, `61945dd2`
 
@@ -542,3 +543,35 @@ About, read against the decisions the first four pages settled.
 | 30.3 | Two headings share a row at the size of one | Work, 1280: 52 px, as "At four, the living room" | Round 29 | Type | B | None | A step down for both, with body text under them | 52 → 40 px; 20.6 → 17 |
 | 30.4 | "At noon, the / window seat" breaks inside the phrase | Work, 12 widths | Round 29 | Type | B | None | The line breaks after the comma, in both headings of the kind | After "the" → after the comma |
 
+## Round 31: Gate A, 2026-12-17, `7b7dce77`
+
+### Notes
+
+- Is Work a portfolio page? What is it for, who is it for, and what would count as success?
+- One call to action, at the bottom right.
+- What was benchmarked?
+
+### What the page is for
+
+Hollis & Wren is a small practice that designs homes and small workplaces. Work is where a homeowner decides whether to trust it: has it done a place like mine, is it my taste, and can it do it more than once? It succeeds when they open a project and then get in touch.
+
+### Benchmark
+
+Rounds 28 and 29 compared how eleven studios open a single project, which is not this page. This round followed the Work, Projects, Portfolio or Interiors link on 17 residential studios' own sites.
+
+| | Found |
+|---|---|
+| What it opens | 15 many projects, 1 a slideshow (Ashe Leandro), 1 a single project (Disc Interiors) |
+| Columns, of the 15 | 8 three, 5 two, 1 picture and words in turn, 1 full-width pictures |
+| Words on each | A name or a place. Elizabeth Roberts adds a sentence, Landed the style and the city |
+| Opening | Straight into the pictures, with a small title or none |
+| Invitation in the page | 3: Studio McGee two thirds down, Zoë Feldman and Elizabeth Roberts near the end |
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 31.1 | Work shows one house | Projects on the page: 1, against 4 to 34 in the benchmark | BRIEF.md planned it as one house through a day | Structure | A1 | D16 | Six projects, two to a row, in a collection of their own | 1 → 6 |
+| 31.2 | A visitor with a workplace sees nothing for them | Workplaces: 0, though the footer names them | No picture of one | Structure | A1 | D16 | Harbor Yard, a workroom in a boat shed. Fifteen new photographs for five projects | 0 → 1 |
+| 31.3 | The page's one invitation sits in the last row's right half | Work, 1280 | Round 29 | Structure | A1 | D16 | Across the whole window, after the last project and at the end of each project's page | Half → full width |
+| 31.4 | The menu does not say where a project's page is | Every page under another, in the three kits | `shell.header` marked the exact page alone | Component | A2 | None | The section's link is marked on the pages under it | None → "Work" |

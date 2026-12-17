@@ -67,9 +67,10 @@ Each kit carries its opening through its own pages:
   open at night, one corner at eight in the morning and eight in the evening, the stair of the house it leads to, and the
   last lamp beside the invitation. One line runs down the page, five twelfths in, and words and pictures start or stop on
   it. Blocks stand one section apart, from the title to the hero's edge and from the last block to the footer included.
-  Work is the light page: one house through a day, the window split down
-  the middle, with picture and words changing sides at each hour and no space round either. After dark the last picture takes
-  the whole window. Process is one
+Work is the light page and the portfolio: six projects,
+  each a large picture with its name and what it was, two to a row, then one invitation across the window. A project opens
+  on its own page, the window split down the middle with picture and words changing sides from room to room, the last
+  picture from edge to edge, then the invitation and the next project. Process is one
   room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then
   the last evening as one passage of things to try in the dark.
   About is one lamp: its light falls down the page on the statement and on the table the practice sits round. Contact is
@@ -101,7 +102,7 @@ looks and are no kit's default.
 Original photographs and drawings in the public domain (`media/NOTICE.md`). Each kit leads with one nobody else leads
 with: the hand at the card model, the breakfast corner at two hours, the drawn blue chair. The inner pages have their
 own: the shopfront, the card corner before and after, the finished green kitchen, the team round the model, one room
-with its table two ways and the things to bring for Business; one house from the stair at seven to the lamp after dark,
+with its table two ways and the things to bring for Business; six projects, each with its own palette, from a plum bedroom to a white boat shed,
 the long table and the windows at four hours, the plan on the floor and the round table for Studio; the desk, the
 kitchen drawing and a drawing for each note for Journal. Business and Studio share no picture, and a picture does not
 repeat within a page.

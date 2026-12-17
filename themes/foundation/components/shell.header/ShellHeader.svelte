@@ -143,7 +143,17 @@
 	const relOf = (link) => [...new Set([...(link?.newTab ? ['noopener', 'noreferrer'] : []), ...(typeof link?.rel === 'string' ? link.rel.split(/\s+/) : [])].filter(Boolean))].join(' ') || undefined;
 	/** A link to one of the site's documents downloads it under its own file name. */
 	const download = (link) => (link?.href?.startsWith('/') && typeof link.download === 'string' && link.download ? link.download : undefined);
-	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
+	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
+	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) === current;
+	// A link to a section (an index such as /work/) stays marked on the pages under it: only while no link goes to the
+	// page itself, and only the deepest such section, so one link is marked at a time.
+	const isWithin = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) !== '/' && !!current?.startsWith(`${route(link.href)}/`);
+	const section = $derived.by(() => {
+		const all = groups.flatMap(({ item, children }) => [item.link, ...children.map((c) => c.link)]);
+		if (all.some(isCurrent)) return undefined;
+		return all.filter(isWithin).map((link) => route(link.href)).sort((a, b) => b.length - a.length)[0];
+	});
+	const marked = (link) => (isCurrent(link) ? 'page' : section && isWithin(link) && route(link.href) === section ? 'true' : undefined);
 
 	function closeMenu() {
 		if (menu?.open) menu.open = false;
@@ -704,7 +714,7 @@
 			<ul class={['so-header__list', so_o?.navList]}>
 				{#each groups as { item, children } (item.id)}
 					{#if children.length}
-						<li class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
+						<li class={['so-header__item', 'so-header__group', (marked(item.link) || children.some((c) => marked(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
 							{@render menuLink(item)}
 							<!-- tabindex: until the script starts (or where it never runs), focus is what opens the submenu, and Safari
 							     gives a button focus on a press only with one. Once it runs, Safari's own Tab stops hold again. -->
@@ -730,7 +740,7 @@
 							</ul>
 						</li>
 					{:else}
-						<li class={['so-header__item', isCurrent(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
+						<li class={['so-header__item', marked(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
 					{/if}
 				{/each}
 			</ul>
@@ -756,13 +766,13 @@
      with a tabindex), so the submenu its focus holds open stays under the finger until the link is followed. -->
 {#snippet menuLink(item, inSub = false)}
 	<a
-		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}
+		class={['so-header__link', so_o?.link, marked(item.link) && so_o?.linkCurrent]}
 		href={href(item.link)}
 		download={download(item.link)}
 		target={item.link?.newTab ? '_blank' : undefined}
 		rel={relOf(item.link)}
 		data-siteorigin-event={item.link?.event}
-		aria-current={isCurrent(item.link) ? 'page' : undefined}
+		aria-current={marked(item.link)}
 		tabindex={inSub && !live && href(item.link) ? 0 : undefined}
 		lang={item.lang}
 		hreflang={item.lang}
@@ -1159,7 +1169,7 @@
 	/* The current page, or the section holding it, takes the button weight and a short rule (below).
 	   Every label reserves its heavier width (an invisible copy at that weight sharing its cell), so marking another
 	   page never moves the links after it. */
-	.so-header__link:where([aria-current='page']),
+	.so-header__link:where([aria-current]),
 	:where(.so-header__group--current) > .so-header__link {
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
@@ -1745,11 +1755,11 @@
 	/* The current page is marked one way in every menu: the ink, the button weight and a short rule under its first
 	   letters in the brand colour, as a page is marked in a printed contents list (after the pointer's rules, so it
 	   holds under them). In the row, where a submenu folds away, its section is marked too. */
-	.so-header__link:where([aria-current='page']) {
+	.so-header__link:where([aria-current]) {
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
 	}
-	:where(.so-header__link[aria-current='page']) > .so-header__label::after {
+	:where(.so-header__link[aria-current]) > .so-header__label::after {
 		content: '';
 		position: absolute;
 		inset-block-start: calc(100% + var(--so-space-2xs));
@@ -1785,7 +1795,7 @@
 			border-radius: inherit;
 			pointer-events: none;
 		}
-		.so-header__link:where([aria-current='page'])::after,
+		.so-header__link:where([aria-current])::after,
 		.so-header__search:where([aria-current='page'])::after {
 			content: '';
 		}

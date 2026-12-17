@@ -4,10 +4,12 @@
  */
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
-import type { InstanceNode, ResponsiveStyles, StyleProps } from '@shared/types';
+import type { GraphNode, InstanceNode, ResponsiveStyles, StyleProps } from '@shared/types';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { DAYLIGHT, PHOTO, PROJECT_FIELDS, invitation } from '../collections/rooms';
 import { ACROSS } from '../content-styles';
+import { ASHFORD, PROJECTS } from './studio-projects';
 import { contactLines } from './contact-lines';
 
 /**
@@ -61,7 +63,6 @@ const DIRECT_LINK = { base: { textStyle: tok('text.h2') } };
 
 /** Home's two columns, and the line between them that words and pictures share. */
 const LINE = 'minmax(0, 5fr) minmax(0, 7fr)';
-const PHOTO = { width: 'fill', objectFit: 'cover', radius: '0px' } as const;
 const CAPTION = { textStyle: tok('text.body'), maxWidth: '26em', customCss: 'text-wrap: pretty' } as const;
 /** A link's tap area is taller than its words. Where it ends a block, the empty part under them is not counted. */
 const UNDER_LINK = 'justify-self: start; align-self: start; margin-block-end: -0.8125rem';
@@ -78,35 +79,6 @@ const WALK = [
   ['Go up to bed.', 'Can you find the first step?'],
   ['Come back down for water.', 'Did you need the big light?']
 ] as const;
-
-/**
- * The grounds of Work's daylight, mixed from the look's own colors so they warm toward evening in every look.
- */
-const GROUND = {
-  seven: 'color-mix(in srgb, var(--so-color-on-inverse) 45%, white)',
-  noon: 'color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-accent))'
-};
-/** From the window's edge to the page's, so words in half a window still start or stop where the header does. */
-const PAGE_EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
-
-/** Two things said side by side under one picture: a step below the headings that have a picture to themselves. */
-const SHARED = { textStyle: tok('text.h2'), fontSize: 'clamp(2rem, 1.25rem + 1.6vw, 2.625rem)' } as const;
-
-/** An hour of the tour: half the window its picture, half its words, with no space round either. `at` is the picture's side. */
-const halfHour = (
-  b: ContentBuilder,
-  hour: { id: string; name: string; tag: 'h1' | 'h2'; title: string; text: string[]; picture: string; at: 'start' | 'end'; spot: string; ground: string }
-) => {
-  const first = hour.tag === 'h1';
-  const [pictureColumn, wordsColumn, inner, outer] = hour.at === 'start' ? [1, 2, 'start', 'end'] : [2, 1, 'end', 'start'];
-  return b.el(hour.id, 'section', { name: hour.name, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', align: 'stretch', background: hour.ground, color: tok('color.inverse') }, phone: { layout: 'stack', align: 'stretch' } } }, [
-    b.image(`${hour.id}-picture`, sampleImage(hour.picture), { name: 'Picture', styles: { base: { ...PHOTO, objectPosition: hour.spot, height: first ? 'calc(100svh - 76px)' : '50vw', minHeight: '30rem', maxHeight: first ? '60rem' : '46rem', customCss: `grid-row: 1; grid-column: ${pictureColumn}` }, ...(first ? { tablet: { height: '75vw' } } : {}), phone: { height: 'auto', minHeight: '0px', maxHeight: 'none', aspectRatio: '1/1' } } }),
-    b.el(`${hour.id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', align: 'start', justify: 'center', gap: tok('space.md'), paddingBlock: tok('space.2xl'), customCss: `grid-row: 1; grid-column: ${wordsColumn}; padding-inline-${inner}: var(--so-space-3xl); padding-inline-${outer}: ${PAGE_EDGE}` }, tablet: { customCss: `padding-inline-${inner}: var(--so-space-2xl)` }, phone: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.section'), customCss: 'padding-inline: var(--so-container-gutter)' } } }, [
-      b.text(`${hour.id}-title`, hour.tag, hour.title, { name: 'Heading', styles: { base: { textStyle: tok(first ? 'text.h1' : 'text.h2'), ...(first ? {} : { maxWidth: '9em' }) } } }),
-      ...hour.text.map((text, i) => b.text(`${hour.id}-text-${i + 1}`, 'p', text, { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }))
-    ])
-  ]);
-};
 
 const lit = (b: ContentBuilder, id: string) => {
   (b.nodes[id] as InstanceNode).itemOverrides = {
@@ -137,11 +109,11 @@ export const STUDIO_KIT: SiteKit = siteKit(
     id: 'studio',
     name: 'Studio',
     description:
-      'A design portfolio that follows one house from first light to the last lamp. Compare the same corner by day and night, try a lighting study at home or book a seat at the studio table.',
+      'A design portfolio with a page for each project, told room by room in large photographs. Compare the same corner by day and night, try a lighting study at home or book a seat at the studio table.',
     siteTypes: ['portfolio', 'business'],
     tags: ['portfolio', 'design studio', 'interior design', 'architecture', 'photography', 'project gallery', 'case studies', 'consultation', 'workshops', 'lighting'],
     sampleSiteName: 'Hollis & Wren',
-    siteDescription: '{siteName} designs rooms around the hours you spend in them. Tour a house through the day or join an evening at the studio in Millbrook.',
+    siteDescription: '{siteName} designs rooms around the hours you spend in them. See the homes and workplaces, or join an evening at the studio in Millbrook.',
     // The blue outside the window as the lamps come on: between the kit's day and its night.
     variation: 'dusk',
     pages: [
@@ -153,7 +125,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           b.image('open-door', sampleImage('door'), { name: 'The open door', styles: { base: { ...PHOTO, height: 'calc(100svh - 76px)', minHeight: '34rem', maxHeight: '66vw', objectPosition: '50% 60%', customCss: 'grid-row: 1; grid-column: 1' }, phone: { height: 'auto', minHeight: '0px', maxHeight: 'none', aspectRatio: '1/1', objectPosition: '56% 50%' } } }),
           b.el('opening-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, paddingBlock: tok('space.section'), layout: 'stack', align: 'start', justify: 'end', gap: tok('space.lg'), customCss: 'grid-row: 1; grid-column: 1' }, phone: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: '0px', customCss: 'grid-row: 2; grid-column: 1' } } }, [
             b.text('title', 'h1', 'Every room has its hour', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), maxWidth: '6em' } } }),
-            b.link('tour', pageLink('work'), 'Tour a house', 'primary', { name: 'Button' })
+            b.link('tour', pageLink('work'), 'See our work', 'primary', { name: 'Button' })
           ])
         ]),
         b.el('corner', 'section', { name: 'One corner, twice', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlockStart: tok('space.section') } } }, [
@@ -179,7 +151,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           b.el('house-inner', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: LINE, columnGap: tok('space.2xl'), rowGap: tok('space.sm'), align: 'baseline', paddingBlockStart: tok('space.2xl') }, phone: { layout: 'stack', gap: tok('space.md'), rowGap: tok('space.md'), paddingBlockStart: tok('space.xl') } } }, [
             b.text('house-title', 'h2', 'A day at Ashford', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
             b.text('house-text', 'p', 'One house, from the stair at seven in the morning to the last lamp at night.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', rowSpan: '2' } } }),
-            b.link('house-link', pageLink('work'), 'Tour the house', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the work', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px', customCss: UNDER_LINK } } })
+            b.link('house-link', { type: 'entry', target: ASHFORD }, 'Tour the house', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the house', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px', customCss: UNDER_LINK } } })
           ])
         ]),
         b.el('start', 'section', { name: 'Start', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlockStart: tok('space.section'), paddingBlockEnd: BEFORE_FOOTER }, tablet: { paddingBlockEnd: BEFORE_FOOTER_SMALL }, phone: { paddingBlockEnd: BEFORE_FOOTER_SMALL } } }, [
@@ -193,37 +165,30 @@ export const STUDIO_KIT: SiteKit = siteKit(
           ])
         ])
       ]),
-      kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'One house by {siteName}, from first light to after dark.' }, (b) => [
-        // One house through a day, in daylight until the last lamp. The window is split down the middle, and picture and
-        // words change sides at each hour; after dark the picture takes the whole of it.
-        halfHour(b, {
-          id: 'seven', name: 'Seven in the morning', tag: 'h1', title: 'A day at Ashford', picture: 'staircase', at: 'start', spot: '22% 50%', ground: GROUND.seven,
-          text: ['A family house, planned by the hour: where the sun is when they get up, and which lamp they turn on when they come home.', 'At seven the light comes in over the garden. The stair is plastered as one curve, so the light follows it up.']
-        }),
-        halfHour(b, {
-          id: 'noon', name: 'Midday', tag: 'h2', title: 'At noon, the\u00a0window\u00a0seat', picture: 'midday', at: 'end', spot: '22% 50%', ground: GROUND.seven,
-          text: ['The sun comes straight down and nobody wants to face it. So the seat runs along the wall beneath the window, and the bright patch is left on the floor.']
-        }),
-        halfHour(b, {
-          id: 'four', name: 'Four in the afternoon', tag: 'h2', title: 'At four, the\u00a0living\u00a0room', picture: 'hero', at: 'start', spot: '50% 70%', ground: GROUND.noon,
-          text: ['The children are home and the sun is low. The sofa stands side-on to the window, so nobody has to squint.']
-        }),
-        b.el('dark', 'section', { name: 'After dark', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
-          b.image('dark-picture', sampleImage('dining-dusk'), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '2/1', maxHeight: 'calc(100svh - 76px)' }, phone: { aspectRatio: '1/1', maxHeight: 'none' } } }),
-          b.el('dark-under', 'div', { name: 'Under the picture', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', align: 'start', paddingBlockStart: tok('space.3xl'), paddingBlockEnd: BEFORE_FOOTER }, tablet: { paddingBlockEnd: BEFORE_FOOTER_SMALL }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.section'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: BEFORE_FOOTER_SMALL } } }, [
-            b.el('dark-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.md'), customCss: 'padding-inline-end: var(--so-space-3xl)' }, tablet: { customCss: 'padding-inline-end: var(--so-space-lg)' }, phone: { customCss: 'padding-inline-end: 0' } } }, [
-              b.text('dark-title', 'h2', 'After dark, one lamp', { name: 'Heading', styles: { base: SHARED } }),
-              b.text('dark-text', 'p', 'It hangs low enough to light the faces round the table, and nothing past the chairs. We left the walls in shadow on purpose.', { name: 'Text', styles: { base: { textStyle: tok('text.body'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }),
-              b.link('dark-link', pageLink('light-study'), 'How we chose the light', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the light study', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px' } } })
-            ]),
-            b.el('start', 'div', { name: 'Start', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.md'), customCss: 'padding-inline-start: var(--so-space-3xl)' }, phone: { customCss: 'padding-inline-start: 0' } } }, [
-              b.text('start-title', 'h2', 'Show us your room', { name: 'Heading', styles: { base: SHARED } }),
-              b.text('start-lead', 'p', 'Tell us where it is and when you use it. We reply within two working days.', { name: 'Lead', styles: { base: { textStyle: tok('text.body'), maxWidth: '26em', customCss: 'text-wrap: balance' } } }),
-              b.link('start-link', pageLink('contact'), 'Start a project', 'primary', { name: 'Button', styles: { base: { marginBlockStart: tok('space.xs') } } })
-            ])
+      // The portfolio: every project's first picture, two to a row, straight under a small title, and one way to ask for
+      // the next. A project opens on its own page, under this page's address.
+      kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'Homes and workplaces by {siteName}, in and around Millbrook.' }, (b) => {
+        const project = b.el('project', 'article', { name: 'Project', link: { $item: 'entryLink' }, styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px', color: tok('color.inverse'), textDecorationLine: 'none' }, 'base:hover': { color: 'color-mix(in srgb, var(--so-color-inverse) 72%, white)' } } }, [
+          b.image('project-picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { ...PHOTO, aspectRatio: '4/5', objectPosition: '22% 50%' } } }),
+          b.el('project-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+            b.text('project-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h3') } } }),
+            b.text('project-detail', 'p', { $item: 'field.detail' }, { name: 'What and where', when: { $item: 'field.detail' }, styles: { base: { textStyle: tok('text.body'), customCss: 'text-wrap: pretty' } } })
           ])
-        ])
-      ]),
+        ]);
+        (b.nodes as Record<string, GraphNode>).projects = { id: 'projects', kind: 'repeat', name: 'Projects', list: { $query: { collectionId: '@collection:projects' }, empty: 'The first project will be shown here.' }, children: [project] } as GraphNode;
+        return [
+          b.el('portfolio', 'section', { name: 'Portfolio', styles: { base: { background: DAYLIGHT.cool, color: tok('color.inverse'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockStart: tok('space.xl') } } }, [
+            b.el('portfolio-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
+              b.el('portfolio-title', 'div', { name: 'Title', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', columnGap: tok('space.lg'), customCss: 'align-items: last baseline' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.sm') } } }, [
+                b.text('title', 'h1', 'Work', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+                b.text('lead', 'p', 'Homes and workplaces in and around Millbrook, each planned around the hours it is used.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } })
+              ]),
+              b.el('portfolio-grid', 'div', { name: 'Projects', styles: { base: { layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.2xl') }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, ['projects'])
+            ])
+          ]),
+          invitation(b)
+        ];
+      }),
       // The two pictures from Home meet on a movable line. A separate reading lamp puts the test within reach at home.
       kitPage({ key: 'light-study', title: 'Light study', route: '/light-study/', description: 'See the breakfast corner at Ashford by day and at night, then test a reading lamp at home with {siteName}.' }, (b) => [
         b.place('media.compare', {
@@ -413,7 +378,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Before you come',
           items: [
-            { pageLink: pageLink('work'), title: 'Walk through Ashford', description: 'Look at the same house at four hours of the day. Which room would you use at each hour?' },
+            { pageLink: { type: 'entry', target: ASHFORD }, title: 'Walk through Ashford', description: 'Look at the same house at four hours of the day. Which room would you use at each hour?' },
             { pageLink: pageLink('light-study'), title: 'Try the lamp test', description: 'Start with a chair, a book and a light you can move. Bring a picture of the spot where you read.' }
           ]
         }, { variant: { layout: 'directory' } }),
@@ -482,6 +447,36 @@ export const STUDIO_KIT: SiteKit = siteKit(
           ])
         ])
       ])
+    ],
+    collections: [
+      {
+        key: 'projects',
+        settings: {
+          name: 'Projects',
+          singularName: 'Project',
+          kind: 'structured',
+          hasBody: false,
+          // Under the Work page's own address, so its link stays marked on each project's page.
+          route: '/work/',
+          pages: { detail: true, archive: false },
+          fields: PROJECT_FIELDS,
+          cardFields: ['detail'],
+          archiveSort: { field: 'publishedAt', direction: 'desc' }
+        },
+        entryLayout: 'rooms',
+        entries: PROJECTS.map(({ picture, rooms, last, more, detail, beside, ...p }) => ({
+          ...p,
+          draft: false,
+          featuredImage: sampleRef(picture),
+          values: {
+            detail,
+            beside,
+            rooms: rooms.map((r, i) => ({ id: `room-${i + 1}`, image: sampleImage(r.picture), title: r.title, text: r.text, pictureAfter: i % 2 === 0 })),
+            lastPicture: sampleRef(last.picture), lastTitle: last.title, lastText: last.text,
+            ...(more ? { moreLabel: more.label, moreLink: pageLink(more.page) } : {})
+          }
+        }))
+      }
     ]
   },
   {

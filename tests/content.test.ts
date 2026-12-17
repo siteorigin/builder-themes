@@ -115,6 +115,21 @@ describe("Foundation's content", () => {
       ['plan-floor', 'Plan on the floor', 'A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window', 'CC0-1.0'],
       ['table-long', 'Table along the wall', 'A card model of a kitchen from above, its table lengthways and in the way of the door', 'CC0-1.0'],
       ['table-turned', 'Table turned', 'The same card model from above, its table turned and the way in clear', 'CC0-1.0'],
+      ['ferry-bedroom', 'Bedroom for the daytime', 'A plum bedroom with its shutters closed and one line of sun across rust-colored linen', 'CC0-1.0'],
+      ['ferry-hall', 'Hall with a curtain', 'A thick plum curtain drawn halfway across a hall, with sun on the floor on this side of it', 'CC0-1.0'],
+      ['ferry-kitchen', 'Kitchen at six in the evening', 'A dark plum kitchen with one brass lamp lit over a coffee pot and a bowl, and a blue evening in the window', 'CC0-1.0'],
+      ['quarry-hearth', 'Hearth in a stone barn', 'A brown sofa facing a low fire in a wide stone hearth, under old roof timbers', 'CC0-1.0'],
+      ['quarry-bath', 'Bath under the roof', 'A dark stone bath under a square roof window, against a bare stone wall', 'CC0-1.0'],
+      ['quarry-window', 'Window seat in the snow', 'A cushioned seat in a deep stone window, with a book, wool socks and a snowy field outside', 'CC0-1.0'],
+      ['alder-porch', 'Sleeping porch', 'Two iron beds under a wall of old windows, with mist on a lake outside', 'CC0-1.0'],
+      ['alder-door', 'Pegs by the lake door', 'A hat, two canvas jackets and a rope on pegs over a bench, with rubber boots beside an open door', 'CC0-1.0'],
+      ['alder-table', 'Table by the lake', 'A long pine table with benches, and doors standing open to a deck and bright water', 'CC0-1.0'],
+      ['harbor-desk', 'One long desk', 'A long birch desk with a line of stools under a row of roof windows, and a cobalt blue curtain at the far end', 'CC0-1.0'],
+      ['harbor-lunch', 'Lunch counter', 'A birch counter with a loaf on a board, six mugs on pegs and sun from the open yard door', 'CC0-1.0'],
+      ['harbor-meeting', 'Table behind a curtain', 'A round birch table with four unmatched chairs and a low lamp, beside a cobalt blue curtain', 'CC0-1.0'],
+      ['mill-kitchen', 'Yellow kitchen', 'A long narrow kitchen in butter yellow with a deep white sink, and a round table at the far end', 'CC0-1.0'],
+      ['mill-pantry', 'Pantry with its own light', 'An open pantry lit by one bulb, its yellow shelves filled with jars and enamel pans', 'CC0-1.0'],
+      ['mill-table', 'Breakfast at the window', 'A round walnut table with toast, a striped jug and a newspaper, between two cane chairs', 'CC0-1.0'],
       ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'CC0-1.0'],
       ['person-2', 'Portrait 2', 'Portrait of Marcus Lee', 'CC0-1.0'],
       ['person-3', 'Portrait 3', 'Portrait of Sofia Alvarez', 'CC0-1.0']
@@ -289,14 +304,21 @@ describe('the Studio kit', () => {
     const work = { type: 'page', target: pageAt(s, '/work/').id };
     const process = { type: 'page', target: pageAt(s, '/process/').id };
     const home = pageAt(s, '/').id;
-    // Home's links, down the page: the house from the title and from its stair, how the studio works, and the invitation.
+    const projects = Object.values(s.collections.projects.entries);
+    const ashford = projects.find((e) => e.title === 'Ashford')!;
+    // The portfolio shows every project, and each has a page of its own under it, with its rooms.
+    expect(s.collections.projects.settings).toMatchObject({ route: '/work/', pages: { detail: true, archive: false } });
+    expect(projects).toHaveLength(6);
+    expect(projects.every((e) => !e.draft && (e.values.rooms as unknown[]).length > 0)).toBe(true);
+    expect(Object.values(s.pages[pageAt(s, '/work/').id].nodes).flatMap((n) => (n.kind === 'repeat' ? [n.list] : []))).toEqual([expect.objectContaining({ $query: { collectionId: 'projects' } })]);
+    // Home's links, down the page: the work from the title, one house from its stair, how the studio works, and the invitation.
     const down = Object.values(s.pages[home].nodes).flatMap((n) => (n.kind === 'link' ? [{ label: n.label, link: n.link }] : []));
     expect(down).toHaveLength(4);
     expect(down).toEqual(
       expect.arrayContaining([
-        { label: 'Tour a house', link: work },
+        { label: 'See our work', link: work },
         { label: 'How we work', link: process },
-        { label: 'Tour the house', link: work },
+        { label: 'Tour the house', link: { type: 'entry', target: ashford.id } },
         { label: 'Start a project', link: contact }
       ])
     );
