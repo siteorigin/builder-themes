@@ -211,7 +211,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         }),
         b.el('rooms', 'section', { name: 'Room by room', styles: { base: { background: tok('color.background'), color: tok('color.text'), paddingBlock: tok('space.section') } } }, [
           b.el('rooms-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
-            b.text('rooms-title', 'h2', 'How we light each room', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+            b.text('rooms-title', 'h2', 'How we light each room', { name: 'Heading', styles: { base: { textStyle: tok('text.h2'), textAlign: 'center' } } }),
             b.el('rooms-grid', 'div', { name: 'Rooms', styles: { base: { layout: 'grid', gridTemplate: 'repeat(3, minmax(0, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.2xl') }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, LIT_ROOMS.map(({ id, image, at, title, text }) =>
               b.el(id, 'article', { name: title, styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px' } } }, [
                 b.image(`${id}-picture`, sampleImage(image), { name: 'Picture', styles: { base: { ...PHOTO, aspectRatio: '4/5', objectPosition: at } } }),
