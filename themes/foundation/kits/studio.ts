@@ -31,7 +31,6 @@ const PEOPLE = [
 
 /** The room in the form widens at both ends of the line. */
 /** A phone number or an address in a line of its own, as tall as a thumb. */
-const DIRECT_LINK = { base: { textStyle: tok('text.h3') } };
 
 /** A title over one picture as wide as the page stands in the middle of it. Over a grid or a list it starts where they do. */
 const OVER_A_PICTURE = { align: 'center', textAlign: 'center' } as const;
@@ -400,41 +399,48 @@ export const STUDIO_KIT: SiteKit = siteKit(
       // The Contact layout, opening on the visit every other page's button offers.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}: tell us about your home, and we reply within two working days to arrange a first visit.' }, (b) => [
         // Where every "Start a project" button leads. It asks what a designer needs before the first visit: how much of
-        // the house, where it is, when, and the rooms in the owner's words.
-        b.place('contact.form', {
-          eyebrow: '',
-          heading: 'Start a project',
-          headingLevel: 'h1',
-          lead: 'Tell us about your home and what you want to change. We reply within two working days to arrange a first visit: two hours at your home, for a fixed $350.',
-          fields: [
-            { label: 'What would you like us to work on?', name: 'scope', type: 'choice', required: true, placeholder: '', options: ['One room', 'Several rooms', 'The whole house'] },
-            { label: 'Where is the house?', name: 'town', type: 'text', required: true, placeholder: 'Town or neighborhood' },
-            { label: 'When would you like to start?', name: 'start', type: 'select', required: false, options: ['Within three months', 'In three to six months', 'Later than that', 'Not sure yet'] },
-            { label: 'Tell us about the rooms', name: 'message', type: 'textarea', required: true, placeholder: 'The kitchen is dark in the mornings, and we never use the dining room…' },
-            { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'Your phone', name: 'phone', type: 'tel', required: false, placeholder: '' }
-          ],
-          formName: 'studio-project',
-          submitLabel: 'Send',
-          privacyNotice: ['We use your details to reply about your project and arrange a visit.'],
-          successMessage: 'Thank you. We’ll email within two working days to agree on a time.'
-        }, {
-          variant: { layout: 'centered', tone: 'muted' },
-          overrides: {
-            root: { base: { paddingBlockEnd: tok('space.xl') } },
-            container: { base: { rowGap: tok('space.2xl') }, phone: { rowGap: tok('space.xl') } },
-            heading: { base: { textStyle: tok('text.display'), color: tok('color.brand') } },
-            // The same fields as Open studio's: a step darker than the ground, with no line.
-            field: { base: { background: tok('color.background'), border: '1px solid transparent' } }
-          }
-        }),
-        b.el('visit', 'section', { name: 'Talk to the studio', styles: { base: { background: tok('color.surface-alt'), paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') } } }, [
-          b.el('visit-details', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: tok('container.reading'), marginInline: 'auto' } } }, [
-            b.text('talk', 'p', 'Prefer to talk it through with Hannah, Sofia or Marcus?', { name: 'Words', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }),
+        // the house, where it is, when, and the rooms in the owner's words. The title, the visit and the studio's own
+        // phone and email sit in one column, the questions in the other, so the questions never read on from the intro.
+        // The ground runs edge to edge, like every other band of the site; the two columns sit inside the page's width.
+        b.el('project', 'section', { name: 'Start a project', styles: { base: { background: tok('color.surface-alt'), paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.3xl') } } }, [
+        b.el('project-inner', 'div', { name: 'Content', styles: {
+          base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.3xl'), align: 'start' },
+          // Below desktop the two columns are too narrow for paired fields, so the questions go under the words.
+          tablet: { layout: 'stack', align: 'stretch', gap: tok('space.2xl') }
+        } }, [
+          b.el('project-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.lg') } } }, [
+            b.text('project-title', 'h1', 'Start a project', { name: 'Title', styles: { base: { textStyle: tok('text.display'), color: tok('color.brand') } } }),
+            b.text('project-lead', 'p', 'Tell us about your home and what you want to change. We reply within two working days to arrange a first visit: two hours at your home, for a fixed $350.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' } } }),
+            b.text('talk', 'p', 'Or talk it through with Hannah, Sofia or Marcus:', { name: 'Talk', styles: { base: { color: tok('color.muted'), marginBlockStart: tok('space.lg') } } }),
             // The site's own phone and email, from Site details, once its owner has filled them in.
-            contactLines(b, ['phone', 'email'], { layout: 'inline', name: 'Phone and email', overrides: { value: DIRECT_LINK } })
-          ])
+            contactLines(b, ['phone', 'email'], { layout: 'inline', name: 'Phone and email' })
+          ]),
+          b.place('contact.form', {
+            eyebrow: '',
+            heading: '',
+            lead: '',
+            fields: [
+              { label: 'What would you like us to work on?', name: 'scope', type: 'choice', required: true, placeholder: '', options: ['One room', 'Several rooms', 'The whole house'] },
+              { label: 'Where is the house?', name: 'town', type: 'text', required: true, placeholder: 'Town or neighborhood' },
+              { label: 'When would you like to start?', name: 'start', type: 'select', required: false, options: ['Within three months', 'In three to six months', 'Later than that', 'Not sure yet'] },
+              { label: 'Tell us about the rooms', name: 'message', type: 'textarea', required: true, placeholder: 'The kitchen is dark in the mornings, and we never use the dining room…' },
+              { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { label: 'Your phone', name: 'phone', type: 'tel', required: false, placeholder: '' }
+            ],
+            formName: 'studio-project',
+            submitLabel: 'Send',
+            privacyNotice: ['We use your details to reply about your project and arrange a visit.'],
+            successMessage: 'Thank you. We’ll email within two working days to agree on a time.'
+          }, {
+            variant: { layout: 'stacked' },
+            overrides: {
+              root: { base: { paddingBlock: '0px', paddingInline: '0px', background: 'transparent' } },
+              // The same fields as Open studio's: a step darker than the ground, with no line.
+              field: { base: { background: tok('color.background'), border: '1px solid transparent' } }
+            }
+          })
+        ])
         ])
       ])
     ],
