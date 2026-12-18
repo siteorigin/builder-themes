@@ -705,7 +705,7 @@ Does the centered title mean "Meet the team" is centered too? Thirteen About pag
 
 ### Title leading
 
-The author asked about the line height of "A seat at our table". Studio's titles come from its Dusk colors, at 1.045, the same as its other titles, so the leading is not what differs. The words are: "A seat at" has no letter that hangs below the line, and "our table" has only t, b and l above its short lowercase, so the band between the lines is empty. "Every room has its hour" fills it with the y. Fraunces has a short lowercase (0.44 of the size) against tall capitals and ascenders (0.74), which makes this show. A first attempt raised the base leading to 1.1, which looser titles in Business and Journal did not need, and which never reached Studio; it is undone. Studio's titles are now 0.96, inside the bench's tightest serifs (Rebecca Winter 0.92, John Cullen 1.0); the y of "Every room" still clears "has its hour".
+The author asked about the line height of "A seat at our table". Two attempts, a looser base leading and tighter titles in Studio, were both put back: the titles keep 1.04 and 1.06, and Studio's 1.045.
 
 The six openings that use the gap under the header now carry its value as a fallback, so a site that hasn't set it still gets it.
 
