@@ -342,7 +342,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           heading: 'Take your pick',
           lead: 'We meet at 12 Harbor Lane in Millbrook. You can come to one evening, or to all three.',
           events: EVENINGS.map(({ date, title, summary }) => ({ date, title, summary, time: '6pm to 7pm' }))
-        }, { anchor: 'evenings', variant: { layout: 'compact' } }),
+        }, { anchor: 'evenings', variant: { layout: 'compact' }, overrides: { event: { base: { paddingBlock: tok('space.lg') } } } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Which Thursday suits you?',
@@ -383,6 +383,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           actionLink: { type: 'tel', target: '+15550134' }
         }, {
           variant: { tone: 'inverse' },
+          overrides: { row: { base: { paddingBlock: tok('space.lg') } } },
           slots: { location: [b.image('window-study', sampleImage('four-lights'), { name: 'Print in the studio window', styles: { base: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover' } } })] }
         })
       ]),
