@@ -80,7 +80,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.focus': '#b9d0ff',
       'color.error': '#ffada4',
       'color.error-on-inverse': '#ffada4',
-      'text.display': text('text.display', { size: 'clamp(2.75rem, 1.7rem + 4.6vw, 5.875rem)', lineHeight: '1.045', weight: 460, tracking: '-0.022em' }),
+      'text.display': text('text.display', { size: 'clamp(2.75rem, 1.7rem + 4.6vw, 5.875rem)', lineHeight: '0.96', weight: 460, tracking: '-0.022em' }),
       'text.h1': text('text.h1', { size: 'clamp(2.5rem, 1.8rem + 3vw, 4.5rem)', weight: 460 }),
       'text.h2': text('text.h2', { size: 'clamp(2.125rem, 1.65rem + 2vw, 3.5rem)', weight: 460 }),
       'text.h3': text('text.h3', { weight: 500 }),
