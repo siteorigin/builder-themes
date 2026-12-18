@@ -54,7 +54,8 @@ describe('Foundation’s Split hero supporting text', () => {
           const range = document.createRange();
           range.setStart(node, text.indexOf(words));
           range.setEnd(node, text.indexOf(words) + words.length);
-          return [...new Set([...range.getClientRects()].map((r) => Math.round(r.top)))];
+          // To a tenth: a line's height need not be whole, and rounding each top to a pixel would make equal lines differ.
+          return [...new Set([...range.getClientRects()].map((r) => Math.round(r.top * 10) / 10))];
         };
         return {
           hours: ['Mon – Fri 9–5', 'Sat 10–2', 'Sun closed'].map(tops),
@@ -66,7 +67,7 @@ describe('Foundation’s Split hero supporting text', () => {
       expect(hours.map((t) => t.length)).toEqual([1, 1, 1]);
       const line = sat - mon;
       expect(line).toBeGreaterThan(0);
-      expect(sun - sat).toBe(line);
+      expect(Math.abs(sun - sat - line)).toBeLessThanOrEqual(0.25);
       // The blank line keeps its own room.
       expect(sentence[0] - sun).toBeGreaterThanOrEqual(2 * line - 1);
       expect(sentence.length).toBeGreaterThan(1);

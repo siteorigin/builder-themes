@@ -307,9 +307,14 @@
 			}
 		}
 		@media (hover: hover) {
-			:scope :global(:where(.shop-card:hover .shop-card__link)) {
-				text-decoration: underline;
-				text-underline-offset: 0.18em;
+			/* design-lint-allow selector-weight: heavier than the theme's own hover of a plain link (.so-plain-link:hover), whose underline a name leaves out (REVIEW.md D12) */
+			:scope :global(.shop-card__link:hover) {
+				color: var(--so-color-brand);
+				text-decoration: none;
+			}
+			/* design-lint-allow selector-weight: as heavy as the rule above, which it answers on a dark section */
+			:scope:where(.product-grid--tone-inverse) :global(.shop-card__link:hover) {
+				color: var(--so-color-accent);
 			}
 		}
 		:scope :global(:where(.shop-card__add)) {
@@ -336,7 +341,7 @@
 		}
 
 		:scope:where(.product-grid--layout-list) :global(:where(.shop-card)) {
-			border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 			padding-block-start: var(--so-space-lg);
 		}
 		:scope:where(.product-grid--layout-list) :global(:where(.shop-card__image)) {

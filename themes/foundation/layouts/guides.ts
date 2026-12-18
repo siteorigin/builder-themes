@@ -40,7 +40,7 @@ export function serviceDetail(b: ContentBuilder): string[] {
           ])
         ]
       },
-      overrides: { container: { base: { 'var:primaryShare': 7, align: 'center' } } }
+      overrides: { root: { base: { paddingBlockStart: tok('space.hero') } }, container: { base: { 'var:primaryShare': 7, align: 'center' } } }
     }),
     roomTimetable(b),
     roomQuestions(b)
@@ -52,10 +52,11 @@ export const roomTimetable = (b: ContentBuilder) => b.place('data.table', {
   eyebrow: 'From the first visit',
   heading: 'Three weeks, three decisions',
   lead: 'We book the meetings at the start so you have time to try each idea before we draw the next one.',
-  caption: 'Your part in the design',
+  caption: '',
   rowHeaders: true,
   shortLabels: true,
   density: 'relaxed',
+  highlightLastColumn: true,
   table: {
     columns: ['Week', 'We bring', 'You choose'],
     rows: [
@@ -69,6 +70,7 @@ export const roomTimetable = (b: ContentBuilder) => b.place('data.table', {
 export const roomQuestions = (b: ContentBuilder) => b.place('faq.list', {
   eyebrow: '',
   heading: 'What the fee covers',
+  marker: 'chevron',
   startOpen: 'first',
   lead: '',
   items: [
@@ -95,17 +97,18 @@ export const visitList = (b: ContentBuilder) => b.place('layout.split', {}, {
       ]
     })],
     secondary: [
-      b.place('block.facts', { heading: 'At home with you', headingLevel: 'h2' }, { overrides: OPEN_FACTS }),
+      // The two headings share a line: the facts have no card of their own, so they start by the checklist's inset and its border.
+      b.place('block.facts', { heading: 'At home with you', headingLevel: 'h2' }, { overrides: { root: { ...OPEN_FACTS.root, base: { ...OPEN_FACTS.root.base, paddingBlockStart: 'calc(var(--so-space-lg) + 1px)' }, phone: { paddingBlockStart: '0px' } } } }),
       b.place('block.callout', {
         heading: 'Start with a call',
         text: 'Tell us about the room. In fifteen minutes we can work out whether a visit would help.',
         actionLabel: 'Arrange a free call',
         actionLink: pageLink('contact')
-      }, { variant: { tone: 'inverse' } })
+      }, { variant: { tone: 'inverse' }, overrides: { root: { base: { flexGrow: 1 } } } })
     ]
   },
   overrides: {
-    container: { base: { 'var:primaryShare': 7, align: 'center' } },
+    container: { base: { 'var:primaryShare': 6, align: 'stretch', columnGap: tok('space.2xl') }, tablet: { columnGap: tok('space.xl') } },
     secondary: { base: { gap: tok('space.xl') } }
   }
 });

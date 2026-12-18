@@ -284,7 +284,7 @@
 	}
 	:where(.steps--layout-split) .steps__step {
 		padding-block: var(--so-space-md) var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	:where(.steps--layout-split) .steps__track::before,
 	:where(.steps--layout-cards) .steps__track::before {

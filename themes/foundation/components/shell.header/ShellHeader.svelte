@@ -143,7 +143,17 @@
 	const relOf = (link) => [...new Set([...(link?.newTab ? ['noopener', 'noreferrer'] : []), ...(typeof link?.rel === 'string' ? link.rel.split(/\s+/) : [])].filter(Boolean))].join(' ') || undefined;
 	/** A link to one of the site's documents downloads it under its own file name. */
 	const download = (link) => (link?.href?.startsWith('/') && typeof link.download === 'string' && link.download ? link.download : undefined);
-	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
+	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
+	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) === current;
+	// A link to a section (an index such as /work/) stays marked on the pages under it: only while no link goes to the
+	// page itself, and only the deepest such section, so one link is marked at a time.
+	const isWithin = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) !== '/' && !!current?.startsWith(`${route(link.href)}/`);
+	const section = $derived.by(() => {
+		const all = groups.flatMap(({ item, children }) => [item.link, ...children.map((c) => c.link)]);
+		if (all.some(isCurrent)) return undefined;
+		return all.filter(isWithin).map((link) => route(link.href)).sort((a, b) => b.length - a.length)[0];
+	});
+	const marked = (link) => (isCurrent(link) ? 'page' : section && isWithin(link) && route(link.href) === section ? 'true' : undefined);
 
 	function closeMenu() {
 		if (menu?.open) menu.open = false;
@@ -637,9 +647,9 @@
 			<div class={['so-header__notice-inner', so_o?.noticeInner]}>
 				<p class={['so-header__notice-text', noticeLong && 'so-header__notice-text--long']}>
 					<span>{noticeWords.head}<span class={noticeWords.keep ? 'so-header__notice-last' : undefined}
-							>{noticeWords.last}{#if noticeLinkText}<span class="so-header__notice-dot" aria-hidden="true">·</span>{/if}</span
+							>{noticeWords.last}</span
 						></span
-					>{#if noticeLinkText}<wbr /><a
+					>{#if noticeLinkText}{' '}<a
 							class="so-header__notice-action"
 							href={href(noticeLink)}
 							download={download(noticeLink)}
@@ -704,7 +714,7 @@
 			<ul class={['so-header__list', so_o?.navList]}>
 				{#each groups as { item, children } (item.id)}
 					{#if children.length}
-						<li class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
+						<li class={['so-header__item', 'so-header__group', (marked(item.link) || children.some((c) => marked(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
 							{@render menuLink(item)}
 							<!-- tabindex: until the script starts (or where it never runs), focus is what opens the submenu, and Safari
 							     gives a button focus on a press only with one. Once it runs, Safari's own Tab stops hold again. -->
@@ -730,7 +740,7 @@
 							</ul>
 						</li>
 					{:else}
-						<li class={['so-header__item', isCurrent(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
+						<li class={['so-header__item', marked(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
 					{/if}
 				{/each}
 			</ul>
@@ -756,13 +766,13 @@
      with a tabindex), so the submenu its focus holds open stays under the finger until the link is followed. -->
 {#snippet menuLink(item, inSub = false)}
 	<a
-		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}
+		class={['so-header__link', so_o?.link, marked(item.link) && so_o?.linkCurrent]}
 		href={href(item.link)}
 		download={download(item.link)}
 		target={item.link?.newTab ? '_blank' : undefined}
 		rel={relOf(item.link)}
 		data-siteorigin-event={item.link?.event}
-		aria-current={isCurrent(item.link) ? 'page' : undefined}
+		aria-current={marked(item.link)}
 		tabindex={inSub && !live && href(item.link) ? 0 : undefined}
 		lang={item.lang}
 		hreflang={item.lang}
@@ -842,7 +852,7 @@
 		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-container-gutter);
 	}
-	/* PageSugar's announcement bar: one sentence, then a dot and the link with its arrow, centred on the band and
+	/* PageSugar's announcement bar: one sentence, then the link with its arrow a step after it, centred on the band and
 	   balanced when it wraps. A notice too long for one line is a short paragraph instead, its lines starting on one
 	   edge, held to 32em and centred as a block, with the link on a line of its own. */
 	.so-header__notice-text {
@@ -866,11 +876,7 @@
 	.so-header__notice-last {
 		white-space: nowrap;
 	}
-	/* The link's own inline padding (for its focus ring) makes up the space after the dot. */
-	.so-header__notice-dot {
-		margin-inline: 0.5em calc(0.5em - var(--so-space-sm));
-	}
-	/* The link, in the band's ink at the button weight with an arrow that leans forward under the pointer, needs no
+	/* The link's own inline padding (for its focus ring) sets it apart from the sentence. In the band's ink at the button weight with an arrow that leans forward under the pointer, needs no
 	   resting underline: the underline comes with the hover. It keeps its line's height, and the band's padding
 	   holds a 44 px target. The arrow is joined to the last word, so it never starts a line alone. */
 	.so-header__notice-action {
@@ -892,10 +898,7 @@
 	.so-header__notice-arrow:where(:dir(rtl)) {
 		scale: -1 1;
 	}
-	/* Long, or on a phone, the link takes a row of its own under the words, 44 px tall, and the dot goes. */
-	:where(.so-header__notice-text--long) .so-header__notice-dot {
-		display: none;
-	}
+	/* Long, or on a phone, the link takes a row of its own under the words, 44 px tall. */
 	:where(.so-header__notice-text--long) .so-header__notice-action {
 		display: flex;
 		align-items: center;
@@ -1166,7 +1169,7 @@
 	/* The current page, or the section holding it, takes the button weight and a short rule (below).
 	   Every label reserves its heavier width (an invisible copy at that weight sharing its cell), so marking another
 	   page never moves the links after it. */
-	.so-header__link:where([aria-current='page']),
+	.so-header__link:where([aria-current]),
 	:where(.so-header__group--current) > .so-header__link {
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
@@ -1326,13 +1329,17 @@
 		}
 	}
 
+	/* Round 1, 1.3: the bar's button is as tall as a menu link's box (its label's line and space.xs above and below),
+	   so the row reads as one line of choices with the action last, rather than a page button set in the bar. */
 	.so-header__cta {
 		align-self: center;
-		min-height: 46px;
+		min-height: 0;
 		/* A secondary button's heavier edge comes out of the padding (--so-btn-edge-give, base stylesheet). */
-		padding-block: max(0px, calc(0.7em - var(--so-btn-edge-give, 0px)));
-		padding-inline: max(0px, calc(1.5em - var(--so-btn-edge-give, 0px)));
-		font-size: var(--so-text-button-size);
+		padding-block: max(0px, calc(var(--so-space-xs) - var(--so-btn-edge-give, 0px)));
+		padding-inline: max(0px, calc(1.25em - var(--so-btn-edge-give, 0px)));
+		/* design-lint-allow literal-font-size: the menu links' size, from the header's own scale above */
+		font-size: 0.95rem;
+		line-height: 1.35;
 	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
 	@media (pointer: coarse) {
@@ -1439,9 +1446,6 @@
 		}
 		.so-header__notice-last {
 			white-space: normal;
-		}
-		.so-header__notice-dot {
-			display: none;
 		}
 		.so-header__notice-action {
 			display: flex;
@@ -1717,11 +1721,25 @@
 		}
 	}
 
-	/* Under the pointer: a link, the menu and submenu buttons take a faint fill and the ink; the brand's name softens
-	   a step (its logo as it is); the notice's link takes its underline. Pressed, a step deeper and quicker, over the
-	   hover and the open state alike. Last, so they hold over every arrangement above. */
+	/* Under the pointer: a link takes the ink and the current page's short rule, so the menu has one marker and a
+	   reader sees where a click goes in the form they'll find it (round 1, 1.2: the menu marks a page one way, in the
+	   ruled form of the brief's ledgers). The menu and submenu buttons, which go nowhere, take a faint fill; the brand's
+	   name softens a step (its logo as it is); the notice's link takes its underline. Pressed, a button goes a step
+	   deeper and quicker, over the hover and the open state alike. Last, so they hold over every arrangement above. */
 	@media (hover: hover) {
-		.so-header__link:where([href]:hover),
+		.so-header__link:where([href]:hover) {
+			color: inherit;
+		}
+		:where(.so-header__link[href]:hover) > .so-header__label::after {
+			content: '';
+			position: absolute;
+			inset-block-start: calc(100% + var(--so-space-2xs));
+			inset-inline-start: 0;
+			width: min(100%, 1.25em);
+			height: 2px;
+			border-radius: var(--so-radius-pill);
+			background: var(--so-surface-ink, var(--so-color-brand));
+		}
 		.so-header__sub-toggle:where(:hover),
 		.so-header__toggle:where(:hover) {
 			background: color-mix(in srgb, currentColor 6%, transparent);
@@ -1737,11 +1755,11 @@
 	/* The current page is marked one way in every menu: the ink, the button weight and a short rule under its first
 	   letters in the brand colour, as a page is marked in a printed contents list (after the pointer's rules, so it
 	   holds under them). In the row, where a submenu folds away, its section is marked too. */
-	.so-header__link:where([aria-current='page']) {
+	.so-header__link:where([aria-current]) {
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
 	}
-	:where(.so-header__link[aria-current='page']) > .so-header__label::after {
+	:where(.so-header__link[aria-current]) > .so-header__label::after {
 		content: '';
 		position: absolute;
 		inset-block-start: calc(100% + var(--so-space-2xs));
@@ -1777,7 +1795,7 @@
 			border-radius: inherit;
 			pointer-events: none;
 		}
-		.so-header__link:where([aria-current='page'])::after,
+		.so-header__link:where([aria-current])::after,
 		.so-header__search:where([aria-current='page'])::after {
 			content: '';
 		}
@@ -1787,7 +1805,6 @@
 			}
 		}
 	}
-	.so-header__link:where([href]:active),
 	.so-header__sub-toggle:where(:active),
 	.so-header__toggle:where(:active) {
 		background: color-mix(in srgb, currentColor 11%, transparent);

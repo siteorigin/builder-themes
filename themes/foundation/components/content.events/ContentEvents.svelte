@@ -210,7 +210,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		padding-block: var(--so-space-lg);
 		break-inside: avoid;
 	}

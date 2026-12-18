@@ -64,7 +64,7 @@ function openNotebook(b: ContentBuilder): string[] {
   nodes.lead = { id: 'lead', kind: 'repeat', name: 'The newest note', list: { $query: { collectionId: JOURNAL, limit: 1 }, empty: 'The first page is still blank.' }, children: [newest] } as GraphNode;
   const older = b.el('older', 'article', { name: 'Earlier note', link: { $item: 'entryLink' }, styles: {
     base: { layout: 'row', columnGap: tok('space.md'), align: 'center', minWidth: '0px', paddingInlineStart: tok('space.xl'), paddingInlineEnd: tok('space.sm'), paddingBlock: tok('space.lg'), borderBlockStart: '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)', color: tok('color.text'), textDecorationLine: 'none', outlineOffset: '-6px', customCss: 'flex: 1 1 13rem' },
-    'base:hover': { color: tok('color.brand'), textDecorationLine: 'underline' },
+    'base:hover': { color: tok('color.brand') },
     tablet: { layout: 'stack', gap: tok('space.sm'), align: 'stretch', paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), outlineOffset: '-6px', customCss: 'flex: 1 1 9rem' },
     phone: { layout: 'row', align: 'center', columnGap: tok('space.md'), paddingInlineStart: tok('space.md'), paddingInlineEnd: tok('space.md'), paddingBlock: tok('space.sm'), customCss: 'flex: none' }
   } }, [
@@ -73,7 +73,7 @@ function openNotebook(b: ContentBuilder): string[] {
   ]);
   nodes.earlier = { id: 'earlier', kind: 'repeat', name: 'Earlier notes', list: { $query: { collectionId: JOURNAL, offset: 1, limit: 3 } }, children: [older] } as GraphNode;
   return [
-    b.el('notebook', 'section', { name: 'Notebook', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl') }, phone: { paddingInline: tok('space.sm'), paddingBlockStart: tok('space.md') } } }, [
+    b.el('notebook', 'section', { name: 'Notebook', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.xl') }, phone: { paddingInline: tok('space.sm') } } }, [
       b.el('notebook-sheet', 'div', { name: 'Open notebook', styles: { base: { ...SHEET, layout: 'stack', gap: '0px', overflow: 'hidden' } } }, [
         b.text('notebook-title', 'h1', 'Notes on making a home work', { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), paddingInline: tok('space.xl'), paddingBlock: tok('space.md'), borderBlockEnd: '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)', fontStyle: 'italic', fontWeight: '400', fontSize: '1.5rem' }, phone: { paddingInline: tok('space.md'), paddingBlock: tok('space.sm'), fontStyle: 'italic', fontWeight: '400', fontSize: '1.1875rem' } } }),
         // Set for the message a journal with no notes shows; a note sets its own type over it.
@@ -145,8 +145,8 @@ const answered = (b: ContentBuilder, id: string, name: string, children: string[
 
 const sheet = (b: ContentBuilder, id: string, name: string, rows: string[]) =>
   b.el(id, 'section', { name, styles: {
-    base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.3xl') },
-    phone: { paddingInline: tok('space.sm'), paddingBlockStart: tok('space.sm'), paddingBlockEnd: tok('space.2xl') }
+    base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.3xl') },
+    phone: { paddingInline: tok('space.sm'), paddingBlockEnd: tok('space.2xl') }
   } }, [
     b.el('sheet', 'div', { name: 'Sheet', styles: { base: SHEET } }, rows)
   ]);
@@ -166,10 +166,11 @@ function atHome(b: ContentBuilder) {
       secondLabel: 'In the room',
       secondCaption: 'We tried two whites side by side. The order is the same on each wall.',
       shape: 'landscape',
+      dividerColor: tok('color.background'),
       startPosition: 52,
       sliderLabel: 'Show more of the drawing'
     }, { variant: { layout: 'split' }, overrides: {
-      root: { base: { paddingBlock: tok('space.2xl'), paddingBlockEnd: tok('space.lg') } },
+      root: { base: { paddingBlockEnd: tok('space.lg') } },
       heading: { base: { textStyle: tok('text.display') } },
       frame: { base: { radius: '0px', shadow: tok('shadow.frame') } },
       firstLabel: { base: BY_HAND },
@@ -347,7 +348,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
       }, atHome),
       // A publication's About: what it is for and who writes it, with no pictures of rooms to sell.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}.' }, (b) => [
-        b.el('about', 'section', { name: 'About', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+        b.el('about', 'section', { name: 'About', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.xl') } } }, [
           b.el('about-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
             b.text('letter-title', 'h1', 'A notebook kept in public', { name: 'Title', styles: { base: { textStyle: tok('text.display') } } }),
             // One wall, and what each of the three asks about it.
@@ -541,11 +542,11 @@ export const JOURNAL_KIT: SiteKit = siteKit(
       tagline: 'Kept in Millbrook by Hannah Wells, Marcus Lee and Sofia Alvarez. Letters and corrections are welcome.',
       copyright: '© {year} {siteName}.'
     }, { variant: { tone: 'light' }, overrides: {
-      root: { base: { background: tok('color.surface'), paddingBlock: tok('space.3xl'), textAlign: 'center' }, phone: { paddingBlock: tok('space.2xl') } },
+      root: { base: { background: tok('color.surface'), textAlign: 'center' } },
       columns: { base: { gridAutoFlow: 'row', gridTemplate: 'repeat(2, minmax(0, 15rem))', justify: 'center', rowGap: tok('space.xl'), columnGap: tok('space.lg') }, phone: { gridTemplate: 'minmax(0, 1fr)' } },
       brandStack: { base: { gap: tok('space.sm'), columnSpan: 'full', align: 'center' } },
-      brand: { base: { textStyle: tok('text.h2'), fontStyle: 'italic', fontWeight: '400' } },
-      tagline: { base: { textStyle: tok('text.h3'), color: tok('color.text'), maxWidth: '26em', fontWeight: '400', lineHeight: '1.6', customCss: 'text-wrap: balance' } },
+      brand: { base: { fontStyle: 'italic', fontWeight: '400' } },
+      tagline: { base: { maxWidth: '26em', customCss: 'text-wrap: balance' } },
       linkGroup: { base: { align: 'center' } },
       copyright: { base: { width: 'fill', textAlign: 'center', maxWidth: '100%' } }
     } })]

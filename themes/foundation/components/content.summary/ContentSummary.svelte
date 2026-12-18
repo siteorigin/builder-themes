@@ -156,7 +156,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 	:where([data-rules]) .points__item {
-		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		padding-block-start: var(--so-space-xl);
 	}
 	:where([data-rules='strong']) .points__item {

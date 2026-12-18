@@ -18,7 +18,7 @@ export function cardAndIndex(b: ContentBuilder, card: string[], index: string[],
     ...(opts.tone ? { variant: { tone: opts.tone } } : {}),
     slots: { primary: card, secondary: index },
     overrides: {
-      root: { base: { paddingBlock: tok('space.xl') } },
+      root: { base: { paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.xl') } },
       container: { base: { 'var:primaryShare': 7, align: 'stretch' } },
       primary: {
         base: { background: tok('color.mat'), border: tok('border.mat'), radius: tok('radius.frame'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), gap: tok('space.lg') },

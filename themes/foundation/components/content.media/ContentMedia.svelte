@@ -268,9 +268,9 @@
 		box-shadow: none;
 		border-radius: 0;
 	}
+	/* No corners of its own: it only holds a picture an owner enlarges, so the corners set on the picture are the ones that show. */
 	.media__crop {
 		overflow: hidden;
-		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.media__crop) :global(.media__image) {
 		display: block;

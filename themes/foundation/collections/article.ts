@@ -78,7 +78,7 @@ export const ARTICLE_LAYOUT = collectionLayout(
       b.el(
         'more-row',
         'div',
-        { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: '1px solid color-mix(in srgb, currentColor 22%, transparent)', ...MARGIN_LINE }) } },
+        { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: '1px solid color-mix(in srgb, currentColor 14%, transparent)', ...MARGIN_LINE }) } },
         [
           // Two links of one kind: their labels already say which way each goes ("Previous: …", "Next: …"). Each is a
           // full fingertip tall, its label centred, so a phone's tap-target check passes on a new collection's page.

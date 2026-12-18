@@ -18,7 +18,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		frameTitle = 'Living room · Materials',
+		frameTitle = 'Living room materials',
 		caption = 'Oak, linen and stone laid out beside the floor plan to see how the colours work together.',
 		imageCrop = 'adaptive',
 		captionPosition = 'auto',
@@ -125,7 +125,7 @@
 
 <style>
 	.hero {
-		padding-block: clamp(2rem, 1.4rem + 2.6vw, 3.5rem) clamp(3rem, 2rem + 4vw, 6rem);
+		padding-block: var(--so-space-hero, clamp(2rem, 1rem + 3.9vw, 4.25rem)) clamp(3rem, 2rem + 4vw, 6rem);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
@@ -466,7 +466,7 @@
 	}
 	@container showcase-intro (max-width: 26rem) {
 		.hero__heading {
-			font-size: var(--so-text-h2-size);
+			font-size: var(--so-text-h1-size);
 			line-height: var(--so-text-h2-line-height);
 		}
 	}
@@ -494,9 +494,10 @@
 	.hero:where(.hero--frame-edge:has(.hero__figure:only-child)) {
 		padding-block: 0;
 	}
+	/* The intro keeps the component's own gap to the picture (space.2xl from desktop): round 1, 1.7, a heading set
+	   closer to a picture the window's width reads as its caption rather than the section's title. */
 	:where(.hero--frame-edge) .hero__inner:where(:has(.hero__figure)) {
 		max-width: 100%;
-		row-gap: var(--so-space-xl);
 	}
 	:where(.hero--frame-edge) .hero__intro:where(:has(+ .hero__figure)),
 	:where(.hero--frame-edge) .hero__caption {

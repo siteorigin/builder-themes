@@ -197,10 +197,14 @@
 		text-decoration: none;
 	}
 	@media (hover: hover) {
-		/* design-lint-allow selector-weight: a class and :hover, as heavy as the theme's own hover of a plain link (.so-plain-link:hover), which it follows, so the name keeps its closer underline */
+		/* design-lint-allow selector-weight: a class and :hover, as heavy as the theme's own hover of a plain link (.so-plain-link:hover), which it follows, so the name takes the link color instead of its underline (REVIEW.md D12) */
 		:where(.team__name) :global(.team__link:hover) {
-			text-decoration: underline;
-			text-underline-offset: 0.15em;
+			color: var(--so-color-brand);
+			text-decoration: none;
+		}
+		/* design-lint-allow selector-weight: as heavy as the rule above, which it answers on a dark section */
+		:where(.team--tone-inverse .team__name) :global(.team__link:hover) {
+			color: var(--so-color-accent);
 		}
 	}
 	.team__role {
@@ -269,7 +273,7 @@
 	:where(.team--layout-directory) .team__member,
 	:where(.team--layout-default .team__grid:has(.team__member:not([data-portrait])):has(:global(.team__portrait))) .team__member {
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	@container staff (width >= 33rem) {
 		:where(.team--layout-directory) .team__member,

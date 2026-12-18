@@ -144,7 +144,7 @@
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",
-			"default": "Living room · Materials",
+			"default": "Living room materials",
 			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
 			"group": "Picture",
 			"sampleDefault": true,
@@ -619,7 +619,7 @@
 				"lead": "Answer five questions about light, soil and space, and get a planting list you can reserve in store for collection the same day.",
 				"primaryLabel": "Start the plant finder",
 				"secondaryLabel": "Opening hours",
-				"frameTitle": "Plant finder · Results",
+				"frameTitle": "Plant finder results",
 				"caption": "A sample result for a shaded, north-facing border."
 			}
 		}

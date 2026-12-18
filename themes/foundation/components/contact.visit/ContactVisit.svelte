@@ -253,13 +253,13 @@
 		margin-block-end: var(--so-space-lg);
 	}
 	.visit__ledger {
-		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	.visit__row {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xs) var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		padding-block: var(--so-space-md);
 		break-inside: avoid;
 	}

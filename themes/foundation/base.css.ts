@@ -132,13 +132,12 @@ p { text-wrap: pretty; }
 @media not print { .so-js .so-state-off:not(#so-print) { display: none !important; } }
 .so-js .so-choice-off:not(#so-print) { display: none !important; }
 /* Arabic, Hebrew and other right-to-left scripts join their letters: tracking pulls them apart and capitals mean
-   nothing, so every text style drops both. Chinese, Japanese and Korean take no Latin tracking either, and their
-   eyebrows step up a size, since those glyphs are small at 12px. Set on the text tokens, so every component follows. */
+   nothing, so every text style drops both. Chinese, Japanese and Korean take no Latin tracking either. Set on the
+   text tokens, so every component follows. */
 :root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) {
   ${TEXT_STYLES.map((t) => `--so-text-${t}-tracking: 0;`).join(' ')}
 }
 :root:dir(rtl) { ${TEXT_STYLES.map((t) => `--so-text-${t}-transform: none;`).join(' ')} }
-:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) { --so-text-eyebrow-size: 0.8125rem; }
 /* Headings in Chinese, Japanese and Korean break only where a line may; Korean keeps its words whole. */
 :is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
@@ -428,7 +427,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary .so-icon { transition: transform 200ms cubic-bezier(0.2, 0, 0, 1); }
-details[open] > summary .so-icon { transform: rotate(45deg); }
+/* A plus turns into a cross. No heavier than one class, so a component whose icon is an arrow can say otherwise. */
+:where(details[open] > summary) .so-icon { transform: rotate(45deg); }
 
 .so-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
@@ -524,21 +524,9 @@ ${ALL_PANELS()}
   }
 }
 
-/* A missing address is a doorway in a plan: a wall across the page, and a door in it standing open on the way back.
-   The wall is the section's own ground, and the doorway takes it out again in the page's color. */
-.so-not-found.so-not-found.so-not-found {
-  --door: clamp(7rem, 4rem + 12vw, 13rem); --wall: 0.625rem; --sill: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-  padding-block-start: var(--sill);
-  background: linear-gradient(currentColor, currentColor) 0 calc(var(--sill) + var(--door)) / 100% var(--wall) no-repeat;
-}
+/* A missing address opens as the pages do: the heading at the column's edge, the same room above it. */
+.so-not-found.so-not-found.so-not-found { padding-block: var(--so-space-hero) var(--so-space-section); }
 .so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
-.so-not-found .so-not-found__inner::before {
-  content: ''; flex: none; box-sizing: border-box; inline-size: var(--door); block-size: var(--door);
-  margin-block-end: calc(var(--wall) + var(--so-space-lg));
-  border: 2px solid color-mix(in srgb, var(--so-color-brand) 45%, transparent);
-  border-block-end: 0; border-inline-start: 5px solid var(--so-color-brand); border-start-end-radius: 100%;
-  box-shadow: 0 var(--wall) 0 var(--so-color-background);
-}
 .so-not-found .so-not-found__inner > .so-not-found__message { max-inline-size: 34em; text-wrap: pretty; }
 
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
@@ -551,4 +539,7 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
 export const FOUNDATION_BASE_CSS = `/* Foundation theme base styles */
-${SHARED_BASE_CSS}`;
+${SHARED_BASE_CSS}
+/* A collection's index starts as far under the header as every other page does (REVIEW.md, D17). */
+main .so-archive.so-archive { padding-block-start: var(--so-space-hero); }
+`;

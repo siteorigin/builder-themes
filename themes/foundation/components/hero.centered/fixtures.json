@@ -18,7 +18,7 @@
   },
   "bakery-one-action": {
     "props": {
-      "eyebrow": "Bakery and café · Mill Lane",
+      "eyebrow": "Bakery and café on Mill Lane",
       "heading": "Bread out of the oven by seven",
       "lead": "Sourdough, rye and a short list of pastries, baked on site every morning and sold until they run out.",
       "primaryLabel": "See this week’s bake",
@@ -29,7 +29,7 @@
   },
   "clinic-dark": {
     "props": {
-      "eyebrow": "Harbour Street Dental · Leith",
+      "eyebrow": "Harbour Street Dental, Leith",
       "heading": "A dentist that runs on time",
       "lead": "Check-ups, hygiene visits and same-day emergency appointments for adults and children.",
       "primaryLabel": "Book an appointment",

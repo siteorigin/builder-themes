@@ -295,7 +295,7 @@
 		border: 0;
 	}
 	:where(.tabs--layout-index .tabs__list) :global(.tabs__tab) {
-		border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	/* The Panels part. Its split is how many of twelve columns each panel's copy takes beside its picture from tablet
 	   up. */

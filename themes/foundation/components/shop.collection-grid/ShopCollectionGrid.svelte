@@ -201,7 +201,7 @@
 	:where(.collection-grid--layout-list) .collection-grid__card {
 		padding: var(--so-space-lg) 0 0;
 		border-radius: 0;
-		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		background: none;
 		gap: var(--so-space-lg);
 	}
@@ -269,8 +269,10 @@
 	}
 	@media (hover: hover) {
 		:where(.collection-grid__card:hover) .collection-grid__title {
-			text-underline-offset: 0.15em;
-			text-decoration: underline;
+			color: var(--so-color-brand);
+		}
+		:where(.collection-grid--tone-inverse .collection-grid__card:hover) .collection-grid__title {
+			color: var(--so-color-accent);
 		}
 	}
 </style>

@@ -1,0 +1,11 @@
+{
+	"shell.footer": {
+		"source": "760b827de17731c66a870e8aa771ec724813c12ca1e4c028c9608b61124d74b1",
+		"reviewed": {
+			"siteName": "The snippet draws the name as one paragraph’s text, shown or kept for screen readers beside a logo that is there.",
+			"links.label": "Blank labels are left out, and the rest are grouped by their column. Each label is only ever the text of its own link.",
+			"contact.label": "Blank labels are left out. Each label is only ever the text of its own link.",
+			"legal.label": "Blank labels are left out. Each label is only ever the text of its own link."
+		}
+	}
+}

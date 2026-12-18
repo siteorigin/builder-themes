@@ -632,6 +632,7 @@
 		`so-form--layout-${variant_layout}`,
 		`so-form--fields-${fieldStyle}`,
 		`so-form--button-${buttonAlign}`,
+		headingLevel === 'h1' && 'so-form--opening',
 		so_o?.root,
 		className
 	]}
@@ -800,6 +801,11 @@
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
 	}
+	/* Opening a page, it stands as far under the header as every page does. */
+	.so-form:where(.so-form--opening) {
+		padding-block-start: var(--so-space-hero, clamp(2rem, 1rem + 3.9vw, 4.25rem));
+	}
+
 	.so-form:where(.so-form--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}

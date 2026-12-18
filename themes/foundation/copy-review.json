@@ -1,0 +1,32 @@
+{
+	"shell.footer": {
+		"source": "831763b47331e8a149ba51909d72fdc81e0c3f17d635af0920a0f4376f96e2ee",
+		"reviewed": {
+			"links.label": "Blank labels are left out, and the rest are grouped by their column. Each label is only ever the text of its own link."
+		}
+	},
+	"hero.screenshot": {
+		"source": "10d3c4e32e4d5bda0dcdcc1dc1c20ba2f8c909e78b8f6a013086299ae862605a",
+		"reviewed": {
+			"image": "Only the picture’s width and height are read here, to ask for enough pixels on a phone. Its description goes to the picture alone."
+		}
+	},
+	"contact.form": {
+		"source": "bbe8a0a354b0265fd8dc79183833e155231697db258414a5675ef475f00ad46d",
+		"reviewed": {
+			"heading": "The words are the heading’s text. The ID is made from the form’s own, and whether there is a heading decides which name the form takes."
+		}
+	},
+	"content.steps-media": {
+		"source": "65d92ae5a9bd08869d65415fa38dda50262bb428db25c41609e3dd2dbfa6d7ca",
+		"reviewed": {
+			"eyebrow": "Only ever the eyebrow’s text. The opening is one snippet, drawn either above the steps or in their column, never both.",
+			"heading": "Only ever the heading’s text. The opening is one snippet, drawn either above the steps or in their column, never both.",
+			"lead": "Only ever the lead’s text. The opening is one snippet, drawn either above the steps or in their column, never both.",
+			"steps.title": "Only ever the step’s visible name. The click opens the step by its ID and never reads the words. A step with nothing to open is left out of the live page.",
+			"steps.description": "Only ever the step’s paragraph, where a clock range is kept in reading order. The panel it sits in opens by the step’s ID. A step with nothing to open is left out of the live page.",
+			"steps.image": "The picture and its description go to the picture alone, in the step or beside the list. Whether every step has one decides the layout, not what it says. A step with nothing to open is left out of the live page.",
+			"steps.linkLabel": "Only ever the text of the step’s own link, left out when blank. A step with nothing to open is left out of the live page."
+		}
+	}
+}

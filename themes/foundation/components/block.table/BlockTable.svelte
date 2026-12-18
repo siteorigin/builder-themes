@@ -64,8 +64,32 @@
 	.table-block :global(:is(th, td)) {
 		overflow-wrap: anywhere;
 	}
+	/* Drawn as the table section draws its own (REVIEW.md D14): small column names in the link color over one hairline,
+	   and a short name in the type of a list's names. */
+	.table-block :global(:is(thead th)) {
+		padding-block-start: 0;
+		border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.table-block :global(:is(tbody th, tbody td)) {
+		border-block-end-color: color-mix(in srgb, currentColor 14%, transparent);
+	}
+	.table-block:where(.table-block--short) :global(:is(tbody th:where([scope='row']))) {
+		font-family: var(--so-text-h3-family);
+		font-size: min(var(--so-text-h3-size), max(1em, 6cqi));
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		overflow-wrap: break-word;
+	}
+	.table-block:where(.table-block--short) :global(:is(tbody th, tbody td)) {
+		vertical-align: baseline;
+	}
 	.table-block:where(.table-block--style-grid) :global(:where(th + th, td + td, th + td)) {
-		border-inline-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-inline-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	.table-block:where(.table-block--style-striped) :global(:where(tbody tr:nth-child(even of :has(td, th[scope="row"])) > *)) {
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 5%, transparent);

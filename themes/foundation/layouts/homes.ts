@@ -60,7 +60,7 @@ export function studioHome(b: ContentBuilder): string[] {
           b.link('about', pageLink('about'), 'Meet the studio', 'text', { name: 'About', styles: MORE })
         ])
       ]),
-      b.el('call', 'div', { name: 'First call', styles: { base: { layout: 'row', align: 'center', wrap: true, gap: tok('space.lg'), paddingBlockStart: tok('space.xl'), marginBlockStart: tok('space.2xl'), borderBlockStart: tok('border.strong'), justify: 'space-between' } } }, [
+      b.el('call', 'div', { name: 'First call', styles: { base: { layout: 'row', align: 'center', wrap: true, gap: tok('space.lg'), paddingBlockStart: tok('space.xl'), marginBlockStart: tok('space.2xl'), borderBlockStart: '1px solid color-mix(in srgb, currentColor 14%, transparent)', justify: 'space-between' } } }, [
         b.text('offer', 'p', 'The first call is free', { name: 'Offer', styles: heading }),
         b.link('contact', pageLink('contact'), 'Book a consultation', 'primary', { name: 'Contact' })
       ])
@@ -74,7 +74,7 @@ const TROUBLES = ['The kitchen is dark by three', 'Nobody sits in the front room
 export function centeredHome(b: ContentBuilder): string[] {
   const centered: StyleProps = { layout: 'stack', align: 'center', textAlign: 'center' };
   return [
-    b.el('troubles', 'section', { name: 'Which is yours', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') } } }, [
+    b.el('troubles', 'section', { name: 'Which is yours', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockEnd: tok('space.3xl') } } }, [
       b.el('troubles-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, ...centered, gap: tok('space.2xl') }, phone: { gap: tok('space.xl') } } }, [
         b.text('title', 'h1', 'Which of these is your house?', { name: 'Headline', styles: { base: { textStyle: tok('text.h3') } } }),
         b.el('lines', 'div', { name: 'Lines', styles: { base: { ...centered, gap: tok('space.sm'), width: 'fill' }, phone: { gap: tok('space.lg') } } }, TROUBLES.map((line, i) =>
@@ -109,7 +109,7 @@ export function productHome(b: ContentBuilder): string[] {
   const pad: StyleProps = { paddingInline: tok('space.2xl'), paddingBlock: tok('space.2xl') };
   const compact: StyleProps = { paddingInline: tok('space.lg'), paddingBlock: tok('space.xl') };
   return [
-    b.el('pack', 'section', { name: 'Product', styles: { base: { background: 'color-mix(in srgb, var(--so-color-brand) 12%, var(--so-color-surface-alt))', paddingBlock: tok('space.section') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+    b.el('pack', 'section', { name: 'Product', styles: { base: { background: 'color-mix(in srgb, var(--so-color-brand) 12%, var(--so-color-surface-alt))', paddingBlockStart: tok('space.hero'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('papers', 'div', { name: 'Papers', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 1fr)' }, phone: { gridTemplate: 'minmax(0, 1fr)' } } }, [
         b.el('back', 'div', { name: 'Backing sheet', styles: { base: { background: tok('color.accent'), ...sheet, rotate: -2.5, maxHeight: 'calc(var(--so-container-content))' }, phone: { columnStart: '1', rotate: -1 } } }, []),
         b.el('order', 'div', { name: 'Order sheet', styles: {

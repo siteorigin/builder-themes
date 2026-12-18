@@ -213,10 +213,6 @@
 		height: 1lh;
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		color: var(--so-color-muted);
-	}
-	:where(.faq--tone-inverse) .faq__mark {
-		color: var(--so-color-on-inverse);
 	}
 	/* Draw the two strokes here. A host theme can give every icon in
 	   an open summary a turn of its own. */
@@ -249,11 +245,12 @@
 	:where(.faq--marker-chevron) .faq__mark::after {
 		content: none;
 	}
+	/* The mark is the question's own color, and under the pointer both take the link color (REVIEW.md D12). */
 	@media (hover: hover) {
-		:where(.faq__summary:hover) .faq__mark {
-			color: var(--so-color-text);
+		:where(.faq__summary:hover) :is(.faq__question, .faq__mark) {
+			color: var(--so-color-brand);
 		}
-		:where(.faq--tone-inverse .faq__summary:hover) .faq__mark {
+		:where(.faq--tone-inverse .faq__summary:hover) :is(.faq__question, .faq__mark) {
 			color: var(--so-color-accent);
 		}
 	}
@@ -310,7 +307,8 @@
 			flex-direction: row;
 			align-items: start;
 			flex-wrap: wrap;
-			column-gap: var(--so-space-3xl);
+			/* The table's gap, so a split table and the questions under it start on one edge. */
+			column-gap: var(--so-space-2xl);
 		}
 		:where(.faq--layout-default) .faq__intro:where(:not(:only-child)) {
 			flex: var(--faq-split) 1 0;

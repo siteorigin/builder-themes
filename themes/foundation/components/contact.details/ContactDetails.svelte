@@ -206,7 +206,7 @@
 		padding-block: var(--so-space-lg);
 	}
 	:where(.contact--ruled) .contact__method {
-		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	:where(.contact--icons-above) .contact__method {
 		flex-direction: column;

@@ -53,23 +53,31 @@ Three sites that no one should take for the same one.
 | Kit | Look | Dominant colour | First screen | Type and edges | For |
 |---|---|---|---|---|---|
 | Business (default) | Foundation's own | Ivory, sand and deep green | A hand setting a stool into the card model, as wide as the window, with the headline on one line under it | Fraunces 530, pill buttons, square openings | A homeowner choosing a studio |
-| Studio | `dusk` | Dusk blue and lamplight | One corner of a room at breakfast and after dark, side by side, under one line of title | Larger, lighter Fraunces, fine lamplight edge, tight corners | A client judging the work |
+| Studio | `dusk` | Dusk blue and lamplight | A front door standing open at night, filling the window, with the title on it | Larger, lighter Fraunces, fine lamplight edge, tight corners | A client judging the work |
 | Journal | `harbour` | Pale blue and navy | Navy bar, an open notebook with a drawing and a crossed-out thought facing the title, earlier notes along the foot | Lora, italic dates, squared buttons | A reader |
 
 Each kit carries its opening through its own pages:
 
 - **Business, try it small first:** the Home opens on the card model as wide as the window, standing in the kitchen it
   became, then follows one corner of it: in the way, cut round with scissors, and built at full size. Its prices are a
-  large ruled list. About is the table: the three at work round the model, a strip of card cut too short and pieced out,
-  one room tried two ways, and where it began. Contact is the shopfront with its door open between the title and the phone
-  number, then a worktop drawn from above with its corner cut off, what to bring, and the first questions.
-- **Studio, a dark stage and the hour:** Home opens on one corner twice, at breakfast and after dark, edge to edge, then
-  asks three large questions about the visitor's own day. Work is one house through a day, and the page goes dark as it
-  does: pale at seven, black under the last lamp, each picture narrower than the one before. Process is one
-  room at four hours with a stage under each, then the plan unrolled on that room's floor for the visitor to draw on, then
-  the last evening as one passage of things to try in the dark.
-  About is one lamp: its light falls down the page on the statement and on the table the practice sits round. Contact is
-  the site's question over four windows at four hours, each an answer, with the form, the phone and the email under them.
+  large ruled list. About says who they are beside the three of them at work round the model, then
+  gives each a portrait and what to ask them for, and how they work as a ruled list. Contact
+  sets how to reach them beside the form, then the shopfront with its green door open, and the first questions.
+- **Studio, a dark stage and the hour:** Home is dark from top to bottom and led by its pictures: a front door standing
+  open at night, one corner at eight in the morning and eight in the evening, the stair of the house it leads to, and the
+  last lamp beside the invitation. One line runs down the page, five twelfths in, and words and pictures start or stop on
+  it. Blocks stand one section apart, from the title to the hero's edge and from the last block to the footer included.
+Work is the light page and the portfolio: six projects,
+  each a large picture with its name, the kind of place and where, two to a row, then one invitation across the window. A project opens
+  on its own page, the window split down the middle with picture and words changing sides from room to room, the last
+  picture from edge to edge, then the invitation and the next project. Lighting is the studio's lighting service: one
+  dining room to drag from day to evening, the choice made in three more rooms, what the plan includes, and a call before
+  the wiring starts. Process says what happens, how long it takes and what it costs: one room from morning to night with
+  a stage under each strip, the floor plan the client can change, four common questions and the first visit.
+  About says who they are over the three of them at the studio table in the evening, gives each a portrait, their role
+  and what they do, then the studio and its Thursday evenings. Contact is
+  where every "Start a project" button leads: what a designer asks before a first visit (how much of the house, where,
+  when, the rooms in the owner's words), with the phone and the email under it.
 - **Journal, a notebook kept in public:** Home is the notebook lying open: the newest note's drawing and its first thought crossed
   out on one page, what came of it on the other, and earlier notes along the foot; then the table it was written at, with
   each thing on it named in the margin. About is one drawing of a kitchen with each writer's question under the part of it
@@ -97,7 +105,7 @@ looks and are no kit's default.
 Original photographs and drawings in the public domain (`media/NOTICE.md`). Each kit leads with one nobody else leads
 with: the hand at the card model, the breakfast corner at two hours, the drawn blue chair. The inner pages have their
 own: the shopfront, the card corner before and after, the finished green kitchen, the team round the model, one room
-with its table two ways and the things to bring for Business; one house from the stair at seven to the lamp after dark,
+with its table two ways and the things to bring for Business; six projects, each with its own palette, from a plum bedroom to a white boat shed,
 the long table and the windows at four hours, the plan on the floor and the round table for Studio; the desk, the
 kitchen drawing and a drawing for each note for Journal. Business and Studio share no picture, and a picture does not
 repeat within a page.

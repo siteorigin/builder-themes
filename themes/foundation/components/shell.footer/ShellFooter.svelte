@@ -157,7 +157,13 @@
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-		padding-block: clamp(3rem, 2.2rem + 3.4vw, 5rem) var(--so-space-xl);
+		/* REVIEW.md D9: the footer steps down from the page's rhythm by one factor, two thirds. A section's room, then the
+		   footer's own over its first line, then the links to the hairline, then one link to the next; the small print's
+		   strip takes the step after, above and below its line. */
+		--footer-room: var(--so-space-3xl);
+		--footer-close: var(--so-space-2xl);
+		--footer-row: var(--so-space-xl);
+		padding-block: var(--footer-room) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -186,8 +192,8 @@
 		margin-inline: auto;
 	}
 
-	/* The brand and its line set large at the start, as a colophon, then quiet columns of links with no rules over them;
-	   the brand takes the first row on a tablet. */
+	/* The brand and its line at the start, then quiet columns of links with no rules over them; the brand takes the first
+	   row on a tablet. */
 	.footer__top {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -213,19 +219,19 @@
 		gap: var(--so-space-xs);
 		max-width: 28em;
 	}
+	/* The name signs off at the size and weight the header sets it (REVIEW.md D9). */
 	.footer__name {
 		font-family: var(--so-font-display);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform, none);
+		/* design-lint-allow literal-font-size: the header's own scale for the name, which no text style carries yet */
+		font-size: clamp(1.625rem, 1.5rem + 0.5vw, 1.875rem);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 	}
-	/* Beside a logo, or in one row with the links, the name is a label rather than the colophon's title. */
+	/* Beside a logo, or in one row with the links, the name is a label. */
 	:where(.footer__lockup, .footer--layout-minimal) .footer__name {
 		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		letter-spacing: var(--so-text-h3-tracking);
 	}
 	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller.
 	   In a brand column too narrow for both, the name moves under the logo rather than squeezing beside it. */
@@ -257,12 +263,12 @@
 
 	.footer__tagline {
 		max-width: 24em;
-		font-family: var(--so-text-lead-family);
-		font-size: var(--so-text-lead-size);
-		line-height: var(--so-text-lead-line-height);
-		font-weight: var(--so-text-lead-weight);
-		letter-spacing: var(--so-text-lead-tracking);
-		text-transform: var(--so-text-lead-transform, none);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
 		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
 
@@ -296,7 +302,8 @@
 	.footer__group {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xs);
+		/* By the letters, the heading stands as far over its first link as one link over the next. */
+		gap: var(--so-space-sm);
 		min-width: 0;
 	}
 	/* One row has no room for the contact column or the links' heading (the links keep it as their name). */
@@ -317,12 +324,12 @@
 		/* A centered group no longer stretches its list. Keep even one long address inside the column. */
 		max-width: 100%;
 		overflow-wrap: anywhere;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-body-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 	}
 	/* The contact column is as wide as its longest word, up to a limit from tablet up, so an ordinary email address is
 	   never cut in two; only one longer than the limit, or than a phone, breaks. */
@@ -340,16 +347,18 @@
 		justify-content: end;
 		gap: var(--so-space-xs) var(--so-space-xl);
 	}
+	/* Each link in a column keeps its row by padding what its line leaves of it, so a long address still wraps; inline,
+	   so a centered footer centers it. */
+	:where(.footer--layout-default .footer__list) :global(.footer__link) {
+		display: inline-block;
+		vertical-align: top;
+		max-width: 100%;
+		min-width: var(--footer-row);
+		padding-block: calc((var(--footer-row) - 1lh) / 2);
+	}
 	:where(.footer__top, .footer__bottom) :global(.footer__link) {
 		--so-btn-fg: color-mix(in srgb, currentColor 84%, transparent);
 		color: color-mix(in srgb, currentColor 84%, transparent);
-	}
-
-	:where(.footer__top, .footer__bottom) :global(.footer__link:where([aria-current='page'])) {
-		color: inherit;
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.25em;
 	}
 
 	/* The sign-up, the Signup form in the Newsletter sign-up slot: a card of its own across the footer, between the links
@@ -375,16 +384,16 @@
 		align-items: start;
 		justify-content: space-between;
 		gap: var(--so-space-xs) var(--so-space-xl);
-		margin-block-start: var(--so-space-2xl);
-		padding-block-start: var(--so-space-xl);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		margin-block-start: var(--footer-close);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	:where(.footer--layout-minimal) .footer__bottom {
 		margin-block-start: var(--so-space-xl);
 	}
 	.footer__copyright {
 		min-width: 0;
-		max-width: min(100%, 30em);
+		max-width: min(100%, 44em);
 		overflow-wrap: anywhere;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -423,32 +432,38 @@
 		justify-content: start;
 	}
 
+	/* Where fingers use it a link's row is a full touch target instead. */
+	@media (max-width: 1023.98px), (pointer: coarse) {
+		.footer {
+			--footer-row: 44px;
+		}
+	}
+	/* A section's room is smaller here, so the footer's steps start one lower. */
+	@media (max-width: 1023.98px) {
+		.footer {
+			--footer-room: var(--so-space-2xl);
+			--footer-close: var(--so-space-xl);
+		}
+	}
+
 	/* At desktop width on a touch screen, each link keeps a full touch target, in the desktop layout. */
 	@media (min-width: 1024px) and (pointer: coarse) {
-		:where(.footer__top, .footer__bottom) :global(.footer__link) {
+		:where(.footer--layout-minimal .footer__top, .footer__bottom) :global(.footer__link) {
 			display: inline-flex;
 			align-items: center;
 			min-width: 44px;
 			min-height: 44px;
 		}
-		/* A block rather than a flex box, in which a long address could not break. */
-		:where(.footer__contact) :global(.footer__link) {
-			display: block;
-			padding-block: calc((44px - 1lh) / 2);
-		}
 	}
 
 	/* Below desktop each link is a full touch target, and the rows of links start at the left. */
 	@media (max-width: 1023.98px) {
-		:where(.footer__top, .footer__bottom) :global(.footer__link) {
+		:where(.footer--layout-minimal .footer__top, .footer__bottom) :global(.footer__link) {
 			display: flex;
 			align-items: center;
 			min-width: 44px;
 			min-height: 44px;
 			padding-block: var(--so-space-sm);
-		}
-		:where(.footer__contact) :global(.footer__link) {
-			display: block;
 		}
 		:where(.footer__legal, .footer--layout-minimal .footer__list) :global(.footer__link) {
 			justify-content: center;
@@ -458,8 +473,7 @@
 			justify-content: start;
 			row-gap: 0;
 		}
-		:where(.footer__inner) :global(.so-form),
-		.footer__bottom {
+		:where(.footer__inner) :global(.so-form) {
 			margin-block-start: var(--so-space-xl);
 		}
 	}
@@ -513,7 +527,8 @@
 		:where(.footer--groups-4) .footer__top {
 			grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(min-content, 1fr);
 		}
-		.footer__copyright {
+		/* Level with the policy links' words, which sit in the middle of their touch rows. */
+		.footer__copyright:where(:has(+ .footer__legal)) {
 			padding-block-start: var(--so-space-sm);
 		}
 	}
@@ -534,24 +549,8 @@
 			grid-column: auto;
 		}
 		/* The columns' headings stand level with the name's first line. */
-		.footer__group {
-			gap: var(--so-space-md);
-		}
 		:where(.footer--layout-default) .footer__group {
-			padding-block-start: var(--so-space-md);
-		}
-		:where(.footer--layout-default) .footer__list {
-			gap: var(--so-space-sm);
-		}
-		/* A long menu runs in two columns, so it does not set the footer's height alone. */
-		:where(.footer--layout-default:not(.footer--columns) .footer__explore) .footer__list:where(:has(> :nth-child(7))) {
-			display: block;
-			column-count: 2;
-			column-gap: var(--so-space-md);
-		}
-		:where(.footer--layout-default:not(.footer--columns) .footer__explore .footer__list:has(> :nth-child(7))) > li {
-			break-inside: avoid;
-			padding-block-end: var(--so-space-sm);
+			padding-block-start: var(--so-space-2xs);
 		}
 		:where(.footer--layout-minimal) .footer__explore {
 			flex: 1 1 0;

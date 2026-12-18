@@ -69,6 +69,16 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#snippet opening()}
+	<div class={['tour__intro', so_o?.intro]}>
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tour__eyebrow">{eyebrow}</p>{/if}
+		{#if has(heading)}
+			<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tour__lead', so_o?.lead]}>{lead}</p>{/if}
+	</div>
+{/snippet}
+
 <section
 	hidden={!so_editing && !hasIntro && !entries.length}
 	data-numbered={numbered || undefined}
@@ -77,17 +87,10 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['tour__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['tour__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tour__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tour__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
+		{#if hasIntro && !(staged && entries.length)}{@render opening()}{/if}
 		{#if entries.length}
 			<div class={['tour__layout', staged && 'tour__layout--staged', so_o?.layout]}>
+				{#if hasIntro && staged}{@render opening()}{/if}
 				<ol class={['tour__steps', so_o?.list]}>
 					{#each steps as step (step.id)}
 						{#if entries.some((entry) => entry.id === step.id)}
@@ -209,7 +212,8 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The Steps and picture part. Its split is how many of twelve columns the steps take beside the picture from tablet
+	/* The Steps and picture part. With a picture for every step the opening stands over the steps it introduces, and the
+	   picture is beside both (REVIEW.md D13). Its split is how many of twelve columns the steps take beside the picture from tablet
 	   up. */
 	.tour__layout {
 		--tour-split: 6;
@@ -226,7 +230,7 @@
 		flex-direction: column;
 		gap: var(--so-space-sm);
 	}
-	/* The open step is the raised card. Keep a background under any closed row with its own colours, too. */
+	/* The open step is a card, drawn as every other card here: the default border, no shadow, the large space inside. Keep a background under any closed row with its own colours, too. */
 	.tour__step {
 		counter-increment: step;
 		border-radius: var(--so-radius-lg);
@@ -236,9 +240,8 @@
 		color: var(--so-color-text);
 	}
 	.tour__step:where(:has([open])) {
-		outline: 1px solid color-mix(in srgb, var(--so-color-brand) 30%, transparent);
+		outline: var(--so-border-default);
 		outline-offset: -1px;
-		box-shadow: var(--so-shadow-sm);
 	}
 	.tour__entry {
 		border-radius: inherit;
@@ -252,8 +255,7 @@
 		gap: var(--so-space-md);
 		width: 100%;
 		min-height: 44px;
-		padding-block: var(--so-space-sm);
-		padding-inline: var(--so-space-md);
+		padding: var(--so-space-lg);
 		border-radius: inherit;
 		scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + var(--so-space-md));
 		font-family: var(--so-text-h3-family);
@@ -265,6 +267,9 @@
 		text-align: start;
 		text-decoration: none;
 		color: inherit;
+	}
+	.tour__trigger:where([open] > *) {
+		padding-block-end: var(--so-space-sm);
 	}
 	.tour__trigger::-webkit-details-marker {
 		display: none;
@@ -293,24 +298,28 @@
 	:where(.tour__mark) :global(.tour__chevron) {
 		width: 1em;
 		height: 1em;
+		/* Not the base stylesheet's 45 degrees for an open summary, which makes a plus a cross: this is an arrow. */
+		transform: none;
 		transition: rotate 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	:where(.tour__entry[open] .tour__mark) :global(.tour__chevron) {
 		rotate: 180deg;
 	}
+	/* Under the pointer a title and its chevron take the link color together, with no underline (REVIEW.md D12). */
 	@media (hover: hover) {
 		.tour__trigger:where(:hover) {
-			text-decoration: underline;
-			text-decoration-thickness: 1px;
-			text-underline-offset: 0.2em;
+			color: var(--so-color-brand);
+		}
+		:where(.tour--tone-inverse .tour__step:not(.tour__step--card, :has([open]))) .tour__trigger:where(:hover) {
+			color: var(--so-color-accent);
 		}
 	}
 	.tour__details {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-		padding-inline: var(--so-space-md);
-		padding-block-end: var(--so-space-md);
+		padding-inline: var(--so-space-lg);
+		padding-block-end: var(--so-space-lg);
 	}
 	:where(.tour__details) :global(.tour__link) {
 		max-width: 100%;
@@ -353,7 +362,7 @@
 	}
 	/* Inside the card, the picture's corners follow the card's, less the inset between them. */
 	:where(.tour__inline) :global(.tour__picture) {
-		border-radius: max(0px, calc(var(--so-radius-lg) - var(--so-space-md)));
+		border-radius: max(0px, calc(var(--so-radius-lg) - var(--so-space-lg)));
 	}
 	/* On a phone the pictures are the steps' own; the stage holds them from tablet up. */
 	.tour__stage {
@@ -365,20 +374,21 @@
 	@media screen {
 		@container walkthrough (width >= 45rem) {
 			:where(:global(.so-js)) .tour__layout:where(.tour__layout--staged) {
-				display: flex;
+				grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--tour-split) / 12)) minmax(0, 1fr);
+				/* The last row takes any height the picture has over the words and steps beside it. */
+				grid-template-rows: auto minmax(0, 1fr);
 				align-items: start;
 				max-width: none;
 			}
-			.tour__steps {
-				flex: var(--tour-split) 1 0;
-				min-width: 0;
+			.tour__steps:where(:first-child) {
+				grid-row: 1 / -1;
 			}
 			:where(:global(.so-js) .tour__layout--staged) .tour__inline {
 				display: none;
 			}
 			:where(:global(.so-js)) .tour__stage {
 				display: block;
-				flex: calc(12 - var(--tour-split)) 1 0;
+				grid-area: 1 / 2 / -1;
 				min-width: 0;
 			}
 			.tour__stage:where(.tour__stage--sticky) {
@@ -389,21 +399,27 @@
 					100svh - var(--tour-height, 0px) - var(--so-space-md)
 				);
 			}
-			:where(.tour--layout-media-first) .tour__steps {
-				order: 1;
+			:where(:global(.so-js) .tour--layout-media-first) .tour__layout:where(.tour__layout--staged) {
+				grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-space-2xl)) * var(--tour-split) / 12));
+			}
+			:where(.tour--layout-media-first .tour__layout--staged) :is(.tour__intro, .tour__steps) {
+				grid-column: 2;
+			}
+			:where(:global(.so-js) .tour--layout-media-first) .tour__stage {
+				grid-column: 1;
 			}
 			.tour__lead {
 				margin-block-start: var(--so-space-md);
 			}
 		}
 	}
-	@container walkthrough (width < 22rem) {
+	@container walkthrough (width < 18rem) {
 		.tour__trigger {
-			padding-inline: var(--so-space-sm);
+			padding-inline: var(--so-space-md);
 			gap: var(--so-space-xs);
 		}
 		.tour__details {
-			padding-inline: var(--so-space-sm);
+			padding-inline: var(--so-space-md);
 		}
 	}
 	@media print {

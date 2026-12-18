@@ -42,7 +42,7 @@
 	let position = $derived(Math.min(100, Math.max(0, startPosition)));
 </script>
 
-<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--layout-${variant_layout}`, `compare--shape-${shape}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--layout-${variant_layout}`, `compare--shape-${shape}`, headingLevel === 'h1' && 'compare--opening', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['compare__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['compare__intro', so_o?.intro]}>
@@ -120,6 +120,11 @@
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
 	}
+	/* Opening a page, it stands as far under the header as every page does. */
+	.compare:where(.compare--opening) {
+		padding-block-start: var(--so-space-hero, clamp(2rem, 1rem + 3.9vw, 4.25rem));
+	}
+
 	.compare:where(.compare--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
@@ -248,7 +253,7 @@
 	}
 	.compare__note:where(:only-child) {
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	.compare__label {
 		font-family: var(--so-text-h3-family);
@@ -313,6 +318,7 @@
 		cursor: ew-resize;
 		touch-action: pan-y pinch-zoom;
 	}
+	/* The line and its handle are one control, with the same thin outline. */
 	.compare__seam {
 		position: absolute;
 		inset-block: 0;
@@ -321,7 +327,6 @@
 		margin-inline-start: -2px;
 		background: var(--compare-color);
 		border-inline: 1px solid var(--so-color-text);
-		box-shadow: 0 0 0 1px var(--so-color-background);
 	}
 	.compare__handle {
 		position: absolute;
@@ -335,8 +340,8 @@
 		border-radius: var(--so-radius-pill);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
-		border: 2px solid currentColor;
-		box-shadow: 0 0 0 1px var(--so-color-background), var(--so-shadow-sm);
+		border: 1px solid currentColor;
+		box-shadow: var(--so-shadow-sm);
 	}
 	.compare__handle:where(:dir(rtl)) {
 		translate: 50% -50%;

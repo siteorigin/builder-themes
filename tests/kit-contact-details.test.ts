@@ -47,25 +47,18 @@ const EMAIL = ['workshop@northpier.example', { type: 'email', target: 'workshop@
 const PHONE = ['+49 30/1234567', { type: 'tel', target: '+49301234567' }];
 const ADDRESS = ['2 North Pier Road, Breakwater', { type: 'none', target: '' }];
 
-describe('the contact details Foundation’s kits letter into their Contact pages', () => {
-  it('follows Site details by the green door in Business, opening hours too, and every later change', () => {
+describe('the contact details on Foundation’s kits’ Contact pages', () => {
+  it('follows Site details beside the form in Business, opening hours too, and every later change', () => {
     let s = createStarterState('business', 'North Pier', false, 'foundation');
     expect(holdsSampleContact(JSON.stringify(contactPage(s).nodes))).toBe(true);
     s = apply(s, identity({ ...NORTH_PIER, kind: 'LocalBusiness', openingHours: ['Mo-Th 10:00-14:00'] }));
     const [door] = lettered(s);
-    expect(door.variants).toMatchObject({ layout: 'lettering', tone: 'inverse' });
+    expect(door.variants).toMatchObject({ layout: 'stacked' });
+    expect((door.props.items as ListItem[]).map((i) => i.label)).toEqual(['Phone', 'Email', 'Studio', 'Hours']);
     expect(shown(door)).toEqual([PHONE, EMAIL, ADDRESS, ['Monday to Thursday, 10am – 2pm', { type: 'none', target: '' }]]);
     // Nothing on the page sends a visitor to the samples any more, nor gives the old hours.
     expect(holdsSampleContact(JSON.stringify(contactPage(s).nodes))).toBe(false);
     expect(JSON.stringify(contactPage(s).nodes)).not.toContain('9am to 5pm');
-    // The phone and email are lettered large and the address set apart, each by its own row as the project numbers it.
-    const styled = (node: InstanceNode) => {
-      const ids = (node.props.items as ListItem[]).map((i) => i.id);
-      return { value: Object.keys(node.itemOverrides?.value?.items ?? {}), method: Object.keys(node.itemOverrides?.method?.items ?? {}), ids };
-    };
-    const before = styled(door);
-    expect(before.value).toEqual([before.ids[0], before.ids[1]]);
-    expect(before.method).toEqual([before.ids[2]]);
 
     s = apply(s, identity({ email: 'hello@northpier.example', telephone: '+49 30 7654321', openingHours: ['Tu-Sa 09:00-17:00'] }));
     expect(shown(lettered(s)[0])).toEqual([
@@ -74,7 +67,6 @@ describe('the contact details Foundation’s kits letter into their Contact page
       ADDRESS,
       ['Tuesday to Saturday, 9am – 5pm', { type: 'none', target: '' }]
     ]);
-    expect(styled(lettered(s)[0])).toEqual(before);
   });
 
   it('takes a long week of opening hours on Business in the same save as an email change', () => {

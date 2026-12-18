@@ -342,7 +342,7 @@ describe('the release record', () => {
     const covers = releaseCovers(pictures, release, offers);
     expect(offers.siteKits.map((k) => [k.id, k.siteTypes, k.home, k.pages.map((p) => p.key)])).toEqual([
       ['business', ['business'], 'home', ['home', 'first-visit', 'one-room', 'whole-house', 'about', 'contact']],
-      ['studio', ['portfolio', 'business'], 'home', ['home', 'work', 'light-study', 'process', 'about', 'open-studio', 'contact']],
+      ['studio', ['portfolio', 'business'], 'home', ['home', 'work', 'lighting', 'process', 'about', 'open-studio', 'contact']],
       ['journal', ['publication', 'personal'], 'home', ['home', 'at-home', 'about', 'write-for-us', 'contact']]
     ]);
     const business = manifest.siteKits!.find((k) => k.id === 'business')!;
@@ -396,7 +396,7 @@ describe('the release record', () => {
     expect(() => releaseOffers(away)).toThrow('The Studio site kit (studio) has no Home page');
     // Home is the page at /, whatever its key and wherever it comes in the kit.
     const start = releaseOffers(studio(manifest, (k) => ({ pages: [k.pages[1], { ...k.pages[0], key: 'start' }, ...k.pages.slice(2)] })));
-    expect(start.siteKits[1]).toMatchObject({ home: 'start', pages: [{ key: 'work' }, { key: 'start' }, { key: 'light-study' }, { key: 'process' }, { key: 'about' }, { key: 'open-studio' }, { key: 'contact' }] });
+    expect(start.siteKits[1]).toMatchObject({ home: 'start', pages: [{ key: 'work' }, { key: 'start' }, { key: 'lighting' }, { key: 'process' }, { key: 'about' }, { key: 'open-studio' }, { key: 'contact' }] });
     // Of another release, or another build of this one.
     expect(() => releaseCovers(pictures, { ...release, digest: '0'.repeat(64) }, releaseOffers(manifest))).toThrow(/covers\.json is of foundation .*, not this release/);
     // One byte changed, its size kept.

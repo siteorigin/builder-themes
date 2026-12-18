@@ -265,7 +265,7 @@
 	:where([data-outcome="line"]) .roles__outcome {
 		margin-inline: var(--roles-edge);
 		padding-inline: 0;
-		border-block: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		border-block: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 	}
 	:where([data-outcome="plain"]) .roles__outcome {
 		padding-block: 0 var(--so-space-md);

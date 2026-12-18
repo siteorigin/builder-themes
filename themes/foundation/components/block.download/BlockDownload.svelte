@@ -138,7 +138,8 @@
 	.download__format {
 		color: var(--so-color-brand);
 		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
+		/* design-lint-allow literal-font-size: lettering on the drawn page, sized to fit a 44px tile */
+		font-size: 0.75rem;
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);

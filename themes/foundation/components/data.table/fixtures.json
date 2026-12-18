@@ -1090,5 +1090,7 @@
       "shortLabels": true,
       "heading": "Drawing up the design"
     }
-  }
+  },
+  "last-column": {"props": {"table": {"columns": [{"id": "c0", "label": "Week"}, {"id": "c1", "label": "We bring"}, {"id": "c2", "label": "You choose"}], "rows": [{"id": "r0", "cells": {"c0": [{"text": "One"}], "c1": [{"text": "A model and two plans"}], "c2": [{"text": "A layout"}]}}, {"id": "r1", "cells": {"c0": [{"text": "Two"}], "c1": [{"text": "Paint samples"}], "c2": [{"text": "A color"}]}}, {"id": "r2", "cells": {"c0": [{"text": "Three"}], "c1": [{"text": "A list of costs"}], "c2": [{"text": "What to keep"}]}}]}, "caption": "A room in three weeks", "rowHeaders": true, "shortLabels": true, "heading": "Drawing up the design", "density": "relaxed", "highlightLastColumn": true}},
+  "last-column-inverse": {"props": {"table": {"columns": [{"id": "c0", "label": "Week"}, {"id": "c1", "label": "We bring"}, {"id": "c2", "label": "You choose"}], "rows": [{"id": "r0", "cells": {"c0": [{"text": "One"}], "c1": [{"text": "A model and two plans"}], "c2": [{"text": "A layout"}]}}, {"id": "r1", "cells": {"c0": [{"text": "Two"}], "c1": [{"text": "Paint samples"}], "c2": [{"text": "A color"}]}}, {"id": "r2", "cells": {"c0": [{"text": "Three"}], "c1": [{"text": "A list of costs"}], "c2": [{"text": "What to keep"}]}}]}, "caption": "A room in three weeks", "rowHeaders": true, "shortLabels": true, "heading": "Drawing up the design", "density": "relaxed", "highlightLastColumn": true}, "variants": {"tone": "inverse"}}
 }
