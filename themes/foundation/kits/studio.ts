@@ -355,11 +355,15 @@ export const STUDIO_KIT: SiteKit = siteKit(
             { name: 'message', type: 'textarea', label: 'Your question about the room', required: false, hint: 'You can leave this until the evening.' }
           ],
           formName: 'studio-evenings',
-          fieldStyle: 'underline',
           submitLabel: 'Request a seat',
           privacyNotice: ['We use your name and email to arrange your place. Your question goes to the person leading the evening.'],
           successMessage: 'Thank you. We’ll email you about your place before the session.'
-        }, { anchor: 'request', variant: { tone: 'muted' } }),
+        }, {
+          anchor: 'request',
+          variant: { tone: 'muted' },
+          // On a dark ground the fields are a step darker than it, with no line: the edge shows only on hover, focus or a mistake.
+          overrides: { field: { base: { background: tok('color.background'), border: '1px solid transparent' } } }
+        }),
         b.place('content.pages', {
           eyebrow: '',
           heading: 'Before you come',
