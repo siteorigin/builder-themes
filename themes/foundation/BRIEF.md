@@ -76,7 +76,8 @@ Work is the light page and the portfolio: six projects,
   a stage under each strip, the floor plan the client can change, four common questions and the first visit.
   About says who they are over the three of them at the studio table in the evening, gives each a portrait, their role
   and what they do, then the studio and its Thursday evenings. Contact is
-  the site's question over four windows at four hours, each an answer, with the form, the phone and the email under them.
+  where every "Start a project" button leads: what a designer asks before a first visit (how much of the house, where,
+  when, the rooms in the owner's words), with the phone and the email under it.
 - **Journal, a notebook kept in public:** Home is the notebook lying open: the newest note's drawing and its first thought crossed
   out on one page, what came of it on the other, and earlier notes along the foot; then the table it was written at, with
   each thing on it named in the margin. About is one drawing of a kitchen with each writer's question under the part of it

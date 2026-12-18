@@ -30,9 +30,8 @@ const PEOPLE = [
 ] as const;
 
 /** The room in the form widens at both ends of the line. */
-const widen = (margin: string) => ({ marginInlineStart: margin, marginInlineEnd: margin });
 /** A phone number or an address in a line of its own, as tall as a thumb. */
-const DIRECT_LINK = { base: { textStyle: tok('text.h2') } };
+const DIRECT_LINK = { base: { textStyle: tok('text.h3') } };
 
 /** A title over one picture as wide as the page stands in the middle of it. Over a grid or a list it starts where they do. */
 const OVER_A_PICTURE = { align: 'center', textAlign: 'center' } as const;
@@ -399,45 +398,38 @@ export const STUDIO_KIT: SiteKit = siteKit(
         })
       ]),
       // The Contact layout, opening on the visit every other page's button offers.
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}.' }, (b) => [
-        // One room at its four hours is the first question: each window is an answer, and choosing one leaves it lit.
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}: tell us about your home, and we reply within two working days to arrange a first visit.' }, (b) => [
+        // Where every "Start a project" button leads. It asks what a designer needs before the first visit: how much of
+        // the house, where it is, when, and the rooms in the owner's words.
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Which hour is yours?',
+          heading: 'Start a project',
           headingLevel: 'h1',
-          lead: '',
+          lead: 'Tell us about your home and what you want to change. We reply within two working days to arrange a first visit: two hours at your home, for a fixed $350.',
           fields: [
-            {
-              label: 'Choose the light you live in. We’ll come to your home at that hour.',
-              name: 'hour', type: 'choice', required: false, placeholder: '',
-              options: ['First light', 'Midday', 'Late afternoon', 'After dark'],
-              choiceImage: sampleImage('four-lights'),
-              hint: 'Our first visit lasts two hours and costs a fixed $350.'
-            },
-            { label: 'What should we notice in your room?', name: 'message', type: 'textarea', required: true, placeholder: 'The table catches the sun, but our chairs are in shadow…' },
+            { label: 'What would you like us to work on?', name: 'scope', type: 'choice', required: true, placeholder: '', options: ['One room', 'Several rooms', 'The whole house'] },
+            { label: 'Where is the house?', name: 'town', type: 'text', required: true, placeholder: 'Town or neighborhood' },
+            { label: 'When would you like to start?', name: 'start', type: 'select', required: false, options: ['Within three months', 'In three to six months', 'Later than that', 'Not sure yet'] },
+            { label: 'Tell us about the rooms', name: 'message', type: 'textarea', required: true, placeholder: 'The kitchen is dark in the mornings, and we never use the dining room…' },
             { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' }
+            { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { label: 'Your phone', name: 'phone', type: 'tel', required: false, placeholder: '' }
           ],
-          formName: 'studio-visit',
-          fieldStyle: 'underline',
-          submitLabel: 'Request a visit',
-          privacyNotice: ['We use your details to discuss the room and arrange a visit with you.'],
+          formName: 'studio-project',
+          submitLabel: 'Send',
+          privacyNotice: ['We use your details to reply about your project and arrange a visit.'],
           successMessage: 'Thank you. We’ll email within two working days to agree on a time.'
         }, {
-          variant: { layout: 'centered' },
+          variant: { layout: 'centered', tone: 'muted' },
           overrides: {
             root: { base: { paddingBlockEnd: tok('space.xl') } },
-            container: { base: { rowGap: tok('space.md') } },
+            container: { base: { rowGap: tok('space.2xl') }, phone: { rowGap: tok('space.xl') } },
             heading: { base: { textStyle: tok('text.display'), color: tok('color.brand') } },
-            // Let the room extend beyond the writing measure, right to the edges on a phone.
-            pictureGroup: {
-              base: widen('max(calc((100% - 100vw) / 2 + var(--so-container-gutter)), calc(0px - var(--so-space-3xl) * 2))'),
-              tablet: widen('0px'),
-              phone: widen('calc(0px - var(--so-container-gutter))')
-            }
+            // The same fields as Open studio's: a step darker than the ground, with no line.
+            field: { base: { background: tok('color.background'), border: '1px solid transparent' } }
           }
         }),
-        b.el('visit', 'section', { name: 'Talk to the studio', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') } } }, [
+        b.el('visit', 'section', { name: 'Talk to the studio', styles: { base: { background: tok('color.surface-alt'), paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') } } }, [
           b.el('visit-details', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: tok('container.reading'), marginInline: 'auto' } } }, [
             b.text('talk', 'p', 'Prefer to talk it through with Hannah, Sofia or Marcus?', { name: 'Words', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }),
             // The site's own phone and email, from Site details, once its owner has filled them in.

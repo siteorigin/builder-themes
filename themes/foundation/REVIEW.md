@@ -709,3 +709,17 @@ The author asked about the line height of "A seat at our table". Two attempts, a
 
 The six openings that use the gap under the header now carry its value as a fallback, so a site that hasn't set it still gets it.
 
+## Round 36: Open studio, and Contact asks what a designer needs to know
+
+### Open studio
+
+- The three lists on the page (the evenings, the two pages to read first, the hours) had 16, 24 and 16 px above and below each row, from each component's default. All are 24 px.
+- The page links in the list underlined on hover, where post and project titles change colour (D12). The list's titles now change colour as theirs do, in every kit.
+- The form's fields were a faint fill with a line under each. Of twenty-seven forms on dark grounds (One Page Love, Mobbin, Landingfolio), eleven fill the field with no border, seven draw only a line, six outline a box and three set a white card. On a coloured ground Runner, Nike and Rox fill the field a step darker than it. The fields are now the page's darker blue, with no line; the edge shows on hover, focus or a mistake.
+- The visit column set the address, its access note and the evenings' heading 28 px apart and all in one ink, so the note belonged to neither. The note now sits 8 px under the address in the muted ink, the evenings start 48 px below under a small label, and their notes are muted too.
+- "Each evening stands on its own" became "You can come to one evening, or to all three."
+
+### Contact
+
+Every "Start a project" button leads here. The page asked "Which hour is yours?" over the four-window picture, with the hour of light as the first answer. Sixteen designers' contact pages, nine of which loaded with a form: all ask for a name, an email and a message; four ask what the work covers (one room to a whole house), four where the house is, three when the work should start, three for a phone, two for a budget. The page is now "Start a project", says what happens next (a reply in two working days, a first visit of two hours for a fixed $350), and asks how much of the house, where it is, when, and the rooms in the owner's words, then name, email and an optional phone. The fields match Open studio's. The phone and email under the form came down from a section heading's size to an item heading's. The gap between the opening words and the form went from 22 to 54 px, so the form no longer reads as part of the lead.
+
