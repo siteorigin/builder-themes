@@ -313,6 +313,17 @@
 		inset: 0;
 		z-index: 1;
 	}
+	@media (hover: hover) {
+		/* design-lint-allow selector-weight: heavier than the theme's own hover of a plain link (.so-plain-link:hover), whose underline a heading leaves out (REVIEW.md D12) */
+		:where(.page-list__card) :global(a.page-list__title:hover) {
+			color: var(--so-color-brand);
+			text-decoration: none;
+		}
+		/* design-lint-allow selector-weight: as heavy as the rule above, which it answers on a dark section */
+		:where(.page-list--tone-inverse .page-list__card) :global(a.page-list__title:hover) {
+			color: var(--so-color-accent);
+		}
+	}
 	/* The arrow is a box of its own, so the hover underline stays on the
 	   words. It counts no width, so it keeps to the last word's line,
 	   and draws in the room the title keeps at its end. */
