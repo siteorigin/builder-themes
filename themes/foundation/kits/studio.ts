@@ -387,12 +387,11 @@ export const STUDIO_KIT: SiteKit = siteKit(
           actionLink: { type: 'tel', target: '+15550134' }
         }, {
           variant: { tone: 'inverse' },
-          // The address and its access note read as one block, a clear gap apart from the evenings; the notes step back
-          // to the muted ink, and the address is text, so the evenings keep the column's one heading.
+          // The address leads the column, with its access note close under it in the muted ink. The evenings are a step
+          // down, under a small label rather than a second heading of the address's size.
           overrides: {
-            address: { base: { textStyle: tok('text.body'), fontWeight: 600 } },
             access: { base: { color: tok('color.muted'), marginBlockStart: 'calc(var(--so-space-xs) - var(--so-space-lg))', customCss: 'text-wrap: pretty' } },
-            hoursHeading: { base: { marginBlockStart: tok('space.lg'), marginBlockEnd: tok('space.md') } },
+            hoursHeading: { base: { textStyle: tok('text.eyebrow'), color: tok('color.muted'), marginBlockStart: tok('space.lg'), marginBlockEnd: tok('space.md') } },
             row: { base: { paddingBlock: tok('space.lg') } },
             note: { base: { color: tok('color.muted') } }
           },
