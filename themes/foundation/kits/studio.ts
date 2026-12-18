@@ -387,7 +387,15 @@ export const STUDIO_KIT: SiteKit = siteKit(
           actionLink: { type: 'tel', target: '+15550134' }
         }, {
           variant: { tone: 'inverse' },
-          overrides: { row: { base: { paddingBlock: tok('space.lg') } } },
+          // The address and its access note read as one block, a clear gap apart from the evenings; the notes step back
+          // to the muted ink, and the address is text, so the evenings keep the column's one heading.
+          overrides: {
+            address: { base: { textStyle: tok('text.body'), fontWeight: 600 } },
+            access: { base: { color: tok('color.muted'), marginBlockStart: 'calc(var(--so-space-xs) - var(--so-space-lg))', customCss: 'text-wrap: pretty' } },
+            hoursHeading: { base: { marginBlockStart: tok('space.lg'), marginBlockEnd: tok('space.md') } },
+            row: { base: { paddingBlock: tok('space.lg') } },
+            note: { base: { color: tok('color.muted') } }
+          },
           slots: { location: [b.image('window-study', sampleImage('four-lights'), { name: 'Print in the studio window', styles: { base: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover' } } })] }
         })
       ]),
