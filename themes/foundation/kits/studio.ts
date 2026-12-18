@@ -340,7 +340,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.place('content.events', {
           eyebrow: 'Every month',
           heading: 'Take your pick',
-          lead: 'We meet at 12 Harbor Lane in Millbrook. Each evening stands on its own.',
+          lead: 'We meet at 12 Harbor Lane in Millbrook. You can come to one evening, or to all three.',
           events: EVENINGS.map(({ date, title, summary }) => ({ date, title, summary, time: '6pm to 7pm' }))
         }, { anchor: 'evenings', variant: { layout: 'compact' } }),
         b.place('contact.form', {
