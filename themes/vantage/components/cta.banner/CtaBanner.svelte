@@ -183,7 +183,7 @@
 	:where(.cta--tone-muted) .cta__panel {
 		--so-surface-ink: var(--so-color-sign-ink, var(--so-color-inverse));
 		--so-surface-ink-text: var(--so-color-accent);
-		--so-surface-ink-hover: var(--so-surface-ink);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 82%, var(--so-surface-ink-text));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
 		color: var(--so-surface-ink);

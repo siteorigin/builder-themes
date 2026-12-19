@@ -187,7 +187,7 @@
 	.intro:where(.intro--inverse-edge)::after { background: var(--so-color-inverse); }
 	.intro__session { display: flex; flex-wrap: wrap; gap: var(--so-space-2xs) var(--so-space-xs); margin: var(--so-space-md) 0 0; font-weight: var(--so-text-h3-weight); font-variant-numeric: tabular-nums; }
 	.intro__fee:where(:not(:first-child))::before { content: '·' / ''; margin-inline-end: var(--so-space-xs); }
-	.intro__content { --intro-share: 7; display: grid; align-items: center; gap: clamp(1.125rem, 2.4cqw, 3rem) 5%; min-width: 0; }
+	.intro__content { --intro-share: 7; display: grid; align-items: center; gap: clamp(var(--so-space-md), 2cqw, var(--so-space-lg)) 5%; min-width: 0; }
 	/* Only the two text boxes sit above the photograph. The open part of the grid stays selectable in Studio. */
 	.intro__title, .intro__description { min-width: 0; z-index: 1; }
 	.intro__heading {
@@ -202,16 +202,16 @@
 	.intro__turn { font-weight: inherit; }
 	:where(.intro:not(.intro--pictured)) .intro__turn { display: block; }
 	.intro__eyebrow, .intro__fact { margin: 0; font-size: var(--so-text-small-size); font-weight: var(--so-text-button-weight); letter-spacing: calc(var(--so-text-body-tracking) * 3); }
-	.intro__eyebrow { margin-block-end: min(2.2cqw, 2rem); }
+	.intro__eyebrow { margin-block-end: var(--so-space-xs); }
 	.intro__fact { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--so-space-xs) var(--so-space-md); margin-block-start: var(--so-space-md); }
 	.intro__terms { font: var(--so-text-h3-weight) var(--so-text-wordmark-size, var(--so-text-h3-size))/1.12 var(--so-font-display); letter-spacing: var(--so-text-h3-tracking); font-variant-numeric: tabular-nums; }
 	:where(.intro__terms) + span { font-size: var(--so-text-body-size); }
-	.intro__description { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-md); }
+	.intro__description { display: flex; flex-direction: column; align-items: flex-start; gap: var(--so-space-lg); }
 	.intro__lead { margin: 0; max-width: 42ch; font-size: clamp(var(--so-text-body-size), 1.45cqw, 1.3em); line-height: 1.45; font-weight: var(--so-text-body-weight); letter-spacing: calc(var(--so-text-body-tracking) * 4); text-wrap: pretty; }
 	:where(.intro) :global(.intro__action) {
 		--so-btn-bg: var(--ink);
 		--so-btn-fg: var(--paper);
-		--so-btn-bg-hover: var(--ink);
+		--so-btn-bg-hover: color-mix(in srgb, var(--ink) 82%, var(--paper));
 		display: inline-flex;
 		gap: clamp(1rem, 2.8cqw, 2.5rem);
 		align-items: center;
@@ -220,9 +220,6 @@
 		padding: 0.75em 1.25em;
 		color: var(--so-btn-fg);
 		background: var(--so-btn-bg);
-	}
-	@media (hover: hover) {
-		:where(.intro) :global(.intro__action:where(:hover)) { text-decoration: underline; text-underline-offset: 0.22em; }
 	}
 	:where(.intro) :global(.intro__action:where(:focus-visible)) { outline: 3px solid var(--ink); outline-offset: 3px; }
 	:where(.intro) :global(.intro__action--text) {
@@ -287,7 +284,7 @@
 		:where(.intro--size-compact, .intro--long) .intro__heading { font-size: min(10cqw, 3.765em); line-height: 1; }
 		:where(.intro--long.intro--size-large) .intro__heading { font-size: min(11.2cqw, 4.235em); }
 		:where(.intro--long.intro--size-compact) .intro__heading { font-size: min(8.4cqw, 3.177em); font-variation-settings: 'wdth' 87; }
-		.intro__eyebrow { margin-block-end: 20px; font-size: var(--so-text-eyebrow-size); }
+		.intro__eyebrow { font-size: var(--so-text-eyebrow-size); }
 		.intro__lead { font-size: var(--so-text-button-size); max-width: 38ch; }
 		:where(.intro) :global(.intro__action) { min-height: 48px; font-size: var(--so-text-small-size); }
 		:where(.intro:not(.intro--whole)) .intro__figure { height: 48cqw; margin-inline: calc(-1 * var(--so-container-gutter)); }
