@@ -7,6 +7,7 @@ import { connectList, offerCollection, SERVICE_ROW } from './offers';
 const EMAIL = 'hello@foldwell.example';
 const PHONE = { label: '+1 555 0119', link: { type: 'tel', target: '+15550119' } };
 
+const VISIT = { ...pageLink('contact'), anchor: 'visit' };
 const NONE = { type: 'none', target: '' };
 /** What a list of offers says with none published: where to ask instead. */
 const EMPTY = 'Nothing is listed here just now. Tell us about the job on the Get a quote page and we’ll say whether we can make it.';
@@ -81,14 +82,14 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
     siteTypes: ['business', 'shop'],
     tags: ['printer', 'bookbinder', 'print shop', 'workshop', 'small business', 'services', 'quote'],
     sampleSiteName: 'Foldwell Press',
-    siteDescription: 'A print workshop on Mill Lane. Talk to us about paper, finish and quantities.',
+    siteDescription: 'Book printing, hand binding, stationery and posters in Riverside.',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Talk to the workshop on Mill Lane about your next project.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Bring us a sketch or a PDF and we’ll help you choose paper and a finish.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Printers and bookbinders, 4 Mill Lane.',
-          heading: 'Your idea.',
-          turn: 'On paper.',
-          lead: 'Bring a file or a rough sketch to our workshop on Mill Lane. We’ll help you choose the paper and finish.',
+          eyebrow: 'Riverside workshop',
+          heading: 'Print and',
+          turn: 'binding.',
+          lead: 'Bring a sketch or a PDF. We’ll help you choose paper for a poster or a binding for a book.',
           primaryLabel: 'Get a quote',
           primaryLink: pageLink('quote'),
           secondaryLabel: '',
@@ -106,7 +107,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
             { id: 's1', icon: 'message-circle', title: 'Describe the job', description: 'What you’re making, how many you need and who it’s for.', timing: '', linkLabel: '', link: NONE },
             { id: 's2', icon: 'clipboard-check', title: 'Get a price', description: 'Paper, size and binding suggested and priced before anything is printed.', timing: '', linkLabel: '', link: { type: 'none', target: '' } },
             { id: 's3', icon: 'upload', title: 'Check the proof', description: 'Send the PDF. Open the proof and check the trim and inside edges.', timing: '', linkLabel: 'Preparing a file', link: pageLink('guides') },
-            { id: 's4', icon: 'package', title: 'Collect or post', description: 'From the workshop on Mill Lane, or packed and posted.', timing: '', linkLabel: '', link: { type: 'none', target: '' } }
+            { id: 's4', icon: 'package', title: 'Pickup or delivery', description: 'Pick up your order at the workshop or ask us to ship it.', timing: '', linkLabel: 'Address and hours', link: VISIT }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
@@ -143,8 +144,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         intro(b, { heading: 'Guides and news.', turn: 'Preparing a file.', lead: 'Export a PDF at the finished size with fonts embedded. Add 3 mm of bleed on every edge. Open the exported file and check the first and last pages at full size.', actionLabel: 'Ask about your file', actionLink: pageLink('quote') }),
         b.place('blog.posts', { eyebrow: '', heading: 'Workshop notes', lead: '', collection: 'guides', count: 12, showExcerpt: true, showDate: true, showAuthor: false, showCategories: false })
       ]),
-      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The workshop on Mill Lane and the people who run it.' }, (b) => [
-        intro(b, { heading: 'A workshop on Mill Lane.', turn: 'Printed, sewn and bound in one room.', lead: 'So a book is never sent away to be finished, and you can see yours being made.' }),
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How we sew hardbacks and print stationery in our Riverside workshop.' }, (b) => [
+        intro(b, { heading: 'Printed and bound', turn: 'in one workshop.', lead: 'We do every step here in Riverside. You can watch us make your book, from the first sheet to the cover.' }),
         b.place('content.media', {
           eyebrow: '',
           heading: 'Sewn by hand, where it matters',
@@ -173,28 +174,27 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end' }, overrides: { container: { base: { 'var:pictureShare': 6 } } } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'How to reach the workshop, and when it is open.' }, (b) => [
-        intro(b, { heading: 'Visit or write.', turn: '4 Mill Lane, Riverside.', lead: 'Ring before you come with a large job, and we’ll have the papers out. The opening hours are below.' }),
+        intro(b, { heading: 'Contact the workshop.', turn: '', lead: 'Call ahead if you’re bringing a large job. We’ll have paper samples ready for you.' }),
         b.place('contact.details', {
           eyebrow: '',
-          heading: 'Ways to reach us',
+          heading: 'Call or email',
           lead: '',
           items: [
             { id: 'c1', icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-            { id: 'c2', icon: 'phone', label: 'Phone', value: PHONE.label, link: PHONE.link },
-            { id: 'c3', icon: 'map-pin', label: 'Workshop', value: '4 Mill Lane', link: { type: 'none', target: '' } }
+            { id: 'c2', icon: 'phone', label: 'Phone', value: PHONE.label, link: PHONE.link }
           ],
           actionLabel: 'Get a quote',
           actionLink: pageLink('quote')
         }),
         b.place('contact.visit', {
           eyebrow: '',
-          heading: 'Opening hours',
+          heading: 'Visit the workshop',
           lead: '',
           address: '4 Mill Lane\nRiverside',
           directionsLabel: '',
           directionsLink: { type: 'none', target: '' },
-          access: 'Step-free from the yard. Parking for loading in front of the door.',
-          hoursHeading: 'The workshop',
+          access: 'The entrance from the yard is step-free. You can park by the door to load your order.',
+          hoursHeading: 'Opening hours',
           hours: [
             { id: 'h1', day: 'Monday to Friday', time: '8 am to 5 pm', note: '' },
             { id: 'h2', day: 'Saturday and Sunday', time: 'Closed', note: '' }
@@ -202,7 +202,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           notice: '',
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
-        }, muted)
+        }, { ...muted, anchor: 'visit' })
       ]),
       kitPage({ key: 'quote', title: 'Get a quote', route: '/quote/', inMenu: false, description: 'Ask the workshop for a price and a date.' }, (b) => [
         intro(b, { heading: 'Get a quote.', turn: '', lead: 'Within three working days we’ll suggest a paper and a binding, and give you a price. Nothing is printed until you say so.' }),
@@ -280,7 +280,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
     footer: footer({ mark: 'sheets',
       tagline: 'Prepare your PDF', route: 'guides', linksHeading: 'Print and binding', contactHeading: 'The workshop',
       contact: [
-        { label: '4 Mill Lane, Riverside', link: { type: 'page', target: '@page:contact' } },
+        { label: 'Address and hours', link: VISIT },
         { label: EMAIL, link: { type: 'email', target: EMAIL } },
         PHONE
       ]
