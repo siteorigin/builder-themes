@@ -1,0 +1,147 @@
+/** Adult short courses in Orchard. Dates, prerequisites, materials and sheets travel with the course. */
+import { formatDateFieldValue } from '@shared/dates';
+import type { KitCollection, SiteKit } from '@catalogue/content';
+import { kitPage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { direct, faqs, field, footer, header, intro, muted, pageLink, sampleImage, visitorPages } from './shared';
+import { connectList, offerCollection, TIMETABLE_ROW } from './offers';
+
+const EMAIL = 'hello@saturdayschool.example';
+const NONE = { type: 'none', target: '' };
+const NO_IMAGE = { assetId: null, alt: '' };
+const ASK = 'Ask about a place';
+const EMPTY = 'No dates are listed yet. Tell us what you’d like to learn on the Ask about a place page.';
+
+// Courses choose a person by entry ID. The profile lists the courses that point back to it.
+const TUTORS = [
+  { entryId: 'en_eveford', title: 'Eve Ford', slug: 'eve-ford', excerpt: 'I demonstrate each movement slowly, then work alongside you. We stop halfway through to look at how the shape has changed.' },
+  { entryId: 'en_nora', title: 'Nora Bell', slug: 'nora-bell', excerpt: 'We start with a close look at something from the garden. I bring a work in progress so you can see the awkward middle stages too.' }
+];
+const PEOPLE: KitCollection = {
+  key: 'tutors',
+  settings: {
+    name: 'Tutors', singularName: 'Tutor', route: '/tutors/', kind: 'structured',
+    description: 'Introduce each tutor in Excerpt. Set who teaches each course on the course itself.',
+    pages: { detail: true, archive: false }
+  },
+  entryLayout: 'tutor',
+  entries: TUTORS.map((t) => ({ ...t, publishedAt: '2026-11-01', draft: false }))
+};
+
+const SESSIONS = [
+  {
+    id: 'en_wheel', slug: 'wheel-throwing-for-beginners', title: 'Wheel-throwing for beginners',
+    level: 'No experience needed', when: '2027-01-16T10:00', place: 'Pottery room', duration: '3 hours', fee: '$85', tutor: 'en_eveford',
+    picture: 'saturday-bowl',
+    excerpt: 'Throw a small bowl on the wheel. Clay, tools, glaze and firing are included.',
+    body: 'Start by centring the clay with both hands. Open the centre and draw up the wall of your bowl. Choose a glaze before you leave. We’ll email when your fired bowl is ready to collect.',
+    sheet: 'At your next wheel session\n\n1. Brace your elbows and centre a small ball of clay. Look for a still outline as it turns.\n2. Open a hollow, leaving clay for the foot. Check the depth with your tutor.\n3. Lift the wall with both hands moving together. Smooth the rim with a damp sponge.\n\nSketch the profile of the bowl. Where would you change the curve?'
+  },
+  {
+    id: 'en_landscape', slug: 'watercolour-landscapes', title: 'Watercolour landscapes',
+    level: 'No experience needed', when: '2027-01-23T14:00', place: 'Art room', duration: '2 hours', fee: '$45', tutor: 'en_nora',
+    picture: 'saturday-painting', pictureFit: 'contain',
+    excerpt: 'Paint a view across the fields in three washes. Paper, paints and brushes are included.',
+    body: 'Choose a view from the photographs on the table or bring one of your own. Paint the same scene twice, changing the light the second time.',
+    sheet: 'Try the same view in different weather\n\n1. Draw a low horizon on two rectangles of paper.\n2. Wet the first sky. Add a line of blue at the top and let it spread. Leave the second sky dry and paint around the clouds.\n3. Let both skies dry. Add distant hills in a pale wash and the nearest field in a stronger one.\n\nWhich sky feels further away?'
+  },
+  {
+    id: 'en_pinch', slug: 'pinch-pots', title: 'Pinch pots with lids',
+    level: 'Bring basic hand-building skills', when: '2027-01-30T10:00', place: 'Pottery room', duration: '3 hours', fee: '$70', tutor: 'en_eveford',
+    picture: 'saturday-pinch',
+    excerpt: 'Make a lidded salt pot from two pinched bowls. Clay, tools and firing are included.',
+    body: 'Work on the two halves side by side, testing the fit while the rims are still soft. Mark the lid so it sits the same way each time you put it back.',
+    sheet: 'Check the fit of a lid\n\n1. Roll two equal balls of clay. Pinch each into a low bowl, turning it between pinches.\n2. Trace the first rim on paper. Compare the second rim against the tracing.\n3. Rest the halves together. Mark the join with a thumbprint across both edges.\n\nDraw the lid in profile and mark where it rocks.'
+  },
+  {
+    id: 'en_salads', slug: 'salad-gardening', title: 'Salads on a windowsill',
+    level: 'No experience needed', when: '2027-02-06T10:00', place: 'Garden behind the hall', duration: '2 hours', fee: '$35', tutor: 'en_nora',
+    picture: 'saturday-garden',
+    excerpt: 'Sow a tray of salad leaves to take home. Seeds, compost, labels and a tray are included.',
+    body: 'Compare seedlings in the raised beds before you sow. Try different spacings in each half of the tray and keep a record of what comes up.',
+    sheet: 'A windowsill growing log\n\nLabel each row with the variety and sowing date. Set the tray in a bright spot. Check the compost each morning and water gently when the surface feels dry.\n\nFirst shoots appeared on __________\nFirst true leaves appeared on __________\nThe row with more space looked __________\n\nWhich spacing will you try next?'
+  }
+];
+
+const COURSES = offerCollection({
+  key: 'courses', name: 'Courses', singularName: 'Course', route: '/courses/', kind: 'course',
+  description: 'One entry per dated session. Choose a square-friendly featured image for the class and its directory rows. In Excerpt, say what you make and which materials are included.',
+  entries: SESSIONS.map((s) => ({
+    entryId: s.id, title: s.title, slug: s.slug, draft: false, excerpt: s.excerpt, body: [s.body],
+    ...(s.picture ? { featuredImage: sampleRef(s.picture) } : {}),
+    values: {
+      pictureFit: s.pictureFit ?? 'auto', level: s.level, when: s.when, place: s.place, duration: s.duration, fee: s.fee, tutor: s.tutor, sheet: s.sheet,
+      carry: true, next: pageLink('contact'), nextLabel: ASK
+    }
+  }))
+});
+
+const rows = SESSIONS.map((s) => ({
+  id: s.slug, icon: 'palette', title: s.title, note: s.level, fact: formatDateFieldValue(s.when, 'en'), duration: s.duration, fee: s.fee, description: s.excerpt,
+  image: s.picture ? sampleImage(s.picture) : NO_IMAGE, linkLabel: '', link: { type: 'entry', target: s.id }
+}));
+
+export const SATURDAY_KIT: SiteKit = siteKit(
+  {
+    id: 'saturday-school', name: 'The Saturday School',
+    description: 'Local Saturday courses for adults. Compare dates, materials and prerequisites, meet a tutor, download a practice sheet and ask about a place.',
+    siteTypes: ['community', 'business'],
+    tags: ['adult education', 'short courses', 'pottery', 'watercolour', 'gardening', 'workshops', 'tutors'],
+    sampleSiteName: 'The Saturday School',
+    siteDescription: 'Hands-on Saturday courses for adults at St Anne’s Hall.',
+    variation: 'orchard',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Choose a practical short course and see what you’ll make.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: 'Short courses for adults', heading: 'Learn something', turn: 'on Saturday.',
+          lead: 'Try clay, paint or growing food at St Anne’s Hall.',
+          primaryLabel: 'Find a course', primaryLink: pageLink('courses'), secondaryLabel: '', secondaryLink: NONE,
+          image: sampleImage('saturday-pinch'), titleSize: 'compact'
+        }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'Courses', headingLevel: 'h2', lead: '', items: rows, visual: 'pictures', referenceLabel: 'Tutor' }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: EMPTY }),
+        b.place('cta.banner', { eyebrow: '', heading: 'In the studio', turn: 'and the garden.', lead: 'Meet the people who teach here and see how they run a session.', primaryLabel: 'Meet the tutors', primaryLink: pageLink('tutors'), secondaryLabel: '', secondaryLink: NONE }, muted)
+      ]),
+      kitPage({ key: 'courses', title: 'Courses', route: '/courses/', description: 'Dates, what you’ll make, what’s supplied and what to know before you start.' }, (b) => [
+        intro(b, { eyebrow: 'Courses', detail: sampleImage('saturday-thumbprint'), heading: 'Courses for adults.', turn: 'What will you make?', lead: 'Tell us what you’d like to make. We can help you choose a level and check which materials and take-home exercises are included.', actionLabel: ASK, actionLink: pageLink('contact') }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: rows, visual: 'pictures', referenceLabel: 'Tutor' }, { variant: { layout: 'ledger' } }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: EMPTY }),
+        b.place('faq.list', { eyebrow: '', heading: 'Before you come', lead: '', items: faqs(
+          ['How do I pay?', 'We send payment details when we offer you a place. Check the course for the fee and what to bring.'],
+          ['Can I change dates?', 'Reply to your confirmation email. We’ll check whether the course runs again and whether there’s room to move.']
+        ) }, muted)
+      ]),
+      kitPage({ key: 'tutors', title: 'Tutors', route: '/tutors/', description: 'How the tutors teach and which courses they lead.' }, (b) => [
+        intro(b, { heading: 'Meet the tutors.', turn: 'How we teach.', lead: 'Ask about the way we teach or tell us what you’d like to learn.', actionLabel: 'All courses', actionLink: pageLink('courses') }),
+        connectList(b, b.place('features.grid', {
+          eyebrow: '', heading: '', lead: '', visual: 'none',
+          items: TUTORS.map((t) => ({ id: t.slug, title: t.title, description: t.excerpt, link: { type: 'entry', target: t.entryId }, linkLabel: '' }))
+        }), 'tutors', { title: 'title', description: 'excerpt', link: 'entryLink' }, { empty: 'No tutors are listed yet. See Courses for current dates.' })
+      ]),
+      kitPage({ key: 'contact', title: ASK, route: '/ask/', inMenu: false, description: 'Ask whether a course has space or get help choosing one.' }, (b) => [
+        intro(b, { heading: 'Ask about a place.', turn: '', lead: 'Tell us which class and date you have in mind. We’ll check for space and email you. Asking doesn’t reserve a place.' }),
+        b.place('contact.form', {
+          enquiryField: 'course', sessionLabel: 'Date in your link',
+          sessionLinkLabel: 'Check current courses', sessionLink: pageLink('courses'),
+          eyebrow: 'Where we meet', heading: 'St Anne’s Hall',
+          lead: 'Orchard Road. Step-free access to the hall and garden.',
+          directHeading: 'Email the school', direct: direct(EMAIL),
+          detail: sampleImage('saturday-bowl'),
+          fieldStyle: 'underline',
+          fields: [
+            field('Course or subject', 'course', 'text', { groupHeading: 'Which class?', required: true }),
+            field('Preferred date', 'date', 'date', { minDate: 'today' }),
+            field('What would you like to ask?', 'message', 'textarea', { hint: 'Tell us about your experience if you’re unsure where to start.' }),
+            field('Your name', 'name', 'text', { groupHeading: 'How can we reach you?', required: true }),
+            field('Email', 'email', 'email', { required: true })
+          ],
+          submitLabel: 'Send enquiry', successMessage: '',
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use these details to answer your enquiry.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
+        })
+      ]),
+      ...visitorPages({ search: 'Search by course, tutor or a word from an exercise.', purpose: 'We use your course and date to check for a place and reply to your enquiry.', email: EMAIL })
+    ],
+    collections: [PEOPLE, COURSES]
+  },
+  {
+    header: header('book', ASK, 'contact'),
+    footer: footer({ mark: 'book', tagline: 'Meet the tutors', route: 'tutors', linksHeading: 'The school', contactHeading: 'St Anne’s Hall', contact: [{ label: ASK, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+  }
+);

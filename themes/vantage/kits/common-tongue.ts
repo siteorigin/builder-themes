@@ -1,0 +1,163 @@
+/** A words-only firm. The opening illustrates direction without advertising a particular language pair. */
+import type { SiteKit } from '@catalogue/content';
+import { kitPage, siteKit } from '@catalogue/content-dsl';
+import { choices, direct, faqs, field, footer, header, intro, muted, pageLink, visitorPages } from './shared';
+import { connectList, offerCollection, SERVICE_FIELDS, SERVICE_ROW } from './offers';
+
+const EMAIL = 'hello@commontongue.example';
+const NONE = { type: 'none', target: '' };
+const NO_IMAGE = { assetId: null, alt: '' };
+const WRITTEN = 'Get a translation quote';
+const REQUEST = 'Request an interpreter';
+const EMPTY = `No services are listed at the moment. For a meeting, choose “${REQUEST}”. For a document, choose “${WRITTEN}”.`;
+
+// A pair says which work it covers. No second list in the copy, rate policy or form.
+const OFFERS = [
+  {
+    id: 'en_interpreting', bodyTitle: 'Planning a meeting', slug: 'interpreting', title: 'Interpreting', route: 'Meetings', note: 'In person or by video',
+    excerpt: 'The interpreter listens to each speaker in turn and gives their questions and answers in the other language.',
+    turn: 'Can we be there?',
+    body: [
+      'Send both languages, the date, start and finish times and the venue or video platform. We check who can be there for the whole meeting and reply with availability and a quote.',
+      'For a conversation, pause after each point so the interpreter can give it in the other language. Allow time for both voices when you plan the agenda.'
+    ]
+  },
+  {
+    id: 'en_translation', bodyTitle: 'Before we start', slug: 'translation', title: 'Translation', route: 'Documents', note: 'Written documents',
+    excerpt: 'Receive an editable translation of your letter, report or instructions, ready to check in your layout.',
+    turn: 'From draft to proof.',
+    body: [
+      'Tell us the original language, the language you need, the word count and your deadline. A description is enough for the first email.',
+      'We agree how to handle names and specialist terms before we start. You receive an editable text so you can check the wording in your layout.'
+    ],
+    written: true
+  },
+  {
+    id: 'en_french', comparison: 'In the room', option: 'Give us the agenda and the time allowed for discussion. Leave a pause for the interpreter after each point.', bodyTitle: 'In the minutes', slug: 'english-and-french', title: 'English and French', note: 'Both directions', both: true,
+    excerpt: 'Interpreting for meetings and translation of documents, including minutes.',
+    turn: 'Meeting and minutes.',
+    body: ['Which language will you write the minutes in? Give us the approximate word count for a separate translation quote.']
+  },
+  {
+    id: 'en_spanish', bodyTitle: 'Around the table', slug: 'english-and-spanish', title: 'English and Spanish', note: 'Both directions',
+    excerpt: 'Interpreting for conversations, from a one-to-one appointment to a group discussion.',
+    turn: 'Live interpreting.',
+    body: ['How many people will speak, and which varieties of Spanish do they use? For a video call, tell us where each person will join from and give one time zone for the meeting.']
+  },
+  {
+    id: 'en_italian', comparison: 'Captions', option: 'Send the character limit for each line, including spaces. Tell us where each caption will appear.', bodyTitle: 'Reports', slug: 'italian-to-english', title: 'Italian to English', note: 'Into English only',
+    excerpt: 'Translation of captions, letters and reports.',
+    turn: 'Written English.',
+    body: ['Count the Italian words in the main text. List any tables, figure labels and footnotes you want in English so we can include them in the quote.'],
+    written: true
+  }
+];
+
+const SERVICES = offerCollection({
+  key: 'languages', name: 'Languages and services', singularName: 'Service', route: '/languages/', kind: 'service',
+  description: 'Add a language pair as a service. Give the direction in Short note and the work available in Excerpt.',
+  entries: OFFERS.map((o) => ({
+    entryId: o.id, slug: o.slug, title: o.title, draft: false, excerpt: o.excerpt, body: o.body,
+    values: {
+      bodyTitle: o.bodyTitle, comparison: o.comparison ?? '', option: o.option ?? '', route: o.route ?? '', note: o.note, price: o.turn, carry: !o.written && !o.route,
+      ...(o.both ? { otherLabel: WRITTEN, otherLink: pageLink('rates') } : {}),
+      next: pageLink(o.written ? 'rates' : 'contact'), nextLabel: o.written ? WRITTEN : REQUEST
+    }
+  }))
+});
+
+// Keep the service layout’s bold line, with a prompt appropriate to a pair. Prices belong to Rates.
+SERVICES.settings.fields = {
+  ...SERVICE_FIELDS,
+  route: { type: 'string', label: 'Service heading', default: '', description: 'Leave blank for a language pair. A heading such as Meetings sets a service apart from the pairs.' },
+  next: { ...SERVICE_FIELDS.next, description: 'For interpreting choose Request an interpreter and pass the pair. For written work choose Rates and turn off title transfer. For both, add Rates as the second route.' },
+  carry: { ...SERVICE_FIELDS.carry, description: 'Pass a spoken pair to the languages field. Turn off for a general service or written work.' },
+  note: { ...SERVICE_FIELDS.note, description: 'Direction or format. In Cards and lists → Excerpt, say which work is available. Leave Service heading blank to list a pair after the two services.' },
+  price: { ...SERVICE_FIELDS.price, label: 'Service line', description: 'A short line under the name on the entry page. Keep rates on Rates.' }
+} as typeof SERVICES.settings.fields;
+
+const rows = OFFERS.map((o) => ({
+  id: o.slug, kicker: o.route ?? '', title: o.title, note: o.note, description: o.excerpt, image: NO_IMAGE, icon: 'languages',
+  fact: '', linkLabel: '', link: { type: 'entry', target: o.id }
+}));
+
+export const COMMON_TONGUE_KIT: SiteKit = siteKit(
+  {
+    id: 'common-tongue', name: 'Common Tongue',
+    description: 'A translation and interpreting firm. Compare language pairs and directions, check rates and request an interpreter for a date. Designed without photographs.',
+    siteTypes: ['business'],
+    tags: ['translation', 'interpreting', 'interpreter', 'language services', 'professional services', 'no photos'],
+    sampleSiteName: 'Common Tongue',
+    siteDescription: 'Translation for documents and interpreting for meetings in person or by video.',
+    variation: 'copybook',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Find a language pair for your next meeting or document.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: 'Translation and interpreting',
+          heading: 'One message.',
+          turn: 'Two languages.',
+          lead: 'An interpreter for a meeting or a translation of a document?',
+          primaryLabel: 'Languages and services', primaryLink: pageLink('languages'),
+          secondaryLabel: WRITTEN, secondaryLink: pageLink('rates'),
+          image: NO_IMAGE, titleSize: 'regular'
+        }, muted),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: 'A → B', headingLevel: 'h2', lead: '', items: rows, routeView: 'starts', visual: 'none' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
+        b.place('cta.banner', {
+          eyebrow: '', heading: 'Planning a meeting?', turn: 'Check the date first.',
+          lead: 'Tell us who needs to understand whom, where you’ll meet and when.',
+          primaryLabel: REQUEST, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: NONE
+        })
+      ]),
+      kitPage({ key: 'languages', title: 'Languages and services', route: '/languages/', description: 'Which languages we work between, in which direction and for what kind of work.' }, (b) => [
+        intro(b, { heading: 'Languages and services.', turn: 'Which way?', showRule: false }),
+        connectList(b, b.place('features.grid', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', items: rows, routeView: 'index', visual: 'none' }), 'languages', { ...SERVICE_ROW, kicker: 'field.route' }, { empty: EMPTY }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Which languages?', turn: 'Tell us what you need.', lead: '', primaryLabel: REQUEST, primaryLink: pageLink('contact'), secondaryLabel: WRITTEN, secondaryLink: pageLink('rates') }, muted)
+      ]),
+      kitPage({ key: 'rates', title: 'Rates', route: '/rates/', description: 'How we price meetings and documents, and what to send for a quote.' }, (b) => [
+        intro(b, { heading: 'Rates.', turn: 'By time or by word.', lead: 'For a written quote, email the two languages, the word count and the deadline. Leave any private documents out of your first message.', actionLabel: 'Email for a translation quote', actionLink: { type: 'email', target: EMAIL } }),
+        b.place('features.grid', {
+          eyebrow: '', heading: '', lead: '', visual: 'none', showRates: true,
+          items: [
+            { id: 'meeting', icon: 'clock', image: NO_IMAGE, title: 'Meetings', note: 'Per hour', fact: '$85', description: 'We quote for the time reserved. For an in-person meeting, we list any travel costs separately.', linkLabel: REQUEST, link: pageLink('contact') },
+            { id: 'document', icon: 'book', image: NO_IMAGE, title: 'Documents', note: 'Per original word', fact: '$0.18', description: 'We count the words in your original. We agree any extra work on diagrams or page layout before we begin.', linkLabel: '', link: NONE }
+          ]
+        }),
+        b.place('faq.list', { eyebrow: '', heading: 'Before you ask', lead: '', items: faqs(
+          ['My document is a scan. How do I count the words?', 'Send the number of pages and tell us how much of each page is text. We’ll confirm the count when we see the document.'],
+          ['What if the meeting runs over?', 'We’ll check whether the interpreter can stay and agree the extra cost with you before going on.']
+        ) }, muted)
+      ]),
+      kitPage({ key: 'contact', title: REQUEST, route: '/request/', inMenu: false, description: 'Ask about an interpreter for your languages, meeting place and date.' }, (b) => [
+        intro(b, { heading: 'Request an interpreter.', turn: '', lead: 'We’ll reply with availability and a quote for the time you need. Your meeting is only reserved once we confirm it in writing.' }),
+        b.place('contact.form', {
+          brief: [
+            { id: 'note-1', label: 'Languages', detail: 'Which languages will people use? Include the region or dialect.' },
+            { id: 'note-2', label: 'Time', detail: 'Start and finish in one time zone.' },
+            { id: 'note-3', label: 'Format', detail: 'Room address or video platform.' }
+          ],
+          enquiryField: 'languages',
+          eyebrow: '', heading: 'Your meeting', lead: '', directHeading: 'Email your meeting details', direct: direct(EMAIL),
+          fieldStyle: 'underline', messageRows: 3,
+          fields: [
+            field('Language pair', 'languages', 'text', { groupHeading: 'Languages and time', required: true }),
+            field('Meeting date', 'date', 'date', { required: true, minDate: 'today' }),
+            field('Start and finish', 'times', 'text', { required: true, hint: 'Include your time zone.' }),
+            field('Meeting format', 'format', 'choice', { groupHeading: 'In the room or online', required: true, options: choices('In person', 'By video') }),
+            field('Venue or video platform', 'place', 'text', { required: true }),
+            field('Meeting topic', 'message', 'textarea', { hint: 'Leave out private details.' }),
+            field('Your name', 'name', 'text', { groupHeading: 'Where to send the quote', required: true }),
+            field('Email', 'email', 'email', { required: true })
+          ],
+          submitLabel: 'Ask about availability', successMessage: '',
+          privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to prepare your quote.' }] }, { type: 'p', spans: [{ text: 'How we use your details', link: pageLink('privacy') }] }]
+        })
+      ]),
+      ...visitorPages({ search: 'Search for a language or service by name. For prices, see Rates.', purpose: 'We use your enquiry to match the languages and date with an interpreter or translator and prepare a quote.', email: EMAIL })
+    ],
+    collections: [SERVICES]
+  },
+  {
+    header: header('speech', REQUEST, 'contact'),
+    footer: footer({ mark: 'speech', tagline: 'Get a translation quote', route: 'rates', linksHeading: 'Languages and rates', contactHeading: 'For a meeting', contact: [{ label: REQUEST, link: pageLink('contact') }, { label: EMAIL, link: { type: 'email', target: EMAIL } }] })
+  }
+);

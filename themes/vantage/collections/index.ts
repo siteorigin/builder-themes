@@ -1,0 +1,262 @@
+/**
+ * Vantage's collection layouts: what a collection's entries start with. News is an article under the page's own
+ * opening; a service or hire item, and a course or class, are inner pages with their facts and the next step; the
+ * directory lists a collection's entries as rows. The kits' service and course collections declare the fields these
+ * read (kits/offers.ts).
+ */
+import type { CollectionLayout } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
+import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { connectList, TIMETABLE_ROW } from '../kits/offers';
+import { archiveLoop, neighbours, TAP_TARGET } from './parts';
+
+const column = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], children: string[]) =>
+  b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('measure', 'div', { name: 'Content width', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.el('column', 'div', { name: 'Reading column', collapseEmpty: true, styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', gap: tok('space.md') } } }, children)
+    ])
+  ]);
+
+export const ARTICLE_LAYOUT = collectionLayout(
+  {
+    id: 'article',
+    name: 'News or article',
+    description: 'The title, excerpt and photograph above a reading column, with a trail back to the index and links between entries.',
+    tags: ['blog', 'post', 'news', 'article', 'guide', 'updates'],
+    target: 'entry',
+    kind: 'editorial'
+  },
+  (b) => {
+    const intro = b.place('intro.page', { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true }, { variant: { tone: 'muted', layout: 'default' } });
+    const content = column(b, [
+      b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') } } }),
+      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
+    ]);
+    return [b.el('article', 'article', { name: 'Article' }, [intro, content, neighbours(b)])];
+  }
+);
+
+/** One fact of an entry's own, as a term and its value, shown only while the entry gives it. */
+const fact = (b: Parameters<Parameters<typeof collectionLayout>[1]>[0], id: string, term: string, field: string, linked = false) =>
+  b.el(id, 'div', { name: term, when: { $entry: field } as never, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 4fr) minmax(0, 8fr)', columnGap: tok('space.md'), paddingBlock: tok('space.sm'), borderBlockEnd: tok('border.default') }, phone: { gridTemplate: 'minmax(0, 3fr) minmax(0, 7fr)', columnGap: tok('space.sm') } } }, [
+    b.text(`${id}-term`, 'dt', term, { name: `${term} label`, styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'margin: 0; font-weight: 600' } }),
+    linked ? b.el(`${id}-value`, 'dd', { name: term, styles: { customCss: 'margin: 0' } }, [
+      b.rich(`${id}-links`, { $entry: `${field}.links` }, { name: 'Profile links' })
+    ]) : b.text(`${id}-value`, 'dd', { $entry: field } as never, { name: term, styles: { textStyle: tok('text.body'), customCss: 'margin: 0; font-variant-numeric: tabular-nums' } })
+  ]);
+
+/**
+ * The entry's way on (a quote, a date, a place) is the arrival's button, beside its description: the next step stands in
+ * the first screen with the answer, rather than after the prose (app review A1-13).
+ */
+const nextStep = { carryTitle: { $entry: 'field.carry' }, actionLabel: { $entry: 'field.nextLabel' }, actionLink: { $entry: 'field.next' } };
+
+export const SERVICE_LAYOUT = collectionLayout(
+  {
+    id: 'service',
+    name: 'Service or hire item',
+    description: 'One offer with a price, summary, optional photograph and a next step. The trail leads back to the directory.',
+    tags: ['service', 'hire', 'equipment', 'product', 'offer', 'directory'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => {
+    const intro = b.place('intro.page', { otherLabel: { $entry: 'field.otherLabel' }, otherLink: { $entry: 'field.otherLink' }, eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, terms: { $entry: 'field.price' }, pictureFit: { $entry: 'field.pictureFit' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, detailFact: { $entry: 'field.fact' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    // A short offer needs only its description. A hire item can compare two setups side by side with their labels.
+    const detail = (id: string, label: 'field.comparison' | 'field.bodyTitle', value: 'field.option' | 'body') =>
+      b.el(id, 'div', { name: 'Practical detail', when: { $entry: value }, styles: {
+        base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', gap: tok('space.lg'), maxWidth: tok('container.content'), width: 'fill', marginInline: 'auto', align: 'start', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') },
+        phone: { layout: 'stack', gap: tok('space.md') }
+      } }, [
+        b.text(id + '-title', 'h2', { $entry: label }, { name: 'Subject', when: { $entry: label }, styles: { textStyle: tok('text.trade'), customCss: 'margin: 0' } }),
+        value === 'body'
+          ? b.rich('body', { $entry: 'body' }, { name: 'Description', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1' } } })
+          : b.text('option', 'p', { $entry: value }, { name: 'Explanation', styles: { base: { maxWidth: tok('container.reading'), customCss: 'grid-column: -2 / -1; margin: 0' } } })
+      ]);
+    const content = b.el('details', 'div', { name: 'Service details', collapseEmpty: true, styles: {
+      base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
+    } }, [detail('comparison', 'field.comparison', 'field.option'), detail('description', 'field.bodyTitle', 'body')]);
+    return [b.el('offer', 'article', { name: 'Service' }, [intro, content, neighbours(b, true)])];
+  }
+);
+
+/**
+ * A complete view of a piece alongside the materials, process and optional prices. Keep the owner’s original
+ * proportions. At phone width put the decision before the photograph, even for a very tall print.
+ */
+export const WORK_LAYOUT = collectionLayout(
+  {
+    id: 'work', name: 'Work and materials', target: 'entry', kind: 'structured',
+    description: 'A complete picture beside the story of the work, with optional prices for different quantities and a way to commission a piece.',
+    tags: ['portfolio', 'work', 'commission', 'service', 'prices']
+  },
+  (b) => {
+    const intro = b.place('intro.page', {
+      eyebrow: { $entry: 'field.note' }, heading: { $entry: 'title' }, headingLevel: 'h1', turn: '',
+      lead: { $entry: 'excerpt' }, showBreadcrumbs: true, detailFact: { $entry: 'field.fact' }, ...nextStep
+    } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const prices = ['price', 'secondPrice', 'thirdPrice'].map((key, index) =>
+      b.text('price-' + index, 'p', { $entry: 'field.' + key } as never, {
+        name: 'Price ' + (index + 1), when: { $entry: 'field.' + key } as never,
+        styles: { base: { textStyle: tok('text.h3'), paddingBlock: tok('space.md'), borderBlockEnd: tok('border.default'), customCss: 'margin: 0; font-variant-numeric: tabular-nums' } }
+      })
+    );
+    const copy = b.el('copy', 'div', { name: 'Terms', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: tok('container.reading'), customCss: 'min-width: 0' } } }, [
+      b.el('prices', 'div', { name: 'Prices', collapseEmpty: true }, prices),
+      b.text('basis', 'p', { $entry: 'field.basis' }, { name: 'Price basis', when: { $entry: 'field.basis' }, styles: { textStyle: tok('text.small'), customCss: 'margin: 0' } })
+    ]);
+    const picture = b.image('work-picture', { $entry: 'featuredImage' }, {
+      name: 'Complete work', when: { $entry: 'featuredImage' },
+      styles: { base: { width: 'fill', objectFit: 'contain', customCss: 'height: auto; max-height: 80svh; grid-column: 2; grid-row: 1 / span 2' } }
+    });
+    // Read the same action again after the proof and the complete picture.
+    const ask = b.el('enquire', 'div', { name: 'Enquiry after the work', when: { $entry: 'field.next' } }, [
+      b.place('intro.page', {
+        heading: '', subject: { $entry: 'title' }, headingLevel: 'h2', showRule: false, ...nextStep
+      }, { variant: { tone: 'default', layout: 'default' } })
+    ]);
+    const work = b.el('work', 'div', { name: 'Work and materials', collapseEmpty: true, styles: {
+      base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }
+    } }, [b.el('measure', 'div', { name: 'Work width', collapseEmpty: true, styles: {
+      base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', customCss: 'grid-template-rows: max-content 1fr', columnGap: tok('space.xl'), rowGap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
+      tablet: { layout: 'stack', gap: tok('space.lg') }, phone: { layout: 'stack' }
+    } }, [
+      copy, picture,
+      b.el('making', 'div', { name: 'Process and enquiry', collapseEmpty: true, styles: {
+        base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.reading'), customCss: 'min-width: 0' }
+      } }, [
+        b.rich('body', { $entry: 'body' }, { name: 'Process', when: { $entry: 'body' } }),
+        ask
+      ])
+    ])]);
+    return [b.el('piece', 'article', { name: 'Work' }, [intro, work, neighbours(b, true)])];
+  }
+);
+
+/** A dated course. The tutor is a reference and the optional practice sheet comes from the course itself. */
+export const COURSE_LAYOUT = collectionLayout(
+  {
+    id: 'course',
+    name: 'Course or class',
+    description: 'One course with a date, fee, level and enquiry, then the tutor, description and practice sheet. Return to Courses for dates.',
+    tags: ['course', 'class', 'lesson', 'workshop', 'school', 'offer'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => {
+    const intro = b.place('intro.page', { session: { $entry: 'field.when' }, fee: { $entry: 'field.fee' }, pictureFit: { $entry: 'field.pictureFit' }, eyebrow: { $entry: 'field.level' }, heading: { $entry: 'title' }, turn: '', headingLevel: 'h1', lead: { $entry: 'excerpt' }, detail: { $entry: 'featuredImage' }, showBreadcrumbs: true, showRule: false, ...nextStep } as never, { variant: { tone: 'muted', layout: 'split' } });
+    const facts = b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', borderBlockStart: tok('border.default'), customCss: 'margin: 0' } } }, [
+      fact(b, 'place', 'Where', 'field.place'),
+      fact(b, 'duration', 'How long', 'field.duration'),
+      fact(b, 'tutor', 'Tutor and courses', 'field.tutor', true)
+    ]);
+    const sheet = b.place('block.download', {
+      heading: '', files: [], showSheet: false, sheetTitle: { $entry: 'title' }, sheet: { $entry: 'field.sheet' }
+    });
+    // Continue the arrival’s split. A narrow screen puts the sheet after the session details.
+    const details = b.el('details', 'div', {
+      name: 'Session details', collapseEmpty: true,
+      styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.reading') } }
+    }, [facts, b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })]);
+    const content = b.el('content', 'div', {
+      name: 'Course information', collapseEmpty: true,
+      styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } }
+    }, [
+      b.el('measure', 'div', {
+        name: 'Session and practice', collapseEmpty: true,
+        styles: {
+          base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', gap: tok('grid.gutter'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', align: 'start' },
+          tablet: { gridTemplate: 'minmax(0, 1fr)' }
+        }
+      }, [details, b.el('practice', 'div', {
+        name: 'Practice and dates',
+        styles: { base: { layout: 'stack', gap: tok('space.md'), borderBlockStart: tok('border.default'), paddingBlock: tok('space.lg') } }
+      }, [
+        b.text('sheet-title', 'h2', 'Take-home sheet', { name: 'Heading', when: { $entry: 'field.sheet' }, styles: { textStyle: tok('text.h3'), customCss: 'margin: 0' } }),
+        b.text('instructions', 'p', { $entry: 'field.sheet' }, { name: 'Practice', when: { $entry: 'field.sheet' }, styles: { textStyle: tok('text.body'), customCss: 'margin: 0; white-space: pre-line' } }),
+        b.el('download', 'div', { name: 'Download', when: { $entry: 'field.sheet' } }, [sheet]),
+        b.link('compare-dates', pageLink('courses'), 'Compare course dates', 'text', {
+          name: 'Compare course dates', styles: { base: { alignSelf: 'start', customCss: TAP_TARGET } }
+        })
+      ])])
+    ]);
+    return [b.el('course', 'article', { name: 'Course' }, [intro, content])];
+  }
+);
+
+// Tutors are made first so a course can choose one. Read the later collection by its project ID.
+export const TUTOR_LAYOUT = collectionLayout(
+  {
+    id: 'tutor', name: 'Tutor and courses', target: 'entry', kind: 'structured',
+    description: 'A tutor’s introduction and the dated courses that name them as tutor.',
+    tags: ['tutor', 'courses', 'profile', 'teaching']
+  },
+  (b) => {
+    const intro = b.place('intro.page', {
+      eyebrow: 'Tutor', heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' },
+      detail: { $entry: 'featuredImage' }, showBreadcrumbs: true,
+      actionLabel: 'All courses', actionLink: { type: 'page', target: '@page:courses' }
+    }, { variant: { tone: 'muted', layout: 'split' } });
+    const profile = column(b, [b.rich('body', { $entry: 'body' }, { name: 'About the tutor', when: { $entry: 'body' } })]);
+    const courses = connectList(b, b.place('features.grid', {
+      eyebrow: '', heading: 'Courses with this tutor', lead: '', items: [], visual: 'pictures', relatedSlug: { $entry: 'slug' }
+    }), 'courses', { ...TIMETABLE_ROW, related: 'field.tutor.links' }, { sortBy: 'field.when', empty: 'No dates are listed yet.' });
+    return [intro, profile, courses, neighbours(b, true)];
+  }
+);
+
+export const DIRECTORY_LAYOUT = collectionLayout(
+  {
+    id: 'directory',
+    name: 'Directory',
+    description: 'A ruled list of dates, small pictures, linked titles and excerpts.',
+    tags: ['archive', 'index', 'list', 'directory', 'guides', 'news', 'blog'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) => {
+    const row = b.el('entry', 'article', {
+      name: 'Entry',
+      styles: {
+        base: { layout: 'grid', gridTemplate: 'minmax(0, 3fr) minmax(0, 9fr)', columnGap: '0px', borderBlockEnd: tok('border.default'), customCss: 'align-items: stretch' },
+        phone: { gridTemplate: 'minmax(0, 1fr)' }
+      }
+    }, [
+      b.el('date-column', 'div', { name: 'Date column', styles: { base: { paddingBlock: tok('space.lg') }, phone: { paddingBlock: tok('space.xs') } } }, [
+        b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: { textStyle: tok('text.small'), customCss: 'margin: 0; font-weight: 600; font-variant-numeric: tabular-nums' } })
+      ]),
+      b.el('words', 'div', {
+        name: 'Copy',
+        styles: {
+          base: { layout: 'row', gap: tok('space.lg'), align: 'center', paddingBlock: tok('space.lg'), customCss: 'min-width: 0' },
+          phone: { gap: tok('space.md'), align: 'start', paddingBlock: tok('space.md') }
+        }
+      }, [
+        b.image('picture', { $item: 'featuredImage' }, {
+          name: 'Picture',
+          when: { $item: 'featuredImage' },
+          styles: {
+            base: { aspectRatio: '1/1', objectFit: 'cover', customCss: 'flex: none; width: 8rem; height: auto' },
+            phone: { customCss: 'width: 4rem' }
+          }
+        }),
+        b.el('text', 'div', { name: 'Title and excerpt', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'min-width: 0; flex: 1; padding-inline-start: var(--so-space-md)' }, phone: { customCss: 'padding-inline-start: 0' } } }, [
+          b.el('title', 'div', { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'margin: 0; text-wrap: balance' } }, [
+            b.link('title-link', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title link', styles: { customCss: TAP_TARGET } })
+          ]),
+          b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted'), customCss: 'margin: 0; max-width: 36em' } })
+        ])
+      ])
+    ]);
+    return [
+      // With nothing published the column and its rule go too, rather than a lone rule under the heading.
+      b.el('entries', 'section', { name: 'Entries', collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
+        b.el('entries-column', 'div', { name: 'Column', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', borderBlockStart: tok('border.default') } } }, [
+          archiveLoop(b, 'loop', 'Entries on this page', [row])
+        ])
+      ])
+    ];
+  }
+);
+
+export const VANTAGE_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, SERVICE_LAYOUT, WORK_LAYOUT, COURSE_LAYOUT, TUTOR_LAYOUT, DIRECTORY_LAYOUT];
