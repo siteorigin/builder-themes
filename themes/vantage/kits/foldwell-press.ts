@@ -20,25 +20,25 @@ const TRADES = [
   {
     id: 'en_bookprinting', slug: 'book-printing', title: 'Book printing', note: 'A printed proof first', fact: '', image: 'foldwell-proofs',
     price: '25 copies from $9 each', secondPrice: '100 copies from $6 each', thirdPrice: '500 copies from $4 each',
-    basis: 'For a plain 120-page A5 paperback on cream paper. Ask for a separate quote for colour, cloth or special papers.',
-    excerpt: 'Paperbacks and hardbacks printed from your file, checked by a person before a sheet is run.',
+    basis: 'For a plain 120-page A5 paperback on cream paper. Ask for a separate quote for color printing, cloth covers or specialty paper.',
+    excerpt: 'We check your PDF and bind a proof so you can see how your paperback or hardback will open.',
     body: [
       'A sewn book opens wide. The lines stay flat beside the fold. In a glued book the page curves down into the spine, so the same line can be hard to read. Leave a wider inside margin for glue.',
       'We bind a proof from your PDF. Open it in the middle. Can you read the ends of the lines without pressing the pages flat? Then close it and check the trim against any pictures that run to the edge. Tell us what to change before you approve the run.',
-      'Most paperback runs leave the workshop ten working days after you approve the proof.'
+      'Most paperbacks ship 10 business days after you approve the proof.'
     ],
     nextLabel: 'Get a quote'
   },
   {
     id: 'en_handbinding', slug: 'hand-binding', title: 'Hand binding', note: 'Cloth, leather, Coptic', fact: '1 copy', price: 'From $65 a copy', image: 'foldwell-sewing',
-    excerpt: 'Single copies and small editions sewn and cased by hand: theses, journals, gifts and repairs.',
-    body: ['Sewn on the frame and cased in cloth, leather or a Coptic binding with an open spine. We also repair books that are falling apart.', 'A cloth-bound thesis takes a week.'],
+    excerpt: 'We bind theses, journals and small editions by hand. We also repair worn books.',
+    body: ['Choose a cloth or leather cover, or leave the stitching visible along the spine with a Coptic binding.', 'A cloth-bound thesis takes a week.'],
     nextLabel: 'Ask about a binding'
   },
   {
     id: 'en_letterpress', slug: 'letterpress', title: 'Letterpress stationery', note: 'Cards and invitations', fact: 'A6', price: 'From $140 for 100 cards', image: 'foldwell-letterpress',
     excerpt: 'Business cards, wedding stationery and notecards printed on our platen press.',
-    body: ['Printed one sheet at a time, in one or two colours on thick cotton card. The price includes the plate.'],
+    body: ['We print one sheet at a time in one or two colors on thick cotton card. The price includes the plate.'],
     nextLabel: 'Ask about stationery'
   },
   {
@@ -78,7 +78,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
   {
     id: 'foldwell-press',
     name: 'Foldwell Press',
-    description: 'A print and bindery workshop: book printing, hand binding, letterpress and large format, with prices from, guides to preparing a file, workshop news and a quote form.',
+    description: 'A print and bindery workshop: book printing, hand binding, letterpress and large format, with sample prices, file preparation guides, workshop news and a quote form.',
     siteTypes: ['business', 'shop'],
     tags: ['printer', 'bookbinder', 'print shop', 'workshop', 'small business', 'services', 'quote'],
     sampleSiteName: 'Foldwell Press',
@@ -100,24 +100,24 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         // How a job goes, from the file to the parcel.
         b.place('content.steps', {
           eyebrow: '',
-          heading: 'From the first sketch to collection',
+          heading: 'How to order',
           lead: '',
           markerStyle: 'number',
           steps: [
-            { id: 's1', icon: 'message-circle', title: 'Describe the job', description: 'What you’re making, how many you need and who it’s for.', timing: '', linkLabel: '', link: NONE },
-            { id: 's2', icon: 'clipboard-check', title: 'Get a price', description: 'Paper, size and binding suggested and priced before anything is printed.', timing: '', linkLabel: '', link: { type: 'none', target: '' } },
-            { id: 's3', icon: 'upload', title: 'Check the proof', description: 'Send the PDF. Open the proof and check the trim and inside edges.', timing: '', linkLabel: 'Preparing a file', link: pageLink('guides') },
+            { id: 's1', icon: 'message-circle', title: 'Describe the job', description: 'Tell us what you’re making, how many copies you need and when you need them.', timing: '', linkLabel: '', link: NONE },
+            { id: 's2', icon: 'clipboard-check', title: 'Get a price', description: 'We’ll recommend a paper and finish, then give you a price.', timing: '', linkLabel: '', link: { type: 'none', target: '' } },
+            { id: 's3', icon: 'upload', title: 'Check the proof', description: 'Send your PDF. Check the edges of the proof and the fold on each spread.', timing: '', linkLabel: 'Prepare your PDF', link: pageLink('guides') },
             { id: 's4', icon: 'package', title: 'Pickup or delivery', description: 'Pick up your order at the workshop or ask us to ship it.', timing: '', linkLabel: 'Address and hours', link: VISIT }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
-        }),
+        }, muted),
         // The statement band.
         b.place('cta.banner', {
           eyebrow: '',
-          heading: 'Not sure what you need?',
-          turn: 'Bring the file.',
-          lead: 'Show us what you’re working on. We can talk through size, paper and finish before you decide.',
+          heading: 'See the paper',
+          turn: 'before you choose.',
+          lead: 'Ask for a sample pack with your quote or come by the workshop to compare papers.',
           primaryLabel: 'Get a quote',
           primaryLink: pageLink('quote'),
           secondaryLabel: '',
@@ -127,29 +127,29 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         b.place('blog.posts', { eyebrow: '', heading: 'From the workshop', lead: '', collection: 'guides', count: 4, showExcerpt: true, showDate: true, showAuthor: false, showCategories: false }, { variant: { layout: 'featured' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Explore materials and finishes or ask for an individual quote.' }, (b) => [
-        intro(b, { eyebrow: 'Services', detail: sampleImage('foldwell-sewing'), heading: 'What we make,', turn: 'priced before it’s printed.', lead: 'A small edition or a single piece? Tell us about the materials and quantity and we’ll price the job before work begins.', actionLabel: 'Get a quote', actionLink: pageLink('quote') }),
+        intro(b, { eyebrow: 'Services', detail: sampleImage('foldwell-sewing'), heading: 'Books, cards', turn: 'and posters.', lead: 'Tell us what you’re printing and how many copies you need. We’ll send you a price for paper, printing and binding.', actionLabel: 'Get a quote', actionLink: pageLink('quote') }),
         connectList(b, b.place('features.grid', { eyebrow: '', heading: '', lead: '', items: MAKES, visual: 'none' }), 'services', SERVICE_ROW, { empty: EMPTY }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you send a file',
           lead: '',
           items: faqs(
-            ['What file do you need?', 'A print-ready PDF is best. See Preparing a file on Guides and news for a checklist. If you’re unsure, ask us to check it.'],
-            ['How long does a job take?', 'Give us your deadline when you ask. We’ll confirm a collection or dispatch date with the quote.'],
-            ['Can I see the paper first?', 'Yes. Ask for a sample pack with your quote, or come and handle the papers at the workshop.']
+            ['What file do you need?', 'A print-ready PDF is best. You’ll find a PDF checklist on Guides and news. If you’re unsure, ask us to check it.'],
+            ['How long does a job take?', 'Tell us your deadline. We’ll confirm a pickup or shipping date with your quote.'],
+            ['Can I see the paper first?', 'Yes. Ask for a sample pack with your quote or compare papers at the workshop.']
           )
         }, muted)
       ]),
       kitPage({ key: 'guides', title: 'Guides and news', route: '/guides/', description: 'Prepare a PDF for the workshop and check the file before sending it.' }, (b) => [
-        intro(b, { heading: 'Guides and news.', turn: 'Preparing a file.', lead: 'Export a PDF at the finished size with fonts embedded. Add 3 mm of bleed on every edge. Open the exported file and check the first and last pages at full size.', actionLabel: 'Ask about your file', actionLink: pageLink('quote') }),
+        intro(b, { eyebrow: 'Guides and news', heading: 'Prepare your PDF.', turn: '', lead: 'Export a PDF at the finished size with fonts embedded. Add 3 mm of bleed on every edge. Open the exported file and check the first and last pages at full size.', actionLabel: 'Ask about your file', actionLink: pageLink('quote') }),
         b.place('blog.posts', { eyebrow: '', heading: 'Workshop notes', lead: '', collection: 'guides', count: 12, showExcerpt: true, showDate: true, showAuthor: false, showCategories: false })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How we sew hardbacks and print stationery in our Riverside workshop.' }, (b) => [
         intro(b, { heading: 'Printed and bound', turn: 'in one workshop.', lead: 'We do every step here in Riverside. You can watch us make your book, from the first sheet to the cover.' }),
         b.place('content.media', {
           eyebrow: '',
-          heading: 'Sewn by hand, where it matters',
-          body: [para('A sewn book opens flat and lasts. We sew every hardback and every book that will be read often, on a frame by the window.'), para('The long runs are printed on a digital press and bound by machine; the short ones, and every repair, by hand.')],
+          heading: 'How we bind a book',
+          body: [para('We sew every hardback on the frame by the window. The stitching lets you open the book flat without pressing down on the pages.'), para('We bind short runs and repair books by hand. For longer runs, we use a digital press and a binding machine.')],
           marker: 'none',
           points: [],
           image: sampleImage('foldwell-sewing'),
@@ -205,7 +205,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
         }, { ...muted, anchor: 'visit' })
       ]),
       kitPage({ key: 'quote', title: 'Get a quote', route: '/quote/', inMenu: false, description: 'Ask the workshop for a price and a date.' }, (b) => [
-        intro(b, { heading: 'Get a quote.', turn: '', lead: 'Within three working days we’ll suggest a paper and a binding, and give you a price. Nothing is printed until you say so.' }),
+        intro(b, { heading: 'Get a quote.', turn: '', lead: 'We’ll send a price and suggest paper and finishing options within three business days. We’ll wait for your approval before printing.' }),
         b.place('contact.form', {
           brief: [
             { id: 'note-1', label: 'Run', detail: 'Number of copies and delivery date.' },
@@ -220,10 +220,10 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
           direct: direct(EMAIL, PHONE),
           fieldStyle: 'underline',
           fields: [
-            field('What is it?', 'kind', 'text', { groupHeading: 'The print run', hint: 'Give a service name or describe the piece.' }),
+            field('What are you printing?', 'kind', 'text', { groupHeading: 'The print run', hint: 'Name a service or describe the job.' }),
             field('How many copies?', 'copies', 'text'),
             field('Paper, size and deadline', 'message', 'textarea', { required: true, hint: 'For a book, include the page count and binding.' }),
-            field('Your name', 'name', 'text', { groupHeading: 'Send the estimate to', required: true }),
+            field('Your name', 'name', 'text', { groupHeading: 'Your contact details', required: true }),
             field('Email', 'email', 'email', { required: true })
           ],
           submitLabel: 'Ask for a quote',
@@ -251,8 +251,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
             publishedAt: '2026-12-02',
             draft: false,
             featuredImage: sampleRef('foldwell-spine'),
-            excerpt: 'The three settings that decide whether your book looks right when it’s bound, and how to check them before you send it.',
-            body: ['Extend the background into the bleed so a slight shift when trimming won’t leave a white edge.', 'Margins keep words away from the trim. Leave at least 12 mm, and more on the inside of the page, where the gutter swallows some of it when the book is bound.', 'View the exported file as facing pages to see whether the text sits too close to the fold.'].join('\n\n')
+            excerpt: 'Check that pictures reach the edge of the page and words stay clear of the fold.',
+            body: ['Extend the background into the bleed so a slight shift when trimming won’t leave a white edge.', 'Leave at least 12 mm between the text and the trimmed edge. Allow more room at the inside margin, called the gutter, because the binding hides part of the page.', 'View the exported file as facing pages to see whether the text sits too close to the fold.'].join('\n\n')
           },
           {
             title: 'Choosing a paper for a photo book',
@@ -260,7 +260,7 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-18',
             draft: false,
             excerpt: 'Ask for the same photograph on silk and uncoated paper. Here’s what to look for in the two prints.',
-            body: ['Choose a photograph with a dark foreground and a pale sky. Have both proofs printed at the size they’ll appear in your book.', 'Lay them side by side in daylight. Look for the finest detail in the shadows. Silk holds a crisp edge and deep colour. Uncoated paper softens the contrast, which can suit a misty landscape.', 'Now turn the sheets over. Can you see the dark foreground through the paper? Ask for a heavier stock and compare again before you settle on the weight.'].join('\n\n')
+            body: ['Choose a photograph with a dark foreground and a pale sky. Have both proofs printed at the size they’ll appear in your book.', 'Lay them side by side in daylight. Look for the finest detail in the shadows. Silk holds a crisp edge and deep color. Uncoated paper softens the contrast, which can suit a misty landscape.', 'Now turn the sheets over. Can you see the dark foreground through the paper? Ask for a heavier stock and compare again before you settle on the weight.'].join('\n\n')
           },
           {
             title: 'Why we sew our hardbacks',
@@ -268,8 +268,8 @@ export const FOLDWELL_KIT: SiteKit = siteKit(
             publishedAt: '2026-12-09',
             draft: false,
             featuredImage: sampleRef('foldwell-sewing'),
-            excerpt: 'A sewn book opens flat and lasts. Here is what happens on the frame.',
-            body: ['Each section is folded, pierced and sewn to the next with linen thread, then glued and lined.', 'It takes longer than gluing the pages alone. The book opens flat on a table and keeps its pages for a lifetime.'].join('\n\n')
+            excerpt: 'See how linen thread holds the pages together and lets the book open flat.',
+            body: ['We fold the printed sheets into sections and pierce holes along each fold. On the sewing frame, we pass linen thread through the holes to join each section to the next.', 'Then we glue and line the spine. The thread holds the sections together as they turn, so you can leave the book open on a table.'].join('\n\n')
           }
         ]
       }
