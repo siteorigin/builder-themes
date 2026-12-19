@@ -231,7 +231,10 @@
 	:where(.posts--tone-inverse) .posts__category { color: color-mix(in srgb, currentColor 78%, transparent); }
 	.posts__title-heading { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; overflow-wrap: break-word; }
 	/* The whole card answers to the title's link, so a visitor need not aim at the words. */
-	:global(.posts__title) { display: block; min-height: 44px; color: inherit; }
+	:global(.posts__title) { --so-plain-link-line: none; transition: color 150ms cubic-bezier(0.2, 0, 0, 1); display: block; min-height: 44px; color: inherit; }
+	@media (hover: hover) {
+		:global(.posts__title:where(a:hover)) { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); }
+	}
 	:global(.posts__title)::after { content: ''; position: absolute; z-index: 2; inset: 0; }
 	.posts__meta { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-md); margin: 0; color: var(--so-color-muted); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	:where(.posts--tone-inverse) .posts__meta { color: color-mix(in srgb, currentColor 78%, transparent); }
@@ -309,9 +312,6 @@
 	}
 	:where(.posts--layout-featured) :global(.posts__image) { aspect-ratio: 2.25; object-position: center 64%; }
 	:global(.posts__title)::before { content: '↗' / ''; float: inline-end; margin-inline-start: 0.5em; font: 450 0.8em var(--so-font-body); }
-	@media (hover: hover) {
-		:global(.posts__title:where(:hover)) { text-decoration: underline; text-decoration-thickness: 1px; }
-	}
 	.posts__notice { margin: 0; max-width: 36em; color: var(--so-color-muted); }
 	:where(.posts--tone-inverse) .posts__notice { color: color-mix(in srgb, currentColor 78%, transparent); }
 </style>

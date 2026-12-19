@@ -209,7 +209,7 @@ body .so-rich.so-article-body h2 { margin-top: 1.5em; font-size: calc(var(--so-t
 @media (hover: hover) { :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
-@media (hover: hover) { :where(a, button).so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+@media (hover: hover) { :where(a, button).so-plain-link:hover { text-decoration-line: var(--so-plain-link-line, underline); text-underline-offset: 3px; } }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }

@@ -106,12 +106,12 @@
 	.team__member { position: relative; display: flex; flex-direction: column; gap: var(--so-space-sm); min-width: 0; }
 	.team__id { position: relative; display: flex; flex-direction: column; min-width: 0; }
 	.team__name { margin: 0; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h3-line-height); letter-spacing: var(--so-text-h3-tracking); text-wrap: balance; }
-	:global(.team__link) { color: inherit; text-decoration: none; }
+	:global(.team__link) { --so-plain-link-line: none; transition: color 150ms cubic-bezier(0.2, 0, 0, 1); color: inherit; text-decoration: none; }
+	@media (hover: hover) {
+		:global(.team__link:where(a:hover)) { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); }
+	}
 	/* A linked name opens the profile from anywhere on the person. */
 	:global(.team__link)::after { position: absolute; z-index: 2; inset: 0; content: ''; }
-	@media (hover: hover) {
-		:global(.team__link:where(:hover)) { text-decoration: underline; text-underline-offset: 0.2em; }
-	}
 	.team__role { margin: var(--so-space-2xs) 0 0; color: var(--so-color-muted); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	:where(.team--tone-inverse) .team__role { color: color-mix(in srgb, currentColor 76%, transparent); }
 	.team__bio { margin: 0; max-width: 34em; text-wrap: pretty; }

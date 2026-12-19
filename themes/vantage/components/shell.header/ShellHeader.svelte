@@ -559,7 +559,7 @@
 		text-decoration: none;
 		text-underline-offset: 0.35em;
 	}
-	:global(.so-header__cta) { order: 2; font-weight: var(--so-text-eyebrow-weight); }
+	:global(.so-header__cta) { --so-plain-link-line: none; order: 2; font-weight: var(--so-text-eyebrow-weight); }
 	.so-header__search { order: 1; justify-content: center; }
 	:global(.so-header__link--parent), :where(.so-header__item--current) > :global(.so-header__link),
 	.so-header__search:where([aria-current]) {
@@ -567,7 +567,12 @@
 		text-decoration-thickness: 2px;
 	}
 	@media (hover: hover) {
-		:global(.so-header__link:where(:hover)), :global(.so-header__cta:where(:hover)) { text-decoration: underline; text-decoration-thickness: 2px; }
+		:global(.so-header__link:where(:hover)) { text-decoration: underline; text-decoration-thickness: 2px; }
+		:global(.so-header__cta:where(:hover)) svg { stroke-width: 2.5; }
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		:global(.so-header__cta) svg { transition: transform 150ms cubic-bezier(0.2, 0, 0, 1); }
+		:global(.so-header__cta:where(:hover)) svg { transform: translate(2px, -2px); }
 	}
 	:where(.so-header) :global(:focus-visible) { outline: 3px solid currentColor; outline-offset: 2px; }
 	.so-header__sub-toggle {
