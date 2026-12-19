@@ -30,6 +30,54 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D10 | Keep the motion decision. No entrance by default. Changes of tone take 140–150 ms and the menu opens in 220 ms. Respect reduced motion. | Motion defaults, base stylesheet and header. |
 | D11 | Give each workshop one address beside access and hours. Link to it wherever a visitor needs directions. | Foldwell Contact and footer, round 1. |
 | D12 | Keep a turnaround and its cutoff together on the service. Use the directory to describe the work. | Foldwell Home, Services and Large format, round 1. |
+| D13 | Keep the eyebrow close to the title. Give the action room below the description. | Foldwell Home and Services, round 2. |
+| D14 | Use a quiet change of background between two lists. Keep the strongest colour for the invitation to see paper samples. | Foldwell Home, round 2. |
+| D15 | On hover, mix the colour of a linked heading or contact value with the accent. Keep the background clear and the focus outline visible. Change the fill of primary buttons. | Foldwell service and post titles, header, contact details and quote links, rounds 2 to 4. |
+| D16 | Size the contact label column to its contents. Keep both values aligned and stack each label above its value on a phone. | Foldwell Contact, round 2. |
+
+## Round 4 — Foldwell Press, 19 December 2026, link colours
+
+### Notes
+
+Andrew chose warm ink in the comparison. On Foldwell the accent makes the link brown on hover (#50491b). Mixing 24.7% accent into the inherited text colour keeps the ink opaque and follows the palette on other backgrounds.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 4.1 | Yellow behind each line drew too much attention | Home and Contact, 1280, 768 and 360 | Directory, posts, team and contact details | How to signal hover with or without arrows | B | D15 | Change only the ink | Solid yellow highlight to warm ink on the page background |
+
+At 1440 px [MOO](https://www.moo.com/us/) darkened the green of its newsletter link. [PrintPlace](https://www.printplace.com/) changed the phone link from blue to charcoal. Both left the background alone. [Order](https://www.order.design/) turned its phone link grey and [theprintspace](https://www.theprintspace.co.uk/) underlined its email. The first two approaches keep the text distinct without adding a line.
+
+## Round 3 — Foldwell Press, 19 December 2026, local hover review
+
+### Notes
+
+Andrew found the lighter titles looked faded. Email and phone still gained an underline. An arrow alone would leave both contact details without feedback.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 3.1 | The hover treatment weakened titles and missed the contact links | Home and Contact at 1280, 768 and 360 | Directory, posts, team and contact details | How to show a link with or without an arrow | B | D15 | Put the accent behind each line of text | Faded headings and underlined values became full-strength ink on yellow. The hit areas stayed in place. |
+| 3.2 | The header already has a yellow background | Home at 1280 | Header quote link | How to keep the text legible | B | D10, D15 | Thicken the arrow and move it 2 px towards its tip | With reduced motion the arrow changes weight in place. |
+
+## Round 2 — Foldwell Press, 19 December 2026, acd523d6 with local copy
+
+### Notes
+
+Andrew found that the eyebrow looked detached from the title, the two lists ran together and contact labels sat too far from their values. He also flagged underlines on headings and buttons and a quote button that gave no hover feedback.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 2.1 | The action sat closer to the description than the eyebrow did to its title | Home and Services, 1280 and 360 | Split hero and page introduction | Which words belong together | B | D13 | Tighten the title group and separate the action | Desktop gaps of 28, 31 and 16 px became 8, 24 and 24 px. Phone gaps of 20, 18 and 16 px became 8, 16 and 24 px. |
+| 2.2 | Two lists shared one background | Home, 1280 and 390 | Ordering steps | How to mark the change of task | B | D14 | Compare dark and cream beside yellow | Cream separates the steps from Large format without competing with the paper invitation. |
+| 2.3 | Headings and filled buttons gained underlines while the paper invitation showed no change | Home, Services and Contact, 1280 | Plain links, opening actions and banner | How to show a link is active under the pointer | B | D15 | Change the heading colour or button fill | All three buttons on yellow now share a hover fill. Each keeps its focus outline. |
+| 2.4 | Icons and labels sat too far from the values | Contact, 1280 and 768 | Contact details grid | How to group each pair | B | D16 | Share a column sized to the longest label | The gap after Email fell from 126 and 136 px to 38 px at both widths. |
+
+[Printful](https://www.printful.com/) and [theprintspace](https://www.theprintspace.co.uk/) both left 24 px from heading to description at 1280. At 390 theprintspace left 16 px there and 24 px before the action.
 
 ## Round 1: Foldwell Press, 19 December 2026, 25205a99
 
