@@ -43,8 +43,8 @@ const TRADES = [
   },
   {
     id: 'en_largeformat', slug: 'large-format', title: 'Large format', note: 'Posters to A0', fact: '', price: 'From $18 for an A1 poster', image: 'foldwell-large-format',
-    excerpt: 'Posters, plans and exhibition prints on paper or canvas, ready the next working day.',
-    body: ['Up to A0, on matte or satin paper or on canvas. Send the file by noon and collect the print the next working day.'],
+    excerpt: 'We print posters, plans and exhibition artwork on paper or canvas.',
+    body: ['Choose matte paper, satin paper or canvas. Send your file by noon for pickup the next business day.'],
     nextLabel: 'Ask about a print'
   }
 ];
