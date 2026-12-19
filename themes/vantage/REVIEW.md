@@ -28,6 +28,22 @@ visual prescriptions. D10 and the functional decisions still apply.
 | D8 | One filled invitation. A linked trade and arrow share one destination. Keep a visible focus outline and 44 px hit areas. | Pointer offsets, keyboard and phone touch on both grounds. |
 | D9 | Use plain figures, open rows, fine rules and complete proof art. After a course moves the dated list is the route between sessions. | Workshop, Packages, Book printing and the February course move. |
 | D10 | Keep the motion decision. No entrance by default. Changes of tone take 140–150 ms and the menu opens in 220 ms. Respect reduced motion. | Motion defaults, base stylesheet and header. |
+| D11 | Give each workshop one address beside access and hours. Link to it wherever a visitor needs directions. | Foldwell Contact and footer, round 1. |
+| D12 | Keep a turnaround and its cutoff together on the service. Use the directory to describe the work. | Foldwell Home, Services and Large format, round 1. |
+
+## Round 1: Foldwell Press, 19 December 2026, 25205a99
+
+### Notes
+
+The draft review flagged the repeated address. Reading the pages also exposed a missing cutoff in the poster listing and unclear descriptions of the printing process.
+
+### Findings
+
+| # | Observation | Measured (page, width) | Source | Question | Gate | Decision | Change | Before → after |
+|---|---|---|---|---|---|---|---|---|
+| 1.1 | Street repeated | Contact at 360, 768 and 1280 | Foldwell kit, introduction, details, visit and footer | Where to find the workshop | none | D11 | Keep the address with the opening hours and link there | Four street addresses to one |
+| 1.2 | The listing omits the noon cutoff | Home and Services at all three widths | Large format excerpt | When to promise pickup | none | D12 | Keep the deadline on the service | Unqualified promise to one complete condition |
+| 1.3 | A customer has to infer who does each step | Home, Services, About and Guides at all three widths | Kit copy | What the printer does | none | D2, D9 | Name the work and say what to check | Fragments to specific instructions |
 
 ## After the fifth visual review · 15 December 2026
 
