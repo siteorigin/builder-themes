@@ -116,20 +116,25 @@
 		:where(.contact--layout-default, .contact--layout-details-first) :where(.contact__inner) > :only-child { grid-column: 1 / -1; }
 	}
 
-	.contact__list { --contact-label: minmax(0, 4fr); display: flex; flex-direction: column; row-gap: 0; margin: 0; padding: 0; list-style: none; min-width: 0; }
-	.contact__method { display: grid; grid-template-columns: var(--contact-label) minmax(0, 8fr); min-width: 0; }
-	.contact__name { display: flex; align-items: center; gap: var(--so-space-sm); min-width: 0; padding: var(--so-space-lg); }
+	.contact__list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; min-width: 0; }
+	.contact__method { display: grid; grid-template-columns: subgrid; min-width: 0; }
+	@media (min-width: 768px) {
+		:where(.contact--layout-default, .contact--layout-details-first, .contact--layout-stacked) .contact__list { grid-template-columns: fit-content(35%) minmax(0, 1fr); column-gap: var(--so-space-xl); }
+		:where(.contact--layout-default, .contact--layout-details-first, .contact--layout-stacked) .contact__method { grid-column: 1 / -1; }
+	}
+	.contact__name { display: flex; align-items: center; gap: var(--so-space-sm); min-width: 0; padding-block: var(--so-space-lg); }
 	:where(.contact--icons-above) .contact__name { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--so-space-xs); }
 	.contact__icon { display: flex; flex: none; color: var(--so-surface-ink, var(--so-color-brand)); }
 	.contact__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
 	.contact__label { min-width: 0; font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); line-height: var(--so-text-eyebrow-line-height); letter-spacing: var(--so-text-eyebrow-tracking); overflow-wrap: anywhere; }
 	:global(.contact__value) {
+		--so-plain-link-line: none;
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 		display: flex;
 		align-items: center;
 		min-width: 0;
 		min-height: 2.75rem;
 		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-space-xl) 0;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		font-weight: var(--so-text-h3-weight);
@@ -137,6 +142,9 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		overflow-wrap: anywhere;
 		text-wrap: pretty;
+	}
+	@media (hover: hover) {
+		:global(.contact__value:where(a:hover)) { color: color-mix(in srgb, currentColor 75.3%, var(--so-color-accent)); }
 	}
 	:where(.contact--ruled .contact__method:not(:last-child)) > :global(.contact__value) { border-block-end: 1px solid var(--contact-rule); }
 
@@ -153,10 +161,8 @@
 	:where(.contact--layout-columns) :global(.contact__value) { padding: 0; border: 0; }
 
 	@media (max-width: 767.98px) {
-
-		.contact__method:where(:not(.contact--layout-columns *)) { grid-template-columns: minmax(0, 1fr); }
-		:where(.contact--layout-default, .contact--layout-details-first, .contact--layout-stacked) .contact__name { flex-direction: row; align-items: center; padding-block: var(--so-space-sm); padding-inline: var(--so-space-md); }
+		:where(.contact--layout-default, .contact--layout-details-first, .contact--layout-stacked) .contact__name { flex-direction: row; align-items: center; padding-block: var(--so-space-md) 0; }
 		.contact__icon :global(svg) { width: 1.25rem; height: 1.25rem; }
-		:where(.contact--layout-default, .contact--layout-details-first, .contact--layout-stacked) :global(.contact__value) { padding-block: var(--so-space-sm) var(--so-space-lg); padding-inline: var(--so-space-md); border: 0; }
+		:where(.contact--layout-default, .contact--layout-details-first, .contact--layout-stacked) :global(.contact__value) { padding-block: var(--so-space-xs) var(--so-space-lg); border: 0; }
 	}
 </style>
